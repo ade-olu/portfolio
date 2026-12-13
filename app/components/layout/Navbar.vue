@@ -28,9 +28,7 @@ onBeforeUnmount(() => desktop?.removeEventListener("change", onBreakpoint));
 </script>
 
 <template>
-  <!-- Stays visible on every page so the case study sidebar and progress bar have a fixed edge -->
   <header class="sticky top-0 z-40">
-    <!-- Desktop: clear at the top, blurred bar once scrolled -->
     <div
       class="hidden border-b transition-colors duration-300 ease-out md:block"
       :class="
@@ -69,7 +67,6 @@ onBeforeUnmount(() => desktop?.removeEventListener("change", onBreakpoint));
       </nav>
     </div>
 
-    <!-- Phones: always the blurred bar, links live in the menu sheet -->
     <div
       class="flex items-center justify-between border-b border-default bg-navbar-blur px-(--gutter) py-16 backdrop-blur-navbar md:hidden"
     >

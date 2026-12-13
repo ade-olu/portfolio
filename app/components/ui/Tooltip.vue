@@ -9,7 +9,6 @@ const { color = "orange", pointer = "up" } = defineProps<{
   pointer?: "up" | "down";
 }>();
 
-// Body fill, and the same color for the pointer SVG
 const fills: Record<TooltipColor, string> = {
   orange: "bg-tooltip-orange",
   green: "bg-tooltip-green",
