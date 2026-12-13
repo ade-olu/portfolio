@@ -209,7 +209,9 @@ const tooltipColors = [
           :key="value"
           class="flex items-center gap-16"
         >
-          <span class="w-64 text-label-14-medium">spacing/{{ value }}</span>
+          <span class="w-96 shrink-0 text-label-14-medium"
+            >spacing/{{ value }}</span
+          >
           <span
             class="h-16 bg-accent"
             :style="{ width: `var(--spacing-${value})` }"
