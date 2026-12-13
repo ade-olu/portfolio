@@ -329,6 +329,32 @@ const tooltipColors = [
           </div>
         </div>
 
+        <div class="grid gap-48 rounded-16 bg-footer p-32 md:grid-cols-3">
+          <div class="flex flex-col gap-24">
+            <UiNowPlaying state="playing" track="Song title, Artist" />
+            <UiActivity
+              state="match"
+              label="Watching"
+              text="Barça vs Real Madrid, 5-2 (67’)"
+              :score="[5, 2]"
+              disc-out
+            />
+          </div>
+          <div class="flex flex-col gap-24">
+            <UiNowPlaying state="last-played" track="Song title, Artist" />
+            <UiActivity
+              state="match"
+              label="Watching"
+              text="Barça vs Getafe, 10-0 (88’)"
+              :score="[10, 0]"
+            />
+          </div>
+          <div class="flex flex-col gap-24">
+            <UiNowPlaying />
+            <UiActivity />
+          </div>
+        </div>
+
         <div class="flex items-center gap-16" aria-busy="true">
           <UiSkeleton shape="circle" />
           <UiSkeleton shape="block" />

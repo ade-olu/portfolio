@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="80" height="90" viewBox="0 0 80 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="goal-frame">
+<path id="Vector" d="M2 1H34L78 89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#FAFAF7"/>
+<path id="Vector_2" d="M4 89H78" stroke-width="2" stroke-linecap="round" stroke="#FAFAF7"/>
+<path id="Vector_3" d="M4 2C4 0.89543 3.10457 0 2 0C0.89543 0 0 0.89543 0 2V88C0 89.1046 0.89543 90 2 90C3.10457 90 4 89.1046 4 88V2Z" fill="#FAFAF7"/>
+<path id="Vector_4" d="M4 2C4 0.89543 3.10457 0 2 0C0.89543 0 0 0.89543 0 2V88C0 89.1046 0.89543 90 2 90C3.10457 90 4 89.1046 4 88V2Z" fill="url(#paint0_linear_0_163)"/>
+<path id="Vector_5" d="M2 2.5C2 2.22386 1.77614 2 1.5 2C1.22386 2 1 2.22386 1 2.5V87.5C1 87.7761 1.22386 88 1.5 88C1.77614 88 2 87.7761 2 87.5V2.5Z" fill="white" fill-opacity="0.7"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_163" x1="0" y1="0" x2="4" y2="0" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0F1221" stop-opacity="0"/>
+<stop offset="0.55" stop-color="#0F1221" stop-opacity="0.06"/>
+<stop offset="1" stop-color="#0F1221" stop-opacity="0.3"/>
+</linearGradient>
+</defs>
+</svg>

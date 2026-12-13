@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="30.1714" height="27.2" viewBox="0 0 30.1714 27.2" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="screen-overlay">
+<path id="glare" d="M0 0H30.1714L11.8857 27.2H0V0Z" fill="url(#paint0_linear_0_269)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_269" x1="0" y1="0" x2="27.0545" y2="30.01" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.12"/>
+<stop offset="0.45" stop-color="white" stop-opacity="0.02"/>
+<stop offset="0.46" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>
