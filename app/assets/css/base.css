@@ -59,4 +59,11 @@
     outline: 2px solid var(--color-bg-accent);
     outline-offset: 2px;
   }
+
+  /* The theme toggle draws its own circle, so no default crossfade */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
 }
