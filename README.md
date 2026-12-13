@@ -1,29 +1,24 @@
-# portfolio
+# Portfolio
 
-## Build Setup
+Personal site of Oluwatobiloba Adegbaju, product designer and web developer. Built with Nuxt 4, Vue 3, TypeScript and Tailwind CSS 4.
+
+## Commands
 
 ```bash
-# install dependencies
-$ npm install
-
-# serve with hot reload at localhost:3000
-$ npm run dev
-
-# build for production
-$ npm run build
-
-# preview production build locally
-$ npm run preview
-
-# generate static project (if using Nuxt 4's static target)
-$ npm run generate
+npm install        # install dependencies
+npm run dev        # dev server at localhost:3000
+npm run build      # production build
+npm run preview    # serve the production build
+npm run typecheck  # type check
+npm run lint       # lint (npm run lint:fix to fix)
+npm run format     # format with Prettier
 ```
 
-## Migration History
+## Structure
 
-- **January 2026**: Migrated from Nuxt 2.14.12 to Nuxt 4.3.0
-  - Upgraded to Vue 3
-  - Implemented Composition API
-  - Replaced legacy dependencies
-
-For detailed explanation on how things work, check out [Nuxt.js docs](https://nuxtjs.org).
+```
+app/        Nuxt app: pages, components, composables, layouts, assets, data
+server/     API routes and server utilities
+shared/     types used by both app and server
+public/     static files served as is
+```

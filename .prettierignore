@@ -1,0 +1,10 @@
+.nuxt
+.output
+.vercel
+dist
+node_modules
+package-lock.json
+public
+.claude
+CLAUDE.md
+CLAUDE.local.md

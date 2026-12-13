@@ -4,6 +4,8 @@ node_modules/
 # Nuxt build outputs
 .nuxt/
 .output/
+.data/
+.cache/
 dist/
 
 # Env files
@@ -15,13 +17,16 @@ dist/
 .DS_Store
 .DS_Store?
 ._*
+Thumbs.db
 
 # Netlify
 .netlify/
 
 # Editor directories
 .idea/
-.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
 *.swp
 *.swo
 *~
@@ -30,6 +35,7 @@ dist/
 logs/
 *.log
 npm-debug.log*
+.eslintcache
 
 # Vercel
 .vercel/
