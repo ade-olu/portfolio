@@ -30,3 +30,6 @@ dist/
 logs/
 *.log
 npm-debug.log*
+
+# Vercel
+.vercel/

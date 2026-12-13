@@ -9,11 +9,6 @@ export default defineNuxtConfig({
 
   compatibilityDate: "2024-01-23",
 
-  // @ts-expect-error - nitro config is valid but not in types
-  nitro: {
-    preset: "static" as const,
-  },
-
   app: {
     // Add page transition here
     pageTransition: {
