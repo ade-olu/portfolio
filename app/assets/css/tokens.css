@@ -31,6 +31,17 @@
     0 1px 3px rgb(15 18 33 / 0.04), 0 16px 40px rgb(15 18 33 / 0.08);
   --blur-navbar: 24px;
 
+  /* Motion from the Figma specs */
+  --ease-roll: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-lift: cubic-bezier(0.2, 0, 0, 1);
+  --animate-skeleton: skeleton 1.2s ease-in-out infinite;
+
+  @keyframes skeleton {
+    50% {
+      opacity: 0.5;
+    }
+  }
+
   /* Colors for any utility (dark values are in .dark) */
   --color-status-available: var(--green-700);
 
@@ -58,6 +69,8 @@
   --color-tooltip-red: var(--red-100);
   --color-tooltip-pink: var(--pink-100);
   --color-tooltip-mint: var(--mint-100);
+  /* Tooltip notes stay pale in dark mode, so their text stays dark too */
+  --color-tooltip-text: var(--neutral-900);
 }
 
 :root {

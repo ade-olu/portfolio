@@ -1,0 +1,52 @@
+<script setup lang="ts">
+import pointerDown from "~/assets/svg/pointer-down.svg?raw";
+import pointerUp from "~/assets/svg/pointer-up.svg?raw";
+
+type TooltipColor = "orange" | "green" | "blue" | "red" | "pink" | "mint";
+
+const { color = "orange", pointer = "up" } = defineProps<{
+  color?: TooltipColor;
+  pointer?: "up" | "down";
+}>();
+
+// Body fill, and the same color for the pointer SVG
+const fills: Record<TooltipColor, string> = {
+  orange: "bg-tooltip-orange",
+  green: "bg-tooltip-green",
+  blue: "bg-tooltip-blue",
+  red: "bg-tooltip-red",
+  pink: "bg-tooltip-pink",
+  mint: "bg-tooltip-mint",
+};
+const pointers: Record<TooltipColor, string> = {
+  orange: "text-tooltip-orange",
+  green: "text-tooltip-green",
+  blue: "text-tooltip-blue",
+  red: "text-tooltip-red",
+  pink: "text-tooltip-pink",
+  mint: "text-tooltip-mint",
+};
+</script>
+
+<template>
+  <!-- Shows when the parent with class group/tooltip is hovered or focused -->
+  <span
+    role="tooltip"
+    class="pointer-events-none inline-flex translate-y-4 items-center opacity-0 transition duration-200 ease-out group-hover/tooltip:translate-y-0 group-hover/tooltip:opacity-100 group-focus-visible/tooltip:translate-y-0 group-focus-visible/tooltip:opacity-100 motion-reduce:transition-none"
+    :class="pointer === 'up' ? 'flex-col' : 'flex-col-reverse'"
+  >
+    <!-- eslint-disable vue/no-v-html -- our own SVG files -->
+    <span
+      class="inline-flex"
+      :class="pointers[color]"
+      v-html="pointer === 'up' ? pointerUp : pointerDown"
+    />
+    <!-- eslint-enable vue/no-v-html -->
+    <span
+      class="rounded-8 px-12 py-8 text-label-14-medium whitespace-nowrap text-tooltip-text"
+      :class="fills[color]"
+    >
+      <slot />
+    </span>
+  </span>
+</template>

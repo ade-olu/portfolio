@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { IconName } from "~/components/ui/Icon.vue";
+
 // Dev only page to check the tokens against Figma
 useSeoMeta({ title: "Foundations", robots: "noindex" });
 
@@ -136,6 +138,27 @@ const spacing = [
 const radii = ["0", "4", "8", "16", "24", "full"] as const;
 
 const cssVar = (token: string) => `var(--color-${token})`;
+
+const icons: IconName[] = [
+  "arrow-up-right",
+  "arrow-right",
+  "arrow-up",
+  "moon",
+  "lock",
+  "sound",
+  "sound-off",
+  "linkedin",
+  "github",
+  "dribbble",
+];
+const tooltipColors = [
+  "orange",
+  "green",
+  "blue",
+  "red",
+  "pink",
+  "mint",
+] as const;
 </script>
 
 <template>
@@ -225,7 +248,7 @@ const cssVar = (token: string) => `var(--color-${token})`;
       </ul>
     </section>
 
-    <section>
+    <section class="pb-96">
       <h2 class="border-b border-default pb-16 text-heading-32">Effects</h2>
       <div class="mt-32 grid gap-48 rounded-16 bg-subtle p-48 md:grid-cols-2">
         <div
@@ -243,6 +266,84 @@ const cssVar = (token: string) => `var(--color-${token})`;
           >
             <span class="text-label-14-medium">blur/navbar</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="border-b border-default pb-16 text-heading-32">Components</h2>
+      <div class="flex flex-col gap-48 pt-32">
+        <div class="flex flex-wrap items-center gap-16">
+          <BrandLogo />
+          <UiIcon v-for="icon in icons" :key="icon" :name="icon" />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-16">
+          <UiButton>Get in touch</UiButton>
+          <UiButton variant="secondary" icon>View live site</UiButton>
+          <UiButton size="large">Get in touch</UiButton>
+          <UiButton variant="secondary" size="large" icon>
+            View live site
+          </UiButton>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-32">
+          <UiTextLink to="/foundations" active>Work</UiTextLink>
+          <UiTextLink to="/foundations">Archive</UiTextLink>
+          <UiTextLink to="https://github.com/ade-olu" external>
+            GitHub
+          </UiTextLink>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-16">
+          <UiTag>Product design</UiTag>
+          <UiStatusPill>Available for work</UiStatusPill>
+          <UiCursorLabel>View case study</UiCursorLabel>
+          <UiCursorLabel locked>Still in the works</UiCursorLabel>
+        </div>
+
+        <dl class="grid gap-24 md:grid-cols-4">
+          <UiMetaItem label="Role">Product designer</UiMetaItem>
+          <UiMetaItem label="Year">2025</UiMetaItem>
+        </dl>
+
+        <UiSectionHeading note="See all">
+          Things I’ve designed &amp; built
+        </UiSectionHeading>
+
+        <div class="flex flex-wrap gap-48 pt-24">
+          <span
+            v-for="color in tooltipColors"
+            :key="color"
+            class="group/tooltip relative inline-flex size-48 rounded-8 bg-subtle"
+            tabindex="0"
+          >
+            <UiTooltip
+              :color="color"
+              class="absolute top-full left-1/2 mt-8 -translate-x-1/2"
+            >
+              Kick it in the footer
+            </UiTooltip>
+          </span>
+        </div>
+
+        <div
+          class="flex flex-wrap items-center gap-24 rounded-16 bg-footer p-32"
+        >
+          <UiPillButton>Back to top</UiPillButton>
+          <UiTextLink to="https://www.linkedin.com" surface="footer" external>
+            LinkedIn
+          </UiTextLink>
+          <div class="flex items-center gap-16" aria-busy="true">
+            <UiSkeleton surface="footer" shape="block" />
+            <UiSkeleton surface="footer" />
+          </div>
+        </div>
+
+        <div class="flex items-center gap-16" aria-busy="true">
+          <UiSkeleton shape="circle" />
+          <UiSkeleton shape="block" />
+          <UiSkeleton />
         </div>
       </div>
     </section>
