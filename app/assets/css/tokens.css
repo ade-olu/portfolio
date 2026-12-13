@@ -1,0 +1,201 @@
+/* Design tokens from Figma, named like their Figma code syntax */
+
+@theme {
+  /* Spacing on the 8pt scale (names are Figma px, values in rem) */
+  --spacing-0: 0;
+  --spacing-4: 0.25rem;
+  --spacing-8: 0.5rem;
+  --spacing-12: 0.75rem;
+  --spacing-16: 1rem;
+  --spacing-24: 1.5rem;
+  --spacing-32: 2rem;
+  --spacing-40: 2.5rem;
+  --spacing-48: 3rem;
+  --spacing-56: 3.5rem;
+  --spacing-64: 4rem;
+  --spacing-80: 5rem;
+  --spacing-96: 6rem;
+  --spacing-120: 7.5rem;
+  --spacing-160: 10rem;
+
+  /* Radius (names are Figma px, values in rem) */
+  --radius-0: 0;
+  --radius-4: 0.25rem;
+  --radius-8: 0.5rem;
+  --radius-16: 1rem;
+  --radius-24: 1.5rem;
+  --radius-full: 999px;
+
+  /* Effects */
+  --shadow-mockup:
+    0 1px 3px rgb(15 18 33 / 0.04), 0 16px 40px rgb(15 18 33 / 0.08);
+  --blur-navbar: 24px;
+
+  /* Colors for any utility (dark values are in .dark) */
+  --color-status-available: var(--green-700);
+
+  --color-project-footyseasons: var(--project-footyseasons);
+  --color-project-footyseasons-text: var(--project-footyseasons-deep);
+  --color-project-talkease: var(--project-talkease);
+  --color-project-vect: var(--project-vect);
+  --color-project-workdesign: var(--project-workdesign);
+  --color-project-travu: var(--project-travu);
+  --color-project-travu-blue: var(--project-travu-blue);
+  --color-project-weatherly: var(--project-weatherly);
+  --color-project-findfont: var(--project-findfont);
+
+  --color-gallery-neutral: var(--neutral-50);
+  --color-gallery-snkrs: var(--gallery-snkrs);
+  --color-gallery-justvibe: var(--gallery-justvibe);
+  --color-gallery-wallet: var(--gallery-wallet);
+  --color-gallery-ear1: var(--gallery-ear1);
+  --color-gallery-tripvoyager: var(--gallery-tripvoyager);
+  --color-gallery-liveaccess: var(--gallery-liveaccess);
+
+  --color-tooltip-orange: var(--orange-100);
+  --color-tooltip-green: var(--green-100);
+  --color-tooltip-blue: var(--blue-100);
+  --color-tooltip-red: var(--red-100);
+  --color-tooltip-pink: var(--pink-100);
+  --color-tooltip-mint: var(--mint-100);
+}
+
+:root {
+  /* Neutral primitives */
+  --neutral-0: #ffffff;
+  --neutral-25: #fafaf7;
+  --neutral-50: #f5f5f3;
+  --neutral-100: #f0f1f2;
+  --neutral-200: #dcdde1;
+  --neutral-300: #b4b7bf;
+  --neutral-400: #858a93;
+  --neutral-500: #6b7080;
+  --neutral-550: #636877;
+  --neutral-600: #3f4551;
+  --neutral-700: #262b3d;
+  --neutral-800: #1a1e2e;
+  --neutral-900: #0f1221;
+  --neutral-950: #0b0d17;
+
+  /* Brand orange */
+  --orange-100: #ffe4dc;
+  --orange-400: #ff7a5c;
+  --orange-500: #fd5531;
+  --orange-600: #e0401e;
+  --orange-950: #2a1209;
+
+  /* Status and tooltip tints */
+  --green-100: #dbfff1;
+  --green-500: #22c55e;
+  --green-700: #15803d;
+  --blue-100: #dbeeff;
+  --red-100: #ffdbe0;
+  --pink-100: #f7dee4;
+  --mint-100: #dbfff6;
+
+  /* Project colors */
+  --project-footyseasons: #2fe6b8;
+  --project-footyseasons-dim: #29bc9a;
+  --project-footyseasons-deep: #0b7f62;
+  --project-talkease: #6c47ff;
+  --project-talkease-dim: #593cd3;
+  --project-vect: #16131d;
+  --project-vect-lift: #1f1b2a;
+  --project-workdesign: #3a4f63;
+  --project-travu: #111827;
+  --project-travu-blue: #0075ff;
+  --project-weatherly: #061f18;
+  --project-tripvoyager: #3e64ff;
+  --project-findfont: #fd5531;
+  --project-ear1: #00070f;
+
+  /* Gallery panel colors */
+  --gallery-snkrs: #d6d6d4;
+  --gallery-justvibe: #fceade;
+  --gallery-justvibe-dim: #5c3626;
+  --gallery-wallet: #dce7fd;
+  --gallery-wallet-dim: #1e396c;
+  --gallery-ear1: #d1f3e4;
+  --gallery-ear1-dim: #0a4f3a;
+  --gallery-tripvoyager: #dce3ff;
+  --gallery-tripvoyager-dim: #1f2f6f;
+  --gallery-liveaccess: #e7e3ff;
+  --gallery-liveaccess-dim: #352e6f;
+
+  /* Font stacks */
+  --font-family-heading:
+    "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-family-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-family-handwriting: "Caveat", cursive;
+
+  /* Semantic colors (light) */
+  --color-bg-page: var(--neutral-25);
+  --color-bg-surface: var(--neutral-0);
+  --color-bg-subtle: var(--neutral-100);
+  --color-bg-inverse: var(--neutral-900);
+  --color-bg-accent: var(--orange-500);
+  --color-bg-accent-subtle: var(--orange-100);
+  --color-bg-footer: var(--neutral-900);
+  --color-bg-callout: var(--neutral-900);
+  --color-bg-navbar-blur: rgb(250 250 247 / 0.8);
+  --color-bg-skeleton: var(--neutral-100);
+  --color-bg-skeleton-footer: var(--neutral-700);
+
+  --color-text-primary: var(--neutral-900);
+  --color-text-secondary: var(--neutral-600);
+  --color-text-tertiary: var(--neutral-550);
+  --color-text-inverse: var(--neutral-25);
+  --color-text-inverse-muted: var(--neutral-400);
+  --color-text-accent: var(--orange-600);
+  --color-text-on-accent: var(--neutral-950);
+  --color-text-on-footer: var(--neutral-25);
+  --color-text-on-footer-muted: var(--neutral-300);
+  --color-text-on-footer-dim: var(--neutral-500);
+
+  --color-border-default: var(--neutral-200);
+  --color-border-strong: var(--neutral-900);
+  --color-border-footer: var(--neutral-700);
+
+  color-scheme: light;
+}
+
+/* Dark mode overrides */
+.dark {
+  --color-bg-page: var(--neutral-950);
+  --color-bg-surface: var(--neutral-900);
+  --color-bg-subtle: var(--neutral-800);
+  --color-bg-inverse: var(--neutral-25);
+  --color-bg-accent-subtle: var(--orange-950);
+  --color-bg-callout: var(--neutral-800);
+  --color-bg-navbar-blur: rgb(11 13 23 / 0.8);
+  --color-bg-skeleton: var(--neutral-800);
+
+  --color-text-primary: var(--neutral-50);
+  --color-text-secondary: var(--neutral-300);
+  --color-text-tertiary: var(--neutral-400);
+  --color-text-inverse: var(--neutral-950);
+  --color-text-inverse-muted: var(--neutral-500);
+  --color-text-accent: var(--orange-400);
+  --color-text-on-footer: var(--neutral-50);
+  --color-text-on-footer-muted: var(--neutral-400);
+
+  --color-border-default: var(--neutral-700);
+  --color-border-strong: var(--neutral-50);
+
+  --color-status-available: var(--green-500);
+
+  --color-project-footyseasons: var(--project-footyseasons-dim);
+  --color-project-footyseasons-text: var(--project-footyseasons);
+  --color-project-talkease: var(--project-talkease-dim);
+  --color-project-vect: var(--project-vect-lift);
+
+  --color-gallery-neutral: var(--neutral-700);
+  --color-gallery-snkrs: var(--neutral-700);
+  --color-gallery-justvibe: var(--gallery-justvibe-dim);
+  --color-gallery-wallet: var(--gallery-wallet-dim);
+  --color-gallery-ear1: var(--gallery-ear1-dim);
+  --color-gallery-tripvoyager: var(--gallery-tripvoyager-dim);
+  --color-gallery-liveaccess: var(--gallery-liveaccess-dim);
+
+  color-scheme: dark;
+}

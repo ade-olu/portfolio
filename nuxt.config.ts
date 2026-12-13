@@ -3,7 +3,7 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineNuxtConfig({
   compatibilityDate: "2026-12-12",
 
-  modules: ["@nuxt/eslint"],
+  modules: ["@nuxt/eslint", "@nuxt/fonts", "@nuxtjs/color-mode"],
 
   css: ["~/assets/css/main.css"],
 
@@ -15,11 +15,46 @@ export default defineNuxtConfig({
     strict: true,
   },
 
+  // Bricolage is imported from fontsource in main.css to keep its optical size axis
+  fonts: {
+    families: [
+      {
+        name: "Plus Jakarta Sans",
+        provider: "google",
+        weights: [400, 500, 600],
+      },
+      { name: "Caveat", provider: "google", weights: [400] },
+      { name: "Bricolage Grotesque Variable", provider: "none" },
+    ],
+    defaults: {
+      styles: ["normal"],
+      subsets: ["latin", "latin-ext"],
+    },
+  },
+
+  // Light/dark follows the system until the visitor toggles it
+  colorMode: {
+    preference: "system",
+    fallback: "light",
+    classSuffix: "",
+    storageKey: "color-mode",
+  },
+
   app: {
     head: {
       htmlAttrs: { lang: "en" },
       title: "Oluwatobiloba Adegbaju - Product Designer & Web Developer",
       link: [{ rel: "icon", type: "image/svg+xml", href: "/logo.svg" }],
+    },
+  },
+
+  // Hide the /foundations token page in production
+  $production: {
+    hooks: {
+      "pages:extend"(pages) {
+        const index = pages.findIndex((page) => page.path === "/foundations");
+        if (index !== -1) pages.splice(index, 1);
+      },
     },
   },
 

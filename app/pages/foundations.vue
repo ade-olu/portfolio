@@ -1,0 +1,250 @@
+<script setup lang="ts">
+// Dev only page to check the tokens against Figma
+useSeoMeta({ title: "Foundations", robots: "noindex" });
+
+const colorMode = useColorMode();
+const toggleMode = () => {
+  colorMode.preference = colorMode.value === "dark" ? "light" : "dark";
+};
+
+const colorGroups: { title: string; tokens: string[] }[] = [
+  {
+    title: "Background",
+    tokens: [
+      "bg-page",
+      "bg-surface",
+      "bg-subtle",
+      "bg-inverse",
+      "bg-accent",
+      "bg-accent-subtle",
+      "bg-footer",
+      "bg-callout",
+      "bg-navbar-blur",
+      "bg-skeleton",
+      "bg-skeleton-footer",
+    ],
+  },
+  {
+    title: "Text",
+    tokens: [
+      "text-primary",
+      "text-secondary",
+      "text-tertiary",
+      "text-inverse",
+      "text-inverse-muted",
+      "text-accent",
+      "text-on-accent",
+      "text-on-footer",
+      "text-on-footer-muted",
+      "text-on-footer-dim",
+    ],
+  },
+  {
+    title: "Border",
+    tokens: ["border-default", "border-strong", "border-footer"],
+  },
+  {
+    title: "Project",
+    tokens: [
+      "project-footyseasons",
+      "project-footyseasons-text",
+      "project-talkease",
+      "project-vect",
+      "project-workdesign",
+      "project-travu",
+      "project-travu-blue",
+      "project-weatherly",
+      "project-findfont",
+    ],
+  },
+  {
+    title: "Gallery",
+    tokens: [
+      "gallery-neutral",
+      "gallery-snkrs",
+      "gallery-justvibe",
+      "gallery-wallet",
+      "gallery-ear1",
+      "gallery-tripvoyager",
+      "gallery-liveaccess",
+    ],
+  },
+  {
+    title: "Tooltip and status",
+    tokens: [
+      "tooltip-orange",
+      "tooltip-green",
+      "tooltip-blue",
+      "tooltip-red",
+      "tooltip-pink",
+      "tooltip-mint",
+      "status-available",
+    ],
+  },
+];
+
+const textStyles: { name: string; class: string; sample: string }[] = [
+  { name: "display/120", class: "text-display-120", sample: "A designer" },
+  { name: "display/104", class: "text-display-104", sample: "hello@tobi" },
+  { name: "display/88", class: "text-display-88", sample: "FootySeasons" },
+  { name: "display/64", class: "text-display-64", sample: "fluent in code." },
+  { name: "display/50", class: "text-display-50", sample: "Work Design" },
+  {
+    name: "heading/48",
+    class: "text-heading-48",
+    sample: "I design and build products.",
+  },
+  { name: "heading/32", class: "text-heading-32", sample: "Selected work" },
+  {
+    name: "heading/24",
+    class: "text-heading-24",
+    sample: "Face-to-face conversation",
+  },
+  {
+    name: "body/18-paragraph",
+    class: "text-body-18",
+    sample: "Product designer and web developer based in Maryland, USA.",
+  },
+  {
+    name: "body/16-paragraph",
+    class: "text-body-16",
+    sample: "Language barriers can make everyday conversations difficult.",
+  },
+  {
+    name: "body/16-semibold",
+    class: "text-body-16-semibold",
+    sample: "LinkedIn",
+  },
+  {
+    name: "label/14-semibold",
+    class: "text-label-14-semibold",
+    sample: "Resume",
+  },
+  { name: "label/14-medium", class: "text-label-14-medium", sample: "2 of 5" },
+  {
+    name: "label/12-caps",
+    class: "text-label-12-caps",
+    sample: "Product design",
+  },
+  { name: "handwriting/32", class: "text-handwriting-32", sample: "that's me" },
+  { name: "handwriting/20", class: "text-handwriting-20", sample: "that's me" },
+];
+
+const spacing = [
+  0, 4, 8, 12, 16, 24, 32, 40, 48, 56, 64, 80, 96, 120, 160,
+] as const;
+const radii = ["0", "4", "8", "16", "24", "full"] as const;
+
+const cssVar = (token: string) => `var(--color-${token})`;
+</script>
+
+<template>
+  <main class="page-container py-80">
+    <header class="flex items-center justify-between gap-24 pb-64">
+      <h1 class="text-display-64">Foundations</h1>
+      <button
+        type="button"
+        class="rounded-full bg-inverse px-24 py-12 text-label-14-semibold text-inverse"
+        @click="toggleMode"
+      >
+        {{ colorMode.value === "dark" ? "Light mode" : "Dark mode" }}
+      </button>
+    </header>
+
+    <section class="pb-96">
+      <h2 class="border-b border-default pb-16 text-heading-32">
+        Color tokens
+      </h2>
+      <div v-for="group in colorGroups" :key="group.title" class="pt-32">
+        <h3 class="pb-16 text-label-12-caps text-tertiary">
+          {{ group.title }}
+        </h3>
+        <ul class="grid grid-cols-2 gap-16 md:grid-cols-4 xl:grid-cols-6">
+          <li
+            v-for="token in group.tokens"
+            :key="token"
+            class="flex flex-col gap-8"
+          >
+            <span
+              class="h-64 rounded-8 border border-default"
+              :style="{ backgroundColor: cssVar(token) }"
+            />
+            <span class="text-label-14-medium">{{ token }}</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="pb-96">
+      <h2 class="border-b border-default pb-16 text-heading-32">Typography</h2>
+      <ul>
+        <li
+          v-for="style in textStyles"
+          :key="style.name"
+          class="flex flex-col gap-8 border-b border-default py-24 md:flex-row md:items-baseline md:gap-32"
+        >
+          <span class="text-label-12-caps text-tertiary md:w-160 md:shrink-0">
+            {{ style.name }}
+          </span>
+          <span :class="style.class">{{ style.sample }}</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="pb-96">
+      <h2 class="border-b border-default pb-16 text-heading-32">Spacing</h2>
+      <ul class="flex flex-col gap-8 pt-32">
+        <li
+          v-for="value in spacing"
+          :key="value"
+          class="flex items-center gap-16"
+        >
+          <span class="w-64 text-label-14-medium">spacing/{{ value }}</span>
+          <span
+            class="h-16 bg-accent"
+            :style="{ width: `var(--spacing-${value})` }"
+          />
+        </li>
+      </ul>
+    </section>
+
+    <section class="pb-96">
+      <h2 class="border-b border-default pb-16 text-heading-32">Radius</h2>
+      <ul class="flex flex-wrap gap-24 pt-32">
+        <li
+          v-for="value in radii"
+          :key="value"
+          class="flex flex-col items-center gap-8"
+        >
+          <span
+            class="size-96 bg-subtle"
+            :style="{ borderRadius: `var(--radius-${value})` }"
+          />
+          <span class="text-label-14-medium">radius/{{ value }}</span>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="border-b border-default pb-16 text-heading-32">Effects</h2>
+      <div class="mt-32 grid gap-48 rounded-16 bg-subtle p-48 md:grid-cols-2">
+        <div
+          class="flex h-160 items-end rounded-8 bg-surface p-24 shadow-mockup"
+        >
+          <span class="text-label-14-medium">shadow/mockup</span>
+        </div>
+        <div class="relative h-160 overflow-hidden rounded-8">
+          <div class="absolute inset-0 bg-project-talkease" />
+          <div
+            class="absolute top-24 left-24 size-80 rounded-full bg-project-footyseasons"
+          />
+          <div
+            class="absolute inset-x-0 bottom-0 flex h-80 items-center border-t border-default bg-navbar-blur px-24 backdrop-blur-navbar"
+          >
+            <span class="text-label-14-medium">blur/navbar</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</template>

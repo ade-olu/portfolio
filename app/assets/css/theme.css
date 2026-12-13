@@ -1,0 +1,189 @@
+/* Turn off Tailwind defaults so only the Figma tokens can be used */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-*: initial;
+  --spacing-*: initial;
+  --spacing: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --blur-*: initial;
+  --text-*: initial;
+  --font-*: initial;
+  --container-*: initial;
+
+  /* Tailwind default breakpoints plus xs at 360px */
+  --breakpoint-xs: 22.5rem;
+
+  --container-content: 80rem; /* 1280 page content */
+  --container-visual: 59.5rem; /* 952 case study visuals */
+  --container-heading: 45rem; /* 720 case study headings */
+  --container-text: 40rem; /* 640 case study paragraphs */
+}
+
+/* Short class names for the semantic colors (bg-page, text-primary, border-default) */
+@theme inline {
+  --background-color-page: var(--color-bg-page);
+  --background-color-surface: var(--color-bg-surface);
+  --background-color-subtle: var(--color-bg-subtle);
+  --background-color-inverse: var(--color-bg-inverse);
+  --background-color-accent: var(--color-bg-accent);
+  --background-color-accent-subtle: var(--color-bg-accent-subtle);
+  --background-color-footer: var(--color-bg-footer);
+  --background-color-callout: var(--color-bg-callout);
+  --background-color-navbar-blur: var(--color-bg-navbar-blur);
+  --background-color-skeleton: var(--color-bg-skeleton);
+  --background-color-skeleton-footer: var(--color-bg-skeleton-footer);
+
+  --text-color-primary: var(--color-text-primary);
+  --text-color-secondary: var(--color-text-secondary);
+  --text-color-tertiary: var(--color-text-tertiary);
+  --text-color-inverse: var(--color-text-inverse);
+  --text-color-inverse-muted: var(--color-text-inverse-muted);
+  --text-color-accent: var(--color-text-accent);
+  --text-color-on-accent: var(--color-text-on-accent);
+  --text-color-on-footer: var(--color-text-on-footer);
+  --text-color-on-footer-muted: var(--color-text-on-footer-muted);
+  --text-color-on-footer-dim: var(--color-text-on-footer-dim);
+
+  --border-color-default: var(--color-border-default);
+  --border-color-strong: var(--color-border-strong);
+  --border-color-footer: var(--color-border-footer);
+
+  --font-heading: var(--font-family-heading);
+  --font-body: var(--font-family-body);
+  --font-handwriting: var(--font-family-handwriting);
+}
+
+/* Figma text styles, one class each (display/120 -> text-display-120) */
+@utility text-display-120 {
+  font-family: var(--font-family-heading);
+  font-weight: 600;
+  font-size: 7.5rem;
+  line-height: 7rem;
+  letter-spacing: -0.04em;
+}
+@utility text-display-104 {
+  font-family: var(--font-family-heading);
+  font-weight: 600;
+  font-size: 6.5rem;
+  line-height: 6.5rem;
+  letter-spacing: -0.03em;
+}
+@utility text-display-88 {
+  font-family: var(--font-family-heading);
+  font-weight: 600;
+  font-size: 5.5rem;
+  line-height: 5.5rem;
+  letter-spacing: -0.03em;
+}
+@utility text-display-64 {
+  font-family: var(--font-family-heading);
+  font-weight: 600;
+  font-size: 4rem;
+  line-height: 4rem;
+  letter-spacing: -0.025em;
+}
+@utility text-display-50 {
+  font-family: var(--font-family-heading);
+  font-weight: 600;
+  font-size: 3.125rem;
+  line-height: 3.375rem;
+  letter-spacing: -0.03em;
+}
+@utility text-heading-48 {
+  font-family: var(--font-family-heading);
+  font-weight: 600;
+  font-size: 3rem;
+  line-height: 3.5rem;
+  letter-spacing: -0.02em;
+}
+@utility text-heading-32 {
+  font-family: var(--font-family-heading);
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 2.5rem;
+  letter-spacing: -0.015em;
+}
+@utility text-heading-24 {
+  font-family: var(--font-family-heading);
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  letter-spacing: -0.01em;
+}
+@utility text-body-18 {
+  font-family: var(--font-family-body);
+  font-weight: 400;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  letter-spacing: 0;
+}
+@utility text-body-16 {
+  font-family: var(--font-family-body);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.75rem;
+  letter-spacing: 0;
+}
+@utility text-body-16-semibold {
+  font-family: var(--font-family-body);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.75rem;
+  letter-spacing: 0;
+}
+@utility text-label-14-semibold {
+  font-family: var(--font-family-body);
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  letter-spacing: 0;
+}
+@utility text-label-14-medium {
+  font-family: var(--font-family-body);
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  letter-spacing: 0;
+}
+@utility text-label-12-caps {
+  font-family: var(--font-family-body);
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+@utility text-handwriting-32 {
+  font-family: var(--font-family-handwriting);
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 2.5rem;
+  letter-spacing: 0;
+}
+@utility text-handwriting-20 {
+  font-family: var(--font-family-handwriting);
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1.5rem;
+  letter-spacing: 0;
+}
+
+/* 16px between paragraphs */
+@utility prose-flow {
+  & > * + * {
+    margin-top: var(--spacing-16);
+  }
+}
+
+/* 1280 content width with responsive side padding */
+@utility page-container {
+  width: 100%;
+  max-width: calc(var(--container-content) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}

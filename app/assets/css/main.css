@@ -1,1 +1,5 @@
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+@import "./theme.css";
+@import "./tokens.css";
+@import "./base.css";
