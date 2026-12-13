@@ -44,6 +44,12 @@
     text-wrap: pretty;
   }
 
+  /* Tailwind 4 resets buttons to the default arrow, bring the pointer back */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
   ::selection {
     background-color: var(--color-bg-accent);
     color: var(--color-text-on-accent);
