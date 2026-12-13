@@ -16,14 +16,7 @@ async function onClick(event: MouseEvent) {
   if (!(await copy(email))) window.location.href = `mailto:${email}`;
 }
 
-const label = reactive({ show: false, x: 0, y: 0 });
-
-function onMove(event: PointerEvent) {
-  if (event.pointerType !== "mouse" || !finePointer?.matches) return;
-  label.show = true;
-  label.x = event.clientX;
-  label.y = event.clientY;
-}
+const label = useFollowPointer();
 </script>
 
 <template>
@@ -35,8 +28,8 @@ function onMove(event: PointerEvent) {
       :href="`mailto:${email}`"
       class="email text-display-50 whitespace-nowrap text-on-footer transition-[color,text-shadow] duration-180 ease-out motion-reduce:transition-none md:text-display-104 md:pointer-fine:text-on-footer-dim md:pointer-fine:hover:text-on-footer md:pointer-fine:hover:text-shadow-glow md:pointer-fine:focus-visible:text-on-footer md:pointer-fine:focus-visible:text-shadow-glow"
       @click="onClick"
-      @pointermove="onMove"
-      @pointerleave="label.show = false"
+      @pointermove="label.move"
+      @pointerleave="label.hide"
     >
       <span class="block md:inline">{{ name }}</span>
       <span class="block md:inline">@{{ domain }}</span>
@@ -47,10 +40,10 @@ function onMove(event: PointerEvent) {
 
     <Teleport to="body">
       <UiCursorLabel
-        v-show="label.show"
+        v-show="label.pointer.show"
         surface="footer"
         class="pointer-events-none fixed top-0 left-0 z-50"
-        :style="{ translate: `${label.x + 16}px ${label.y + 16}px` }"
+        :style="label.style.value"
         aria-hidden="true"
       >
         {{ copied ? "Copied" : "Copy email" }}

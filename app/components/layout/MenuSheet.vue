@@ -7,45 +7,21 @@ const { active } = defineProps<{ active: NavLinkId }>();
 const sheet = useTemplateRef<HTMLElement>("sheet");
 const drag = ref(0);
 let startY: number | null = null;
-let returnFocus: HTMLElement | null = null;
 
 function close() {
   open.value = false;
 }
 
-// Lock the page, move focus into the sheet and give it back on close
-watch(open, async (isOpen) => {
-  document.documentElement.style.overflow = isOpen ? "hidden" : "";
-  if (isOpen) {
-    returnFocus = document.activeElement as HTMLElement | null;
-    await nextTick();
-    // focus the sheet itself so a tap doesn't ring the first link
-    sheet.value?.focus();
-  } else {
-    drag.value = 0;
-    returnFocus?.focus();
-  }
+// Focus the sheet itself so a tap doesn't ring the first link
+const { trapTab } = useDialog(sheet, open, () => sheet.value);
+
+watch(open, (isOpen) => {
+  if (!isOpen) drag.value = 0;
 });
 
-onBeforeUnmount(() => {
-  document.documentElement.style.overflow = "";
-});
-
-// Esc closes, Tab stays inside the sheet
 function onKeydown(event: KeyboardEvent) {
   if (event.key === "Escape") return close();
-  if (event.key !== "Tab" || !sheet.value) return;
-  const items = [...sheet.value.querySelectorAll<HTMLElement>("a, button")];
-  const first = items[0];
-  const last = items.at(-1);
-  const current = document.activeElement;
-  if (event.shiftKey && (current === first || current === sheet.value)) {
-    event.preventDefault();
-    last?.focus();
-  } else if (!event.shiftKey && current === last) {
-    event.preventDefault();
-    first?.focus();
-  }
+  trapTab(event);
 }
 
 // Swipe down on the handle to close

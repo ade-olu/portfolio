@@ -86,6 +86,7 @@ onBeforeUnmount(() => desktop?.removeEventListener("change", onBreakpoint));
         </UiButton>
       </div>
     </div>
+    <UiScrollProgress v-if="route.meta.scrollProgress" />
   </header>
 
   <LayoutMenuSheet v-model:open="menuOpen" :active="active" />

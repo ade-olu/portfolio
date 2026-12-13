@@ -1,8 +1,27 @@
 <script setup lang="ts">
 import type { IconName } from "~/components/ui/Icon.vue";
 
+import { otherPages } from "~/data/work-design";
+
 // Dev only page to check the tokens against Figma
 useSeoMeta({ title: "Foundations", robots: "noindex" });
+definePageMeta({ scrollProgress: true });
+
+const lightbox = useTemplateRef("lightbox");
+const lightboxItems: LightboxItem[] = [
+  {
+    src: "/images/talkease/persona-funmi.png",
+    alt: "Persona card for Funmi, a nurse assistant",
+    name: "Persona: Funmi",
+  },
+  ...otherPages.slice(0, 1),
+  {
+    src: "/images/talkease/flowchart.png",
+    alt: "TalkEase interaction flowchart of every screen and how to reach it",
+    name: "Interaction flowchart",
+    zoom: true,
+  },
+];
 
 const colorGroups: { title: string; tokens: string[] }[] = [
   {
@@ -353,6 +372,31 @@ const tooltipColors = [
             <UiNowPlaying />
             <UiActivity />
           </div>
+        </div>
+
+        <div class="max-w-visual">
+          <CaseStudyCarousel
+            title="More pages from the redesign"
+            :slides="otherPages"
+          />
+        </div>
+
+        <div class="flex gap-16">
+          <button
+            v-for="(item, i) in lightboxItems"
+            :key="item.src"
+            type="button"
+            class="w-120 overflow-hidden rounded-8 bg-subtle"
+            :aria-label="`Open ${item.name}`"
+            @click="lightbox?.open(i, $event.currentTarget)"
+          >
+            <img
+              :src="item.src"
+              :alt="item.alt"
+              class="aspect-square object-cover"
+            />
+          </button>
+          <UiLightbox ref="lightbox" :items="lightboxItems" />
         </div>
 
         <div class="flex items-center gap-16" aria-busy="true">

@@ -38,6 +38,14 @@
   --background-color-navbar-blur: var(--color-bg-navbar-blur);
   --background-color-skeleton: var(--color-bg-skeleton);
   --background-color-skeleton-footer: var(--color-bg-skeleton-footer);
+  --background-color-lightbox: var(--color-bg-lightbox);
+  --background-color-lightbox-button: var(--color-bg-lightbox-button);
+  --background-color-lightbox-button-hover: var(
+    --color-bg-lightbox-button-hover
+  );
+  --background-color-lightbox-button-disabled: var(
+    --color-bg-lightbox-button-disabled
+  );
 
   --text-color-primary: var(--color-text-primary);
   --text-color-secondary: var(--color-text-secondary);
