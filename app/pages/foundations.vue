@@ -4,11 +4,6 @@ import type { IconName } from "~/components/ui/Icon.vue";
 // Dev only page to check the tokens against Figma
 useSeoMeta({ title: "Foundations", robots: "noindex" });
 
-const colorMode = useColorMode();
-const toggleMode = () => {
-  colorMode.preference = colorMode.value === "dark" ? "light" : "dark";
-};
-
 const colorGroups: { title: string; tokens: string[] }[] = [
   {
     title: "Background",
@@ -163,16 +158,8 @@ const tooltipColors = [
 
 <template>
   <main class="page-container py-80">
-    <header class="flex items-center justify-between gap-24 pb-64">
-      <h1 class="text-display-64">Foundations</h1>
-      <button
-        type="button"
-        class="rounded-full bg-inverse px-24 py-12 text-label-14-semibold text-inverse"
-        @click="toggleMode"
-      >
-        {{ colorMode.value === "dark" ? "Light mode" : "Dark mode" }}
-      </button>
-    </header>
+    <!-- Dark mode is the navbar's theme toggle -->
+    <h1 class="pb-64 text-display-64">Foundations</h1>
 
     <section class="pb-96">
       <h2 class="border-b border-default pb-16 text-heading-32">

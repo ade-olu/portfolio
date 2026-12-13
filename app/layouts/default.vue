@@ -1,5 +1,6 @@
 <template>
-  <div>
+  <div class="flex min-h-dvh flex-col">
+    <LayoutNavbar />
     <slot />
   </div>
 </template>

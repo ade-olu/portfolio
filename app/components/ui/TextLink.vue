@@ -25,7 +25,7 @@ const color = computed(() => {
     :to="to"
     :target="external ? '_blank' : undefined"
     :aria-current="active ? 'page' : undefined"
-    class="group inline-flex h-24 overflow-hidden text-label-14-semibold transition-colors duration-300 ease-roll"
+    class="group inline-flex h-24 items-start overflow-hidden text-label-14-semibold transition-colors duration-300 ease-roll"
     :class="color"
   >
     <span

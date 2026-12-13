@@ -31,6 +31,11 @@
     0 1px 3px rgb(15 18 33 / 0.04), 0 16px 40px rgb(15 18 33 / 0.08);
   --blur-navbar: 24px;
 
+  /* Menu sheet effects from the Figma frame (not variables there) */
+  --shadow-sheet: 0 -8px 40px rgb(15 18 33 / 0.16);
+  --blur-scrim: 4px;
+  --color-scrim: rgb(15 18 33 / 0.4);
+
   /* Motion from the Figma specs */
   --ease-roll: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-lift: cubic-bezier(0.2, 0, 0, 1);
