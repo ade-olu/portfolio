@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="34.9423" height="34.9423" viewBox="0 0 34.9423 34.9423" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="z-large">
+<path id="z-fill" d="M1.58829 1.58829H33.354V9.9268L14.0961 25.0155H33.354V33.354H1.58829V25.0155L20.8463 9.9268H1.58829V1.58829Z" fill="#FD5531" stroke-width="3.17658" stroke-linejoin="round" stroke="#FD5531"/>
+<path id="z-shading" d="M1.58829 1.58829H33.354V9.9268L14.0961 25.0155H33.354V33.354H1.58829V25.0155L20.8463 9.9268H1.58829V1.58829Z" fill="url(#paint0_linear_0_16)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_16" x1="1.58829" y1="1.58829" x2="33.354" y2="33.354" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.18"/>
+<stop offset="0.5" stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="#0F1221" stop-opacity="0.25"/>
+</linearGradient>
+</defs>
+</svg>

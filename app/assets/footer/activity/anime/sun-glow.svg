@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="57.3451" height="57.3451" viewBox="0 0 57.3451 57.3451" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="sun-glow" d="M28.6726 57.3451C44.508 57.3451 57.3451 44.508 57.3451 28.6726C57.3451 12.8371 44.508 0 28.6726 0C12.8371 0 0 12.8371 0 28.6726C0 44.508 12.8371 57.3451 28.6726 57.3451Z" fill="url(#paint0_radial_0_39)"/>
+<defs>
+<radialGradient id="paint0_radial_0_39" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(28.6726 28.6726) scale(28.6726)">
+<stop stop-color="#FFF3E6"/>
+<stop offset="0.5" stop-color="#FFD7BF"/>
+<stop offset="1" stop-color="#FFB894" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

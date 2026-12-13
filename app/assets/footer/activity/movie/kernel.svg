@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20.2928" height="20.2928" viewBox="0 0 20.2928 20.2928" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="kernel">
+<path id="kernel-fill" d="M10.1464 20.2928C15.7501 20.2928 20.2928 15.7501 20.2928 10.1464C20.2928 4.5427 15.7501 0 10.1464 0C4.54269 0 0 4.5427 0 10.1464C0 15.7501 4.54269 20.2928 10.1464 20.2928Z" fill="#FFF3DC"/>
+<path id="kernel-shading" d="M10.1464 20.2928C15.7501 20.2928 20.2928 15.7501 20.2928 10.1464C20.2928 4.5427 15.7501 0 10.1464 0C4.54269 0 0 4.5427 0 10.1464C0 15.7501 4.54269 20.2928 10.1464 20.2928Z" fill="url(#paint0_radial_0_19)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_19" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(7.10248 6.08784) scale(15.2196 15.2196)">
+<stop stop-color="#8A5A1C" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#8A5A1C" stop-opacity="0"/>
+<stop offset="1" stop-color="#8A5A1C" stop-opacity="0.35"/>
+</radialGradient>
+</defs>
+</svg>

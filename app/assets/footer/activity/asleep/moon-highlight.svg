@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="19.8536" height="31.7658" viewBox="0 0 19.8536 31.7658" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="moon-highlight" d="M9.9268 31.7658C15.4092 31.7658 19.8536 24.6547 19.8536 15.8829C19.8536 7.11101 15.4092 0 9.9268 0C4.44438 0 0 7.11101 0 15.8829C0 24.6547 4.44438 31.7658 9.9268 31.7658Z" fill="url(#paint0_radial_0_31)"/>
+<defs>
+<radialGradient id="paint0_radial_0_31" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(9.9268 15.8829) scale(9.9268 15.8829)">
+<stop stop-color="white" stop-opacity="0.5"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

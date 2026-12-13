@@ -7,6 +7,15 @@ import { otherPages } from "~/data/work-design";
 useSeoMeta({ title: "Foundations", robots: "noindex" });
 definePageMeta({ scrollProgress: true });
 
+const idleActivities: IdleActivity[] = [
+  "working",
+  "asleep",
+  "movie",
+  "anime",
+  "gaming",
+];
+const liveScore = ref<[number, number]>([2, 1]);
+
 const lightbox = useTemplateRef("lightbox");
 const lightboxItems: LightboxItem[] = [
   {
@@ -371,6 +380,28 @@ const tooltipColors = [
           <div class="flex flex-col gap-24">
             <UiNowPlaying />
             <UiActivity />
+          </div>
+        </div>
+
+        <div
+          class="grid gap-24 rounded-16 bg-footer p-32 sm:grid-cols-2 md:grid-cols-3"
+        >
+          <UiActivity
+            v-for="idle in idleActivities"
+            :key="idle"
+            state="idle"
+            :idle="idle"
+          />
+          <div class="flex flex-col items-start gap-16">
+            <UiActivity
+              state="match"
+              label="Watching"
+              :text="`Barça vs Sevilla, ${liveScore[0]}-${liveScore[1]} (54’)`"
+              :score="liveScore"
+            />
+            <UiPillButton @click="liveScore = [liveScore[0] + 1, liveScore[1]]">
+              Barça scores
+            </UiPillButton>
           </div>
         </div>
 

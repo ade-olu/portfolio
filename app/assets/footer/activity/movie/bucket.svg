@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="97.5616" height="82.7341" viewBox="0 0 97.5616 82.7341" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="bucket">
+<path id="bucket-body" d="M3.90234 5.46533L19.1219 76.4902C19.9024 80.3926 23.0244 82.7341 26.9269 82.7341H70.6345C74.5369 82.7341 77.6589 80.3926 78.4394 76.4902L93.659 5.46533H3.90234Z" fill="#FAFAF7"/>
+<path id="stripe-1" d="M27.7061 5.46533H42.1452L44.4866 82.7341H31.6085L27.7061 5.46533Z" fill="#FD5531"/>
+<path id="stripe-2" d="M55.4135 5.46533H69.8526L65.9501 82.7341H53.072L55.4135 5.46533Z" fill="#FD5531"/>
+<path id="bucket-shading" d="M3.90234 5.46533L19.1219 76.4902C19.9024 80.3926 23.0244 82.7341 26.9269 82.7341H70.6345C74.5369 82.7341 77.6589 80.3926 78.4394 76.4902L93.659 5.46533H3.90234Z" fill="url(#paint0_linear_0_4)"/>
+<path id="rim" d="M92.0981 0H5.46345C2.44607 0 0 2.44607 0 5.46345C0 8.48082 2.44607 10.9269 5.46345 10.9269H92.0981C95.1155 10.9269 97.5616 8.48082 97.5616 5.46345C97.5616 2.44607 95.1155 0 92.0981 0Z" fill="#FAFAF7"/>
+<path id="rim-shading" d="M92.0981 0H5.46345C2.44607 0 0 2.44607 0 5.46345C0 8.48082 2.44607 10.9269 5.46345 10.9269H92.0981C95.1155 10.9269 97.5616 8.48082 97.5616 5.46345C97.5616 2.44607 95.1155 0 92.0981 0Z" fill="url(#paint1_linear_0_4)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_4" x1="3.90234" y1="5.46533" x2="93.659" y2="5.46533" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0F1221" stop-opacity="0.32"/>
+<stop offset="0.35" stop-color="#0F1221" stop-opacity="0"/>
+<stop offset="0.6" stop-color="#0F1221" stop-opacity="0.04"/>
+<stop offset="1" stop-color="#0F1221" stop-opacity="0.36"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_4" x1="0" y1="0" x2="97.5616" y2="0" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0F1221" stop-opacity="0.32"/>
+<stop offset="0.35" stop-color="#0F1221" stop-opacity="0"/>
+<stop offset="0.6" stop-color="#0F1221" stop-opacity="0.04"/>
+<stop offset="1" stop-color="#0F1221" stop-opacity="0.36"/>
+</linearGradient>
+</defs>
+</svg>

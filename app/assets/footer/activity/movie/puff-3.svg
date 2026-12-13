@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="35.9027" height="35.9027" viewBox="0 0 35.9027 35.9027" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="puff-3">
+<path id="puff-fill" d="M17.9513 35.9027C27.8656 35.9027 35.9027 27.8656 35.9027 17.9513C35.9027 8.03708 27.8656 0 17.9513 0C8.03708 0 0 8.03708 0 17.9513C0 27.8656 8.03708 35.9027 17.9513 35.9027Z" fill="#FFF3DC"/>
+<path id="puff-shading" d="M17.9513 35.9027C27.8656 35.9027 35.9027 27.8656 35.9027 17.9513C35.9027 8.03708 27.8656 0 17.9513 0C8.03708 0 0 8.03708 0 17.9513C0 27.8656 8.03708 35.9027 17.9513 35.9027Z" fill="url(#paint0_radial_0_40)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_40" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(12.5659 10.7708) scale(26.927 26.927)">
+<stop stop-color="#8A5A1C" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#8A5A1C" stop-opacity="0"/>
+<stop offset="1" stop-color="#8A5A1C" stop-opacity="0.35"/>
+</radialGradient>
+</defs>
+</svg>
