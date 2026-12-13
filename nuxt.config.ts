@@ -1,3 +1,5 @@
+import tailwindcss from "@tailwindcss/vite";
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   // Remove 'target: static' - Nuxt 4 handles this automatically
@@ -87,8 +89,9 @@ export default defineNuxtConfig({
     "~/assets/styles/tailwind.css",
   ],
 
-  // Modules
-  modules: ["@nuxtjs/tailwindcss"],
+  vite: {
+    plugins: [tailwindcss()],
+  },
 
   // Components auto-import (enabled by default, but explicit is clear)
   components: true,

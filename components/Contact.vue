@@ -6,7 +6,7 @@
     <div class="flex flex-col items-center justify-center w-full">
       <!-- Heading -->
       <Heading
-        accent-img-class="w-[8.5rem] phone-sm:w-[9.5rem] tablet-xs:w-44 lg:w-[11.5rem] 2xl:w-60"
+        accent-img-class="w-34 phone-sm:w-38 tablet-xs:w-44 lg:w-46 2xl:w-60"
         >Contact</Heading
       >
 
@@ -58,7 +58,7 @@
         <!-- Submit Button -->
         <button
           type="submit"
-          class="focus:outline-none bg-black-primary font-bold text-white-soft px-14 py-5 rounded-full phone-sm:px-20 tablet-xs:text-lg 2xl:py-7 desktop:text-xl 2xl:px-20 transition-all duration-300 hover:bg-opacity-90 active:scale-95"
+          class="focus:outline-hidden bg-black-primary font-bold text-white-soft px-14 py-5 rounded-full phone-sm:px-20 tablet-xs:text-lg 2xl:py-7 desktop:text-xl 2xl:px-20 transition-all duration-300 hover:bg-black-primary/90 active:scale-95"
           style="cursor: none"
         >
           Send
@@ -78,16 +78,16 @@
 
 .form-input {
   background: transparent;
-  border-bottom: 1.5px solid theme("colors.gray");
+  border-bottom: 1.5px solid #858a93;
   width: 100%;
   padding: 0.625rem 0;
   font-size: 16px;
-  color: theme("colors.black-primary");
+  color: #0f1221;
   transition: all 300ms;
 }
 
 .form-input::placeholder {
-  color: theme("colors.gray");
+  color: #858a93;
 }
 
 .form-input:focus {
@@ -99,7 +99,7 @@
   bottom: 0;
   left: 50%;
   width: 0;
-  border-bottom: 1.5px solid theme("colors.brand-orange");
+  border-bottom: 1.5px solid #fd5531;
   transition: all 400ms ease;
 }
 

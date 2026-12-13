@@ -114,19 +114,22 @@
   font-style: normal;
 }
 
-html {
-  font-family: "Plus Jakarta Sans";
-  background-color: #fafafa;
-}
+/* In the base layer so utility classes can override it */
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans";
+    background-color: #fafafa;
+  }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-}
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+  }
 
-* {
-  cursor: none;
+  * {
+    cursor: none;
+  }
 }
 </style>

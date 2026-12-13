@@ -9,7 +9,7 @@
 
     <!-- Project content -->
     <div
-      class="max-w-[45rem] mx-auto px-6 pb-16 tablet-xs:pb-24 desktop:max-w-[48rem]"
+      class="max-w-180 mx-auto px-6 pb-16 tablet-xs:pb-24 desktop:max-w-3xl"
       :class="{ change: zIndex }"
     >
       <!-- Heading -->
@@ -59,7 +59,7 @@
 
       <!-- Background -->
       <div
-        class="w-full h-[15rem] my-14 bg-talkease rounded-sm flex justify-center align-middle tablet-xs:my-16 tablet-xs:h-[25rem]"
+        class="w-full h-60 my-14 bg-talkease rounded-xs flex justify-center align-middle tablet-xs:my-16 tablet-xs:h-100"
         data-cursor-hover
       >
         <img
@@ -87,10 +87,10 @@
         ></HeadingContent>
 
         <!-- Design question -->
-        <div class="bg-black-primary p-6 rounded-sm w-full" data-cursor-hover>
+        <div class="bg-black-primary p-6 rounded-xs w-full" data-cursor-hover>
           <ProjectMeta
             label="The Design Question"
-            metaClass="!text-[#A2A4AD]"
+            metaClass="text-[#A2A4AD]!"
           ></ProjectMeta>
           <p
             class="mt-4 text-background-light text-lg tablet-xs:text-xl desktop:text-2xl"
@@ -131,12 +131,12 @@
           <!-- Persona 1 -->
           <img
             src="../../assets/works/talkease/user-persona-1.svg"
-            class="w-full h-auto mt-8 rounded-sm"
+            class="w-full h-auto mt-8 rounded-xs"
           />
           <!-- Persona 2 -->
           <img
             src="../../assets/works/talkease/user-persona-2.svg"
-            class="w-full h-auto mt-8 rounded-sm"
+            class="w-full h-auto mt-8 rounded-xs"
           />
         </HeadingContent>
 
@@ -161,13 +161,13 @@
           <!-- Interaction design flowchart -->
           <img
             src="../../assets/works/talkease/interaction-design-flowchart.svg"
-            class="w-full h-auto mt-8 rounded-sm"
+            class="w-full h-auto mt-8 rounded-xs"
           />
         </HeadingContent>
 
         <!-- See the interactive prototype -->
         <div
-          class="bg-black-primary px-6 py-8 rounded-sm w-full flex flex-wrap gap-6 justify-between"
+          class="bg-black-primary px-6 py-8 rounded-xs w-full flex flex-wrap gap-6 justify-between"
           data-cursor-hover
         >
           <p
@@ -178,7 +178,7 @@
           <!-- Open prototype btn -->
           <a
             href="https://www.figma.com/proto/CygYWPXu7RDKHe3WY1J9Q9/TalkEase-Project?node-id=2072-1138&p=f&viewport=9%2C-280%2C0.36&t=CzGlbmOi69vPJV1D-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=2072%3A1138&show-proto-sidebar=1&page-id=0%3A1"
-            class="bg-brand-orange text-background-light font-bold rounded-full px-6 py-4 text-base transition-all duration-300 hover:bg-opacity-90 active:scale-95 tablet-xs:text-lg desktop:text-xl"
+            class="bg-brand-orange text-background-light font-bold rounded-full px-6 py-4 text-base transition-all duration-300 hover:bg-brand-orange/90 active:scale-95 tablet-xs:text-lg desktop:text-xl"
             target="_blank"
           >
             Open prototype ↗

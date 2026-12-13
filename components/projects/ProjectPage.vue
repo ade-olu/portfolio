@@ -39,7 +39,7 @@
             :href="liveUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="bg-black-primary text-white-soft inline-flex items-center gap-2 px-6 py-3 mt-6 font-bold rounded-full transition-all duration-300 hover:shadow-lg hover:scale-105 hover:bg-opacity-90 active:scale-95 focus:outline-none focus:ring-2 focus:ring-brand-orange focus:ring-offset-2 tablet-xs:mt-8 tablet-xs:px-8 tablet-xs:py-3.5 tablet-xs:text-lg desktop:text-xl"
+            class="bg-black-primary text-white-soft inline-flex items-center gap-2 px-6 py-3 mt-6 font-bold rounded-full transition-all duration-300 hover:shadow-lg hover:scale-105 hover:bg-black-primary/90 active:scale-95 focus:outline-hidden focus:ring-2 focus:ring-brand-orange focus:ring-offset-2 tablet-xs:mt-8 tablet-xs:px-8 tablet-xs:py-3.5 tablet-xs:text-lg desktop:text-xl"
           >
             <span>{{ buttonLink }}</span>
             <!-- Link SVG icon -->

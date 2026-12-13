@@ -32,7 +32,7 @@
         <!-- CTA Button -->
         <button
           @click="$emit('scrollToContact')"
-          class="focus:outline-none bg-black-primary font-bold text-white-soft px-14 py-5 rounded-full mt-8 phone-sm:px-20 tablet-xs:text-lg tablet-xs:mt-10 2xl:py-7 desktop:text-xl 2xl:px-20 transition-all duration-300 hover:bg-opacity-90 active:scale-95"
+          class="focus:outline-hidden bg-black-primary font-bold text-white-soft px-14 py-5 rounded-full mt-8 phone-sm:px-20 tablet-xs:text-lg tablet-xs:mt-10 2xl:py-7 desktop:text-xl 2xl:px-20 transition-all duration-300 hover:bg-black-primary/90 active:scale-95"
           style="cursor: none"
         >
           Get In Touch

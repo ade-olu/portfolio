@@ -3,7 +3,7 @@
     <div
       v-for="item in items"
       :key="item.title"
-      class="bg-light-orange rounded-sm border border-black-primary border-opacity-10 p-6"
+      class="bg-light-orange rounded-xs border border-black-primary/10 p-6"
       data-cursor-hover
     >
       <div

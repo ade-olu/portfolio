@@ -64,7 +64,7 @@
 
       <!-- Navbar -->
       <nav
-        class="relative z-[35] transition-colors duration-300"
+        class="relative z-35 transition-colors duration-300"
         :class="isActive ? 'bg-background-light' : 'bg-white-soft'"
         id="nav"
       >
@@ -73,7 +73,7 @@
             class="flex h-auto items-center justify-between p-8 tablet-xs:py-10 tablet-xs:px-16"
           >
             <!-- Logo -->
-            <a href="/" class="relative flex-shrink-0" data-cursor-hover>
+            <a href="/" class="relative shrink-0" data-cursor-hover>
               <img
                 class="h-12 w-auto tablet-xs:h-14 2xl:h-16"
                 src="../../assets/logo.svg"
@@ -129,7 +129,7 @@
             </div>
 
             <!-- Mobile Hamburger -->
-            <div class="relative flex flex-shrink-0 items-center lg:hidden">
+            <div class="relative flex shrink-0 items-center lg:hidden">
               <div
                 class="hamburger-menu"
                 @click="menu"
@@ -149,7 +149,7 @@
         v-if="isVisible"
       >
         <div
-          class="modal pointer-events-auto flex w-full max-w-md flex-col rounded-sm bg-background-light p-8 lg:p-12"
+          class="modal pointer-events-auto flex w-full max-w-md flex-col rounded-xs bg-background-light p-8 lg:p-12"
         >
           <div class="flex items-start justify-between">
             <ul
@@ -180,7 +180,7 @@
 
             <!-- Close Modal -->
             <button
-              class="transition-transform hover:scale-110 focus:outline-none"
+              class="transition-transform hover:scale-110 focus:outline-hidden"
               @click="visible"
               data-cursor-hover
               aria-label="Close modal"

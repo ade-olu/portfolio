@@ -1,7 +1,7 @@
 <template>
   <div
     :class="[
-      'relative rounded-sm grid justify-center items-center group hover:rounded-xl transition-all duration-500',
+      'relative rounded-xs grid justify-center items-center group hover:rounded-xl transition-all duration-500',
       project.bgColor,
       project.rowSpan,
     ]"
@@ -20,7 +20,7 @@
     <NuxtLink
       :to="project.route"
       data-cursor-hover
-      class="project-overlay z-10 rounded-sm absolute inset-0 group-hover:rounded-xl transition-all duration-500"
+      class="project-overlay z-10 rounded-xs absolute inset-0 group-hover:rounded-xl transition-all duration-500"
     >
       <div class="overlay-inner w-full h-full">
         <div

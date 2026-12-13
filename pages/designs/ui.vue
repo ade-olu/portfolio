@@ -11,7 +11,7 @@
       :class="{ change: zIndex }"
     >
       <Heading
-        accent-img-class="w-[8.5rem] phone-sm:w-[9.5rem] tablet-xs:w-44 lg:w-[11.5rem] 2xl:w-60"
+        accent-img-class="w-34 phone-sm:w-38 tablet-xs:w-44 lg:w-46 2xl:w-60"
         >Designs</Heading
       >
       <DesignsNav variant="ui" />
@@ -65,7 +65,7 @@ const galleryItems = [
     alt: "Vect",
     containerClass:
       "absolute p-8 tablet-xs:top-0 tablet-xs:p-10 tablet-xs:pb-0 lg:top-auto lg:p-10",
-    imageClass: "w-full rounded-sm",
+    imageClass: "w-full rounded-xs",
   },
   // Snkrs Web Design
   {
@@ -75,7 +75,7 @@ const galleryItems = [
     image: snkrsImage,
     alt: "Snkrs",
     containerClass: "absolute top-0 p-8 pb-0 tablet-xs:p-10 tablet-xs:pb-0",
-    imageClass: "w-full rounded-sm",
+    imageClass: "w-full rounded-xs",
   },
   // JustVibe Web Design
   {
@@ -85,7 +85,7 @@ const galleryItems = [
     image: justVibeImage,
     alt: "JustVibe",
     containerClass: "absolute p-8 tablet-xs:p-10",
-    imageClass: "w-full rounded-sm",
+    imageClass: "w-full rounded-xs",
   },
   // JustVibe Web Design (Main Page)
   {
@@ -95,7 +95,7 @@ const galleryItems = [
     image: justVibeMainImage,
     alt: "JustVibe",
     containerClass: "absolute top-0 p-8 pb-0 tablet-xs:p-10 tablet-xs:pb-0",
-    imageClass: "w-full rounded-sm",
+    imageClass: "w-full rounded-xs",
   },
   // Travu Web Design
   {
@@ -105,7 +105,7 @@ const galleryItems = [
     image: travuImage,
     alt: "Travu",
     containerClass: "absolute p-8 tablet-xs:p-10",
-    imageClass: "w-full rounded-sm",
+    imageClass: "w-full rounded-xs",
   },
   // Portfolio Web Design
   {
@@ -115,7 +115,7 @@ const galleryItems = [
     image: portfolioImage,
     alt: "Portfolio",
     containerClass: "absolute top-0 p-8 pb-0 tablet-xs:p-10 tablet-xs:pb-0", // Added top-0
-    imageClass: "w-full rounded-sm",
+    imageClass: "w-full rounded-xs",
   },
   // Wallet App Design
   {
@@ -135,7 +135,7 @@ const galleryItems = [
     image: venzoneImage,
     alt: "VenZone",
     containerClass: "absolute top-0 p-8 pb-0 tablet-xs:p-10 tablet-xs:pb-0",
-    imageClass: "w-full rounded-sm",
+    imageClass: "w-full rounded-xs",
     hasNoise: true,
   },
   // VenZone App Design
@@ -166,7 +166,7 @@ const galleryItems = [
     image: ear1Image,
     alt: "Ear1",
     containerClass: "absolute top-0 p-8 pb-0 tablet-xs:p-10 tablet-xs:pb-0",
-    imageClass: "w-full rounded-sm",
+    imageClass: "w-full rounded-xs",
   },
   {
     id: "ear1-app",

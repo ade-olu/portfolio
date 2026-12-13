@@ -5,7 +5,7 @@
     :technologies="['Figma']"
     live-url="https://tinyurl.com/bdzdcabr"
     button-link="View Prototype"
-    accent-img-class="w-52 phone-sm:w-56 tablet-xs:w-60 lg:w-72 2xl:w-[22rem]"
+    accent-img-class="w-52 phone-sm:w-56 tablet-xs:w-60 lg:w-72 2xl:w-88"
   />
 </template>
 
