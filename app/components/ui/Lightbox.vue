@@ -163,16 +163,21 @@ defineExpose({ open });
         role="dialog"
         aria-modal="true"
         :aria-label="item.name"
-        class="fixed inset-0 z-60 flex flex-col bg-lightbox"
+        class="fixed inset-0 z-60 flex flex-col bg-lightbox backdrop-blur-navbar [--controls:calc(var(--spacing-24)+var(--spacing-48)*2+var(--spacing-16)+var(--spacing-32)+env(safe-area-inset-bottom))]"
       >
         <div
           ref="stage"
-          class="relative flex min-h-0 flex-1 px-24 pt-[calc(var(--spacing-24)+env(safe-area-inset-top))] pb-24 md:p-40"
+          class="relative flex min-h-0 flex-1 flex-col px-24 pb-24 md:px-40 md:pt-96 md:pb-0"
           :class="item.zoom ? 'overflow-hidden' : 'overflow-auto'"
           @click.self="close"
           @touchstart.passive="onTouchStart"
           @touchend.passive="onTouchEnd"
         >
+          <!-- Matches the controls so the image sits in the true center -->
+          <div
+            class="pointer-events-none min-h-[calc(var(--spacing-24)+env(safe-area-inset-top))] shrink basis-[calc(var(--controls)+var(--spacing-24))] md:hidden"
+            aria-hidden="true"
+          />
           <img
             v-if="item.zoom"
             ref="image"
@@ -219,7 +224,7 @@ defineExpose({ open });
         </UiCursorLabel>
 
         <div
-          class="grid grid-cols-[1fr_auto] items-center gap-16 bg-footer px-24 pt-24 pb-[calc(var(--spacing-32)+env(safe-area-inset-bottom))] md:h-96 md:grid-cols-[1fr_auto_auto] md:gap-8 md:px-40 md:py-0"
+          class="grid grid-cols-[1fr_auto] items-center gap-16 px-24 pt-24 pb-[calc(var(--spacing-32)+env(safe-area-inset-bottom))] md:h-96 md:grid-cols-[1fr_auto_auto] md:gap-8 md:px-40 md:py-0"
         >
           <p class="col-start-1 row-start-1 flex gap-16 text-label-14-medium">
             <span class="text-on-footer">{{ item.name }}</span>

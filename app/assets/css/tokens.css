@@ -37,7 +37,7 @@
   --color-scrim: rgb(15 18 33 / 0.4);
 
   /* Lightbox fills from ui/lightbox-button and the lightbox annotation */
-  --color-bg-lightbox: rgb(15 18 33 / 0.9);
+  --color-bg-lightbox: rgb(15 18 33 / 0.75);
   --color-bg-lightbox-button: rgb(255 255 255 / 0.12);
   --color-bg-lightbox-button-hover: rgb(255 255 255 / 0.2);
   --color-bg-lightbox-button-disabled: rgb(255 255 255 / 0.06);
