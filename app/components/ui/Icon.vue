@@ -1,21 +1,21 @@
 <script lang="ts">
 import ArrowRight from "reicon-vue/icons/ArrowRight";
+import ArrowRightUp from "reicon-vue/icons/ArrowRightUp";
 import ArrowUp from "reicon-vue/icons/ArrowUp";
-import ArrowUpRight from "reicon-vue/icons/ArrowUpRight";
 import Dribbble from "reicon-vue/icons/Dribbble";
 import Github from "reicon-vue/icons/Github";
 import Linkedin from "reicon-vue/icons/Linkedin";
 import Lock from "reicon-vue/icons/Lock";
-import Moon from "reicon-vue/icons/Moon";
+import Moon3 from "reicon-vue/icons/Moon3";
 import Mute from "reicon-vue/icons/Mute";
 import VolumeUp from "reicon-vue/icons/VolumeUp";
 
 // Reicon icons, same picks as the Figma icon/* components (size in px)
 const icons = {
-  "arrow-up-right": { icon: ArrowUpRight, weight: "Outline", size: 16 },
+  "arrow-up-right": { icon: ArrowRightUp, weight: "Outline", size: 16 },
   "arrow-right": { icon: ArrowRight, weight: "Outline", size: 16 },
   "arrow-up": { icon: ArrowUp, weight: "Outline", size: 16 },
-  moon: { icon: Moon, weight: "Outline", size: 16 },
+  moon: { icon: Moon3, weight: "Outline", size: 16 },
   lock: { icon: Lock, weight: "Filled", size: 16 },
   sound: { icon: VolumeUp, weight: "Outline", size: 16 },
   "sound-off": { icon: Mute, weight: "Outline", size: 16 },
