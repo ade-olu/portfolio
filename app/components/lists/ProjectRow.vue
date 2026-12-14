@@ -21,7 +21,7 @@ const label = useFollowPointer();
   <component
     :is="tag"
     v-bind="attrs"
-    class="row flex items-center gap-16 border-b border-default py-16 max-md:press-row md:gap-24 md:p-24 md:transition-colors md:duration-200 md:ease-out md:hover:rounded-8 md:hover:border-transparent md:hover:bg-subtle md:focus-visible:rounded-8 md:focus-visible:border-transparent md:focus-visible:bg-subtle"
+    class="row flex items-center gap-16 border-b border-default py-16 max-md:press-row md:gap-24 md:p-24 md:transition-colors md:duration-200 md:ease-out md:hover:border-transparent md:focus-visible:rounded-8 md:focus-visible:border-transparent"
     @pointermove="label.move"
     @pointerleave="label.hide"
   >
