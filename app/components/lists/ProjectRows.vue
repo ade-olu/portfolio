@@ -1,8 +1,5 @@
 <script setup lang="ts">
-const { rows, dim = false } = defineProps<{
-  rows: ProjectRowItem[];
-  dim?: boolean;
-}>();
+const { rows } = defineProps<{ rows: ProjectRowItem[] }>();
 
 const list = useTemplateRef<HTMLUListElement>("list");
 const pill = reactive({ show: false, snap: true, top: 0, height: 0 });
@@ -63,7 +60,7 @@ onBeforeUnmount(() => observer?.disconnect());
     :class="{
       'is-on': pill.show,
       'is-snap': pill.snap,
-      'is-dim': dim && current >= 0,
+      'is-dim': current >= 0,
     }"
     :style="{ '--pill-top': `${pill.top}px`, '--pill-h': `${pill.height}px` }"
     @pointerleave="hide"
@@ -109,6 +106,7 @@ onBeforeUnmount(() => observer?.disconnect());
   transition-property: opacity;
 }
 
+/* The other rows step back so the hovered one leads */
 li {
   transition: opacity 250ms ease-out;
 }

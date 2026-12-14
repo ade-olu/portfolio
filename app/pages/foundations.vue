@@ -417,16 +417,7 @@ const tooltipColors = [
         </div>
         <CardsProjectCard :project="projects[2]!" wide />
 
-        <div class="flex flex-col gap-16">
-          <p class="text-label-12-caps text-tertiary">Sliding pill</p>
-          <ListsProjectRows :rows="projectRows" />
-        </div>
-        <div class="flex flex-col gap-16">
-          <p class="text-label-12-caps text-tertiary">
-            Sliding pill + dimmed rows
-          </p>
-          <ListsProjectRows :rows="projectRows" dim />
-        </div>
+        <ListsProjectRows :rows="projectRows" />
 
         <div class="max-w-visual">
           <CaseStudyCarousel
