@@ -191,7 +191,11 @@ defineExpose({ open });
                 'transition-transform duration-300 ease-lift':
                   zoom.animate.value,
               },
-              zoom.dragging.value ? 'cursor-grabbing' : 'cursor-pointer',
+              zoom.dragging.value
+                ? 'cursor-grabbing'
+                : zoom.zoomed.value
+                  ? 'cursor-zoom-out'
+                  : 'cursor-zoom-in',
             ]"
             :style="zoom.style.value"
             @pointerdown="zoom.onPointerDown"
