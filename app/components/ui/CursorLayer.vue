@@ -9,7 +9,6 @@ let raf = 0;
 let last = 0;
 let showing = false;
 let hiddenAt = -Infinity;
-let still: MediaQueryList | undefined;
 
 function place() {
   if (el.value) el.value.style.translate = `${cur.x + 16}px ${cur.y + 16}px`;
@@ -40,7 +39,7 @@ watch(
     // Back after it faded out: start at the pointer, no glide in from the old spot
     const fresh = !showing && now - hiddenAt > 150;
     showing = true;
-    if (fresh || still?.matches) {
+    if (fresh || prefersReducedMotion()) {
       snap.value = true;
       cur.x = cursorLabel.x;
       cur.y = cursorLabel.y;
@@ -65,10 +64,6 @@ function observe(node: unknown) {
   ro?.disconnect();
   if (node instanceof HTMLElement) ro?.observe(node);
 }
-
-onMounted(() => {
-  still = matchMedia("(prefers-reduced-motion: reduce)");
-});
 
 onBeforeUnmount(() => {
   cancelAnimationFrame(raf);

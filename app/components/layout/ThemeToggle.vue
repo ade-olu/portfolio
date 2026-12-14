@@ -4,8 +4,7 @@ const colorMode = useColorMode();
 // The new mode grows out of the toggle in a circle
 async function toggle(event: MouseEvent) {
   const next = colorMode.value === "dark" ? "light" : "dark";
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!document.startViewTransition || still) {
+  if (!document.startViewTransition || prefersReducedMotion()) {
     colorMode.preference = next;
     return;
   }

@@ -74,8 +74,7 @@ export function useZoomPan(
   }
 
   function smoothly(change: () => void) {
-    animate.value = !window.matchMedia("(prefers-reduced-motion: reduce)")
-      .matches;
+    animate.value = !prefersReducedMotion();
     change();
     setTimeout(() => (animate.value = false), 300);
   }

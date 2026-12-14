@@ -34,7 +34,6 @@ onBeforeUnmount(() => observer?.disconnect());
 function jump(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   active.value = id;
   jumping = true;
   const done = () => {
@@ -45,7 +44,7 @@ function jump(id: string) {
   setTimeout(done, 1000);
   window.scrollTo({
     top: el.getBoundingClientRect().top + window.scrollY - OFFSET,
-    behavior: still ? "instant" : "smooth",
+    behavior: scrollMotion(),
   });
   // Keyboard and screen reader users carry on from the section
   if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");

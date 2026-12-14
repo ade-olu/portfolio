@@ -8,11 +8,6 @@ const links = [
 
 const { time } = useMarylandTime();
 const year = new Date().getFullYear();
-
-function backToTop() {
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-}
 </script>
 
 <template>
@@ -74,7 +69,7 @@ function backToTop() {
             <span class="text-on-footer">{{ time }}</span>
           </p>
           <div class="flex justify-end">
-            <UiPillButton @click="backToTop">Back to top</UiPillButton>
+            <UiPillButton @click="scrollToTop">Back to top</UiPillButton>
           </div>
         </div>
       </div>

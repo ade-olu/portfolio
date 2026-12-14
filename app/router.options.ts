@@ -1,4 +1,5 @@
 import type { RouterConfig } from "@nuxt/schema";
+import { scrollMotion } from "~/utils/motion";
 
 // Vue Router ignores CSS scroll-margin, so pass it in as the offset
 function marginTop(hash: string) {
@@ -11,8 +12,6 @@ export default {
     // Back/forward keeps where you were
     if (savedPosition) return savedPosition;
 
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
     if (to.hash) {
       const target = (behavior: ScrollBehavior) => ({
         el: to.hash,
@@ -20,7 +19,7 @@ export default {
         behavior,
       });
       // Same page: glide there. New page: wait until it has rendered
-      if (to.path === from.path) return target(still ? "instant" : "smooth");
+      if (to.path === from.path) return target(scrollMotion());
       const nuxtApp = useNuxtApp();
       return new Promise((resolve) => {
         nuxtApp.hooks.hookOnce("page:finish", () => resolve(target("instant")));
@@ -36,6 +35,6 @@ export default {
     }
 
     // Same page without a hash (the logo from /#work): glide to the top
-    return { top: 0, behavior: still ? "instant" : "smooth" };
+    return { top: 0, behavior: scrollMotion() };
   },
 } satisfies RouterConfig;

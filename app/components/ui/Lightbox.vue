@@ -40,13 +40,9 @@ function closeButton() {
   return dialog.value?.querySelector<HTMLElement>("[data-close]");
 }
 
-function reduceMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
 // Grows the image out of the thumbnail it opened from
 async function flipFrom(origin: HTMLElement) {
-  if (reduceMotion()) return;
+  if (prefersReducedMotion()) return;
   await nextTick();
   const img = image.value;
   if (!img) return;

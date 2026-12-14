@@ -30,8 +30,7 @@ onBeforeUnmount(() => desktop?.removeEventListener("change", onBreakpoint));
 function toTop(event: MouseEvent) {
   if (route.fullPath !== "/") return;
   event.preventDefault();
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.scrollTo({ top: 0, behavior: still ? "instant" : "smooth" });
+  scrollToTop();
 }
 </script>
 
