@@ -31,7 +31,7 @@ const label = useCursorLabel(() => ({ text: project.label }));
           :class="
             project.screen.kind === 'site'
               ? [
-                  'overflow-hidden rounded-t-8 shadow-mockup',
+                  'overflow-hidden rounded-t-4 shadow-mockup md:rounded-t-8',
                   { 'border border-b-0 border-on-dark': project.screen.edge },
                 ]
               : ['phones @container', { 'is-wide': wide }]
