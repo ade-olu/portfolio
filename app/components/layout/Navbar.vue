@@ -25,6 +25,14 @@ onMounted(() => {
   desktop.addEventListener("change", onBreakpoint);
 });
 onBeforeUnmount(() => desktop?.removeEventListener("change", onBreakpoint));
+
+// Already on / the router does nothing, so scroll up ourselves
+function toTop(event: MouseEvent) {
+  if (route.fullPath !== "/") return;
+  event.preventDefault();
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: still ? "instant" : "smooth" });
+}
 </script>
 
 <template>
@@ -41,7 +49,12 @@ onBeforeUnmount(() => desktop?.removeEventListener("change", onBreakpoint));
         aria-label="Main"
         class="page-container grid grid-cols-[1fr_auto_1fr] items-center gap-24 py-24"
       >
-        <NuxtLink to="/" aria-label="Home" class="flex justify-self-start">
+        <NuxtLink
+          to="/"
+          aria-label="Home"
+          class="flex justify-self-start"
+          @click="toTop"
+        >
           <BrandLogo :size="48" />
         </NuxtLink>
         <ul class="flex gap-40">
@@ -70,7 +83,7 @@ onBeforeUnmount(() => desktop?.removeEventListener("change", onBreakpoint));
     <div
       class="flex items-center justify-between border-b border-default bg-navbar-blur px-(--gutter) py-16 backdrop-blur-navbar md:hidden"
     >
-      <NuxtLink to="/" aria-label="Home" class="flex">
+      <NuxtLink to="/" aria-label="Home" class="flex" @click="toTop">
         <BrandLogo :size="48" />
       </NuxtLink>
       <div class="flex items-center gap-8">
