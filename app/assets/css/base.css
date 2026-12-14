@@ -61,6 +61,11 @@
     outline-offset: 2px;
   }
 
+  /* Sections focused by a contents jump aren't controls, so no ring */
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+
   /* The theme toggle draws its own circle, so no default crossfade */
   ::view-transition-old(root),
   ::view-transition-new(root) {
