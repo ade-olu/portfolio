@@ -30,6 +30,11 @@
   --shadow-mockup:
     0 1px 3px rgb(15 18 33 / 0.04), 0 16px 40px rgb(15 18 33 / 0.08);
   --blur-navbar: 24px;
+  --shadow-stack:
+    0 1px 2px rgb(15 18 33 / 0.04), 0 2px 6px rgb(15 18 33 / 0.08);
+
+  /* Edge on screens that sit on a dark cover (Vect) */
+  --color-border-on-dark: rgb(255 255 255 / 0.12);
 
   /* Menu sheet effects from the Figma frame (not variables there) */
   --shadow-sheet: 0 -8px 40px rgb(15 18 33 / 0.16);

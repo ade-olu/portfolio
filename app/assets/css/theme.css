@@ -61,6 +61,7 @@
   --border-color-default: var(--color-border-default);
   --border-color-strong: var(--color-border-strong);
   --border-color-footer: var(--color-border-footer);
+  --border-color-on-dark: var(--color-border-on-dark);
 
   --font-heading: var(--font-family-heading);
   --font-body: var(--font-family-body);
@@ -227,4 +228,13 @@
   &:active::before {
     opacity: 1;
   }
+}
+
+/* Navy shade at the bottom of project covers */
+@utility cover-shade {
+  background-image: linear-gradient(
+    180deg,
+    transparent,
+    color-mix(in srgb, var(--neutral-900) 20%, transparent)
+  );
 }
