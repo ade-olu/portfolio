@@ -32,9 +32,21 @@ const { time } = useMarylandTime();
           designer and web developer who also works with data. I love creating
           intuitive digital experiences for people.
         </p>
+        <!-- Phones: the two buttons share the row like Figma -->
         <div class="flex flex-wrap gap-16">
-          <UiButton to="/#work" size="large">View my work</UiButton>
-          <UiButton to="#contact" variant="secondary" size="large">
+          <UiButton
+            to="/#work"
+            size="large"
+            class="max-md:flex-1 max-md:px-16 max-xs:px-12"
+          >
+            View my work
+          </UiButton>
+          <UiButton
+            to="#contact"
+            variant="secondary"
+            size="large"
+            class="max-md:flex-1 max-md:px-16 max-xs:px-12"
+          >
             Get in touch
           </UiButton>
         </div>
