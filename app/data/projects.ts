@@ -60,6 +60,7 @@ export const projectRows: ProjectRowItem[] = [
   {
     title: "LivePerson risk assessment",
     category: "Risk assessment / Cybersecurity",
+    filters: ["research"],
     year: "2026",
     to: "/works/liveperson-risk-assessment",
     label: "View case study",
@@ -72,6 +73,7 @@ export const projectRows: ProjectRowItem[] = [
   {
     title: "Weatherly",
     category: "UI design / Full-stack",
+    filters: ["design", "development"],
     year: "2023",
     to: "https://weatherly-website-app.vercel.app",
     external: true,
@@ -85,6 +87,7 @@ export const projectRows: ProjectRowItem[] = [
   {
     title: "Travu",
     category: "Product design / Web development",
+    filters: ["design", "development"],
     year: "2022",
     to: "/works/travu",
     label: "View project",
@@ -97,6 +100,7 @@ export const projectRows: ProjectRowItem[] = [
   {
     title: "FindFont",
     category: "App design",
+    filters: ["design"],
     year: "Soon",
     label: "Still in the works",
     locked: true,
@@ -109,6 +113,7 @@ export const projectRows: ProjectRowItem[] = [
   {
     title: "UI explorations",
     category: "UI design / Gallery",
+    filters: ["design", "galleries"],
     year: "Ongoing",
     to: "/designs/ui",
     label: "View gallery",
@@ -124,6 +129,7 @@ export const projectRows: ProjectRowItem[] = [
   {
     title: "Illustrations",
     category: "Illustration / Gallery",
+    filters: ["galleries"],
     year: "Ongoing",
     to: "/designs/illustrations",
     label: "View gallery",
@@ -139,6 +145,7 @@ export const projectRows: ProjectRowItem[] = [
   {
     title: "3D",
     category: "3D design / Gallery",
+    filters: ["galleries"],
     year: "Ongoing",
     to: "/designs/3d",
     label: "View gallery",

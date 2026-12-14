@@ -20,10 +20,14 @@ export type RowThumb =
   | { kind: "image"; desktop: string; mobile: string }
   | { kind: "stack"; images: [front: string, middle: string, back: string] };
 
+export type RowFilter = "design" | "development" | "research" | "galleries";
+
 export interface ProjectRowItem {
   title: string;
   category: string;
   year: string;
+  // Which More projects chips show this row (All shows every row)
+  filters: RowFilter[];
   thumb: RowThumb;
   to?: string;
   external?: boolean;
