@@ -82,7 +82,7 @@ onBeforeUnmount(() => desktop?.removeEventListener("change", onBreakpoint));
           :aria-expanded="menuOpen"
           @click="menuOpen = !menuOpen"
         >
-          {{ menuOpen ? "Close" : "Menu" }}
+          Menu
         </UiButton>
       </div>
     </div>
