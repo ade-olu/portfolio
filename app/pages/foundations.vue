@@ -188,7 +188,7 @@ const tooltipColors = [
 <template>
   <main class="page-container py-80">
     <!-- Dark mode is the navbar's theme toggle -->
-    <h1 class="pb-64 text-display-64">Foundations</h1>
+    <h1 class="pb-64 text-display-64 wrap-anywhere">Foundations</h1>
 
     <section class="pb-96">
       <h2 class="border-b border-default pb-16 text-heading-32">
@@ -225,7 +225,9 @@ const tooltipColors = [
           <span class="text-label-12-caps text-tertiary md:w-160 md:shrink-0">
             {{ style.name }}
           </span>
-          <span :class="style.class">{{ style.sample }}</span>
+          <span class="min-w-0 wrap-anywhere" :class="style.class">
+            {{ style.sample }}
+          </span>
         </li>
       </ul>
     </section>
