@@ -20,25 +20,16 @@ const color = computed(() => {
 </script>
 
 <template>
-  <!-- Rolling text: the label slides up and its copy rolls in from below -->
   <NuxtLink
     :to="to"
     :target="external ? '_blank' : undefined"
     :aria-current="active ? 'page' : undefined"
-    class="group inline-flex h-24 items-start overflow-hidden text-label-14-semibold transition-colors duration-300 ease-roll"
+    class="group inline-flex text-label-14-semibold transition-colors duration-300 ease-roll"
     :class="color"
   >
-    <span
-      class="flex flex-col transition-transform duration-300 ease-roll motion-safe:group-hover:-translate-y-1/2 motion-safe:group-focus-visible:-translate-y-1/2"
-    >
-      <span class="flex h-24 items-center gap-4">
-        <slot />
-        <UiIcon v-if="external" name="arrow-up-right" />
-      </span>
-      <span class="flex h-24 items-center gap-4" aria-hidden="true">
-        <slot />
-        <UiIcon v-if="external" name="arrow-up-right" />
-      </span>
-    </span>
+    <UiRollingText :line="24">
+      <slot />
+      <UiIcon v-if="external" name="arrow-up-right" />
+    </UiRollingText>
   </NuxtLink>
 </template>
