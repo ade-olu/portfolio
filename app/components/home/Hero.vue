@@ -1,0 +1,47 @@
+<script setup lang="ts">
+const { time } = useMarylandTime();
+</script>
+
+<template>
+  <section
+    class="page-container grid gap-32 pt-40 pb-64 md:py-120 lg:py-80 xl:grid-cols-[minmax(41.5rem,1fr)_minmax(0,37.5rem)] xl:gap-0 min-[90rem]:py-120"
+  >
+    <!-- Hugs the headline; laptops get the 88 size so the buttons stay above the fold -->
+    <div class="flex flex-col gap-32 md:w-fit md:gap-48">
+      <div class="flex flex-wrap items-center gap-16">
+        <UiStatusPill>Available for work</UiStatusPill>
+        <p class="flex gap-8 text-label-12-caps">
+          <span class="text-tertiary">Laurel, Maryland, USA</span>
+          <span class="text-primary">{{ time }}</span>
+        </p>
+      </div>
+
+      <h1
+        class="text-display-50 text-primary min-[26.25rem]:text-display-64 md:text-display-120 lg:text-display-88 min-[90rem]:text-display-120"
+      >
+        A designer<br />
+        fluent in <span class="text-accent">code</span>.
+      </h1>
+
+      <div class="flex flex-col gap-32">
+        <!-- Headline width on laptops; 576 at 120 so "for people." isn't left alone -->
+        <p
+          class="text-body-16 text-secondary md:w-[36rem] lg:w-0 lg:min-w-full min-[90rem]:w-[36rem] min-[90rem]:min-w-0"
+        >
+          I’m Oluwatobiloba Adegbaju, but you can call me Tobi. I’m a product
+          designer and web developer who also works with data. I love creating
+          intuitive digital experiences for people.
+        </p>
+        <div class="flex flex-wrap gap-16">
+          <UiButton to="/#work" size="large">View my work</UiButton>
+          <UiButton to="#contact" variant="secondary" size="large">
+            Get in touch
+          </UiButton>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticker collage goes here (next batch) -->
+    <slot />
+  </section>
+</template>
