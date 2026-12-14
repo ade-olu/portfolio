@@ -196,3 +196,15 @@
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
+
+/* Buttons sink a little while pressed */
+@utility press {
+  transition-property: color, background-color, border-color, scale;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not(:disabled) {
+      scale: 0.97;
+    }
+  }
+}

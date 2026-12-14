@@ -33,7 +33,7 @@ const sizes = {
     :is="to ? NuxtLink : 'button'"
     :to="to"
     :type="to ? undefined : 'button'"
-    class="inline-flex items-center justify-center gap-8 rounded-full transition-colors duration-150 ease-out"
+    class="inline-flex press items-center justify-center gap-8 rounded-full"
     :class="[variants[variant], sizes[size]]"
   >
     <slot />
