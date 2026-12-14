@@ -208,3 +208,23 @@
     }
   }
 }
+
+/* Full-width tap rows get a tint while pressed instead of shrinking */
+@utility press-row {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: var(--spacing-4) calc(-1 * var(--spacing-12));
+    z-index: -1;
+    border-radius: var(--radius-8);
+    background-color: var(--press-tint, var(--color-bg-subtle));
+    opacity: 0;
+    transition: opacity 150ms ease-out;
+    pointer-events: none;
+  }
+  &:active::before {
+    opacity: 1;
+  }
+}

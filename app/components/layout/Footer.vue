@@ -43,7 +43,7 @@ function backToTop() {
             <NuxtLink
               :to="link.href"
               target="_blank"
-              class="flex items-center justify-between border-t border-footer py-16 text-body-16-semibold text-on-footer"
+              class="press-row flex items-center justify-between border-t border-footer py-16 text-body-16-semibold text-on-footer [--press-tint:var(--color-bg-footer-pressed)]"
             >
               {{ link.label }}
               <UiIcon name="arrow-up-right" />

@@ -105,7 +105,7 @@ function onPointerUp() {
               <NuxtLink
                 :to="link.to"
                 :aria-current="link.id === active ? 'page' : undefined"
-                class="flex items-center justify-between border-b border-default py-16 text-heading-32 text-primary"
+                class="press-row flex items-center justify-between border-b border-default py-16 text-heading-32 text-primary"
                 @click="close"
               >
                 {{ link.label }}
