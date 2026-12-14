@@ -1,5 +1,14 @@
 <script setup lang="ts">
-const { row } = defineProps<{ row: ProjectRowItem }>();
+const { row, filter = "all" } = defineProps<{
+  row: ProjectRowItem;
+  filter?: RowFilter | "all";
+}>();
+
+const phoneCategory = computed(
+  () =>
+    (filter !== "all" && row.chipCategory?.[filter]) ||
+    row.category.split(" / ")[0],
+);
 
 const NuxtLink = resolveComponent("NuxtLink");
 
@@ -67,7 +76,11 @@ const label = useCursorLabel(() => ({ text: row.label, locked: row.locked }));
     >
       <h3 class="text-heading-24 text-primary md:flex-1">{{ row.title }}</h3>
       <div class="flex justify-between gap-16 text-label-12-caps md:contents">
-        <span class="text-secondary md:w-[20rem]">{{ row.category }}</span>
+        <span class="text-secondary md:w-[20rem]">
+          <!-- Phones show one part so it stays on one line -->
+          <span class="md:hidden">{{ phoneCategory }}</span>
+          <span class="max-md:hidden">{{ row.category }}</span>
+        </span>
         <span class="whitespace-nowrap text-tertiary md:w-80 md:text-right">
           {{ row.year }}
         </span>

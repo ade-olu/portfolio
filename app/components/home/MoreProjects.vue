@@ -34,6 +34,11 @@ const rows = computed(() =>
       {{ rows.length }} {{ rows.length === 1 ? "project" : "projects" }}
     </p>
     <!-- New key per filter, so the picked rows play their entrance -->
-    <ListsProjectRows :key="selected" :rows="rows" :enter="picked" />
+    <ListsProjectRows
+      :key="selected"
+      :rows="rows"
+      :enter="picked"
+      :filter="selected"
+    />
   </section>
 </template>

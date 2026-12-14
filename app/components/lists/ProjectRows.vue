@@ -1,6 +1,11 @@
 <script setup lang="ts">
-const { rows, enter = false } = defineProps<{
+const {
+  rows,
+  enter = false,
+  filter = "all",
+} = defineProps<{
   rows: ProjectRowItem[];
+  filter?: RowFilter | "all";
   // Rows fade in one after another (after a filter change)
   enter?: boolean;
 }>();
@@ -85,7 +90,7 @@ onBeforeUnmount(() => observer?.disconnect());
       @pointerenter="onEnter($event, i)"
       @focusin="onFocusIn($event, i)"
     >
-      <ListsProjectRow :row="row" />
+      <ListsProjectRow :row="row" :filter="filter" />
     </li>
   </ul>
 </template>

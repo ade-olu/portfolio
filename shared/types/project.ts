@@ -28,6 +28,8 @@ export interface ProjectRowItem {
   year: string;
   // Which More projects chips show this row (All shows every row)
   filters: RowFilter[];
+  // Phones show one part of the category: the first, or this one when its chip is picked
+  chipCategory?: Partial<Record<RowFilter, string>>;
   thumb: RowThumb;
   to?: string;
   external?: boolean;
