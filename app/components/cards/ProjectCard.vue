@@ -5,7 +5,7 @@ const { project, wide = false } = defineProps<{
   wide?: boolean;
 }>();
 
-const label = useFollowPointer();
+const label = useCursorLabel(() => ({ text: project.label }));
 </script>
 
 <template>
@@ -66,17 +66,6 @@ const label = useFollowPointer();
       <p class="text-body-16 text-secondary">{{ project.description }}</p>
       <p class="text-label-12-caps text-secondary">{{ project.role }}</p>
     </div>
-
-    <Teleport to="body">
-      <UiCursorLabel
-        v-show="label.pointer.show"
-        class="pointer-events-none fixed top-0 left-0 z-50"
-        :style="label.style.value"
-        aria-hidden="true"
-      >
-        {{ project.label }}
-      </UiCursorLabel>
-    </Teleport>
   </NuxtLink>
 </template>
 

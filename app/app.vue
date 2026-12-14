@@ -9,4 +9,5 @@ onMounted(() =>
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
+  <UiCursorLayer />
 </template>

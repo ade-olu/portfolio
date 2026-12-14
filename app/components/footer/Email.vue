@@ -16,7 +16,10 @@ async function onClick(event: MouseEvent) {
   if (!(await copy(email))) window.location.href = `mailto:${email}`;
 }
 
-const label = useFollowPointer();
+const label = useCursorLabel(() => ({
+  text: copied.value ? "Copied" : "Copy email",
+  surface: "footer",
+}));
 </script>
 
 <template>
@@ -37,18 +40,6 @@ const label = useFollowPointer();
     <UiPillButton class="md:hidden" @click="copy(email)">
       {{ copied ? "Copied" : "Copy email" }}
     </UiPillButton>
-
-    <Teleport to="body">
-      <UiCursorLabel
-        v-show="label.pointer.show"
-        surface="footer"
-        class="pointer-events-none fixed top-0 left-0 z-50"
-        :style="label.style.value"
-        aria-hidden="true"
-      >
-        {{ copied ? "Copied" : "Copy email" }}
-      </UiCursorLabel>
-    </Teleport>
     <span class="sr-only" aria-live="polite">
       {{ copied ? "Email copied" : "" }}
     </span>

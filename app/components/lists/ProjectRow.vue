@@ -14,7 +14,7 @@ const attrs = computed(() => {
   return { to: row.to };
 });
 
-const label = useFollowPointer();
+const label = useCursorLabel(() => ({ text: row.label, locked: row.locked }));
 </script>
 
 <template>
@@ -75,18 +75,6 @@ const label = useFollowPointer();
     </div>
     <span v-if="row.locked" class="sr-only">Still in the works</span>
     <span v-else-if="row.external" class="sr-only">(opens in a new tab)</span>
-
-    <Teleport to="body">
-      <UiCursorLabel
-        v-show="label.pointer.show"
-        :locked="row.locked"
-        class="pointer-events-none fixed top-0 left-0 z-50"
-        :style="label.style.value"
-        aria-hidden="true"
-      >
-        {{ row.label }}
-      </UiCursorLabel>
-    </Teleport>
   </component>
 </template>
 
