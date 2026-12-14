@@ -21,7 +21,7 @@ const label = useFollowPointer();
 
 <template>
   <div class="@container flex flex-col items-start gap-16 md:gap-24">
-    <p class="text-body-16 text-on-footer-muted md:text-body-18">
+    <p class="text-body-16 text-on-footer-muted">
       Have a project or role in mind? Let’s talk.
     </p>
     <a
