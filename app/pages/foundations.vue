@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { IconName } from "~/components/ui/Icon.vue";
 
+import { projectRows, projects } from "~/data/projects";
 import { otherPages } from "~/data/work-design";
 
 // Dev only page to check the tokens against Figma
@@ -404,6 +405,21 @@ const tooltipColors = [
             </UiPillButton>
           </div>
         </div>
+
+        <div class="grid gap-64 md:grid-cols-2">
+          <CardsProjectCard
+            v-for="project in projects"
+            :key="project.slug"
+            :project="project"
+          />
+        </div>
+        <CardsProjectCard :project="projects[2]!" wide />
+
+        <ul>
+          <li v-for="row in projectRows" :key="row.title">
+            <ListsProjectRow :row="row" />
+          </li>
+        </ul>
 
         <div class="max-w-visual">
           <CaseStudyCarousel
