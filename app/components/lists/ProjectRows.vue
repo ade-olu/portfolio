@@ -1,5 +1,9 @@
 <script setup lang="ts">
-const { rows } = defineProps<{ rows: ProjectRowItem[] }>();
+const { rows, enter = false } = defineProps<{
+  rows: ProjectRowItem[];
+  // Rows fade in one after another (after a filter change)
+  enter?: boolean;
+}>();
 
 const list = useTemplateRef<HTMLUListElement>("list");
 const pill = reactive({ show: false, snap: true, top: 0, height: 0 });
@@ -25,6 +29,12 @@ function hide() {
   pill.show = false;
   current.value = -1;
 }
+
+// A filter swaps the rows, so the pill's row may be gone
+watch(
+  () => rows,
+  () => hide(),
+);
 
 function onEnter(e: PointerEvent, i: number) {
   if (e.pointerType === "mouse" && canHover) moveTo(i);
@@ -70,7 +80,8 @@ onBeforeUnmount(() => observer?.disconnect());
       v-for="(row, i) in rows"
       :key="row.title"
       class="relative"
-      :class="{ 'is-current': i === current }"
+      :class="{ 'is-current': i === current, 'is-enter': enter }"
+      :style="enter ? { animationDelay: `${i * 40}ms` } : undefined"
       @pointerenter="onEnter($event, i)"
       @focusin="onFocusIn($event, i)"
     >
@@ -114,6 +125,16 @@ li {
   opacity: 0.55;
 }
 
+li.is-enter {
+  animation: row-in 300ms cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
+}
+@keyframes row-in {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+
 @media (max-width: 47.99rem) {
   .rows::before {
     display: none;
@@ -124,6 +145,9 @@ li {
   .rows::before,
   li {
     transition: none;
+  }
+  li.is-enter {
+    animation: none;
   }
 }
 </style>
