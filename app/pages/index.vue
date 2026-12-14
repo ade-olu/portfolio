@@ -5,7 +5,11 @@ useSeoMeta({
 </script>
 
 <template>
-  <main class="p-6 grid min-h-svh place-items-center">
-    <p>v3 in progress</p>
+  <main>
+    <HomeHero />
+    <HomeCapabilities />
+    <HomeSelectedWork />
+    <HomeMoreProjects />
+    <HomeAbout />
   </main>
 </template>
