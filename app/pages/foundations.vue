@@ -3,6 +3,14 @@ import type { IconName } from "~/components/ui/Icon.vue";
 
 import { projectRows, projects } from "~/data/projects";
 import { otherPages } from "~/data/work-design";
+import { feedback, research, takeaways } from "~/data/talkease";
+
+const demoContents: ContentsSection[] = [
+  { id: "demo-research", label: "Research" },
+  { id: "demo-design", label: "Design" },
+  { id: "demo-testing", label: "Testing" },
+  { id: "demo-takeaways", label: "Takeaways" },
+];
 
 // Dev only page to check the tokens against Figma
 useSeoMeta({ title: "Foundations", robots: "noindex" });
@@ -448,6 +456,50 @@ const tooltipColors = [
           <UiSkeleton shape="circle" />
           <UiSkeleton shape="block" />
           <UiSkeleton />
+        </div>
+
+        <!-- Case study parts in a mini TalkEase layout (contents is desktop only) -->
+        <div class="grid gap-32 lg:grid-cols-[18.5rem_minmax(0,1fr)]">
+          <CaseStudyContents :sections="demoContents" />
+          <div class="flex max-w-visual flex-col gap-120">
+            <section id="demo-research" class="flex flex-col gap-32">
+              <h3 class="text-heading-32">Research</h3>
+              <div class="grid gap-24 md:grid-cols-2 md:gap-32">
+                <CardsCaseStudyCard
+                  v-for="point in research"
+                  :key="point.title"
+                  :title="point.title"
+                  :description="point.description"
+                />
+              </div>
+            </section>
+            <section id="demo-design" class="flex flex-col gap-32">
+              <h3 class="text-heading-32">Design</h3>
+              <UiMediaPlaceholder label="Screens" />
+            </section>
+            <section id="demo-testing" class="flex flex-col gap-32">
+              <h3 class="text-heading-32">Testing</h3>
+              <ul class="grid gap-24 md:grid-cols-3 md:gap-32">
+                <ListsCaseStudyItem
+                  v-for="point in feedback"
+                  :key="point.title"
+                  :title="point.title"
+                  :description="point.description"
+                />
+              </ul>
+            </section>
+            <section id="demo-takeaways" class="flex flex-col gap-32">
+              <h3 class="text-heading-32">Takeaways</h3>
+              <ul class="grid gap-24 md:grid-cols-3 md:gap-32">
+                <ListsCaseStudyItem
+                  v-for="point in takeaways"
+                  :key="point.title"
+                  :title="point.title"
+                  :description="point.description"
+                />
+              </ul>
+            </section>
+          </div>
         </div>
       </div>
     </section>
