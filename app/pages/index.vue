@@ -5,7 +5,7 @@ useSeoMeta({
 </script>
 
 <template>
-  <main class="p-6 grid min-h-dvh place-items-center">
+  <main class="p-6 grid min-h-svh place-items-center">
     <p>v3 in progress</p>
   </main>
 </template>
