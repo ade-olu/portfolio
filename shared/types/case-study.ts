@@ -14,6 +14,10 @@ export interface CaseStudyPoint {
 export interface CaseStudyScreen {
   src: string;
   alt: string;
+  // Lightbox caption; falls back to the alt text
+  name?: string;
+  // A bigger or uncropped version for the lightbox
+  full?: string;
 }
 
 // A captioned screen in a features section
