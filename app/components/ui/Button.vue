@@ -18,7 +18,9 @@ const NuxtLink = resolveComponent("NuxtLink");
 
 const variants = {
   primary: "bg-inverse text-inverse hover:bg-accent hover:text-on-accent",
-  secondary: "border border-strong text-primary hover:bg-subtle",
+  // On a bg-subtle panel, set --hover-tint so the hover still shows
+  secondary:
+    "border border-strong text-primary hover:bg-[var(--hover-tint,var(--color-bg-subtle))]",
 };
 
 // Main CTAs use the large size
