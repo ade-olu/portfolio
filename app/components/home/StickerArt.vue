@@ -5,9 +5,21 @@ import pinMask from "~/assets/hero/nigeria-pin-mask.svg";
 import pinRing from "~/assets/hero/nigeria-pin-ring.svg";
 import sparkle from "~/assets/hero/sparkle.svg";
 
-const { sticker } = defineProps<{ sticker: Sticker }>();
+// Copies leave out the alt text and carry the shine
+const { sticker, copy = false } = defineProps<{
+  sticker: Sticker;
+  copy?: boolean;
+}>();
 
 const art = computed(() => sticker.art);
+
+const shineMask = computed(() => {
+  const a = art.value;
+  if (a.kind === "photo") return { maskImage: cssUrl(a.src) };
+  if (a.kind === "crest") return { maskImage: cssUrl(crest) };
+  if (a.kind === "sparkle") return { maskImage: cssUrl(sparkle) };
+  return {};
+});
 </script>
 
 <template>
@@ -15,12 +27,13 @@ const art = computed(() => sticker.art);
     <div v-if="art.kind === 'polaroid'" class="polaroid">
       <img
         :src="art.src"
-        :alt="art.alt"
+        :alt="copy ? '' : art.alt"
         width="232"
         height="232"
         class="polaroid-photo"
       />
       <span class="polaroid-caption" aria-hidden="true">that’s me</span>
+      <span v-if="copy" class="shine" />
     </div>
 
     <template v-else-if="art.kind === 'photo'">
@@ -36,14 +49,17 @@ const art = computed(() => sticker.art);
         alt=""
         class="photo hidden dark:block"
       />
+      <span v-if="copy" class="shine" :style="shineMask" />
     </template>
 
     <div v-else-if="art.kind === 'crest'" class="crest">
       <img :src="crest" alt="" />
+      <span v-if="copy" class="shine" :style="shineMask" />
     </div>
 
     <div v-else-if="art.kind === 'sparkle'" class="sparkle">
       <img :src="sparkle" alt="" />
+      <span v-if="copy" class="shine" :style="shineMask" />
     </div>
 
     <div v-else class="pin">
@@ -54,6 +70,7 @@ const art = computed(() => sticker.art);
         :style="{ maskImage: cssUrl(pinMask) }"
       />
       <img :src="pinRing" alt="" class="pin-ring" />
+      <span v-if="copy" class="shine pin-flag" />
     </div>
   </div>
 </template>
@@ -62,6 +79,37 @@ const art = computed(() => sticker.art);
 .art {
   position: relative;
   height: 100%;
+}
+
+/* One diagonal sweep per hover, masked to the sticker */
+.shine {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  mask-size: contain;
+  mask-position: center;
+  mask-repeat: no-repeat;
+}
+
+.shine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 35%,
+    rgb(255 255 255 / 0.62) 50%,
+    transparent 65%
+  );
+  translate: -65% 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shine {
+    display: none;
+  }
 }
 
 .photo {
