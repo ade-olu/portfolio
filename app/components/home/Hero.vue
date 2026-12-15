@@ -4,7 +4,7 @@ const { time } = useMarylandTime();
 
 <template>
   <section
-    class="page-container grid gap-32 pt-40 pb-64 md:py-120 lg:py-80 xl:grid-cols-[minmax(41.5rem,1fr)_minmax(0,37.5rem)] xl:gap-0 min-[90rem]:py-120"
+    class="page-container grid gap-32 pt-40 pb-64 md:py-120 lg:py-80 xl:grid-cols-[minmax(0,1fr)_31.125rem] xl:gap-0 min-[90rem]:grid-cols-[minmax(41.5rem,1fr)_minmax(0,37.5rem)] min-[90rem]:py-120"
   >
     <!-- Hugs the headline; laptops get the 88 size so the buttons stay above the fold -->
     <div class="flex flex-col gap-32 md:w-fit md:gap-48">
@@ -53,7 +53,9 @@ const { time } = useMarylandTime();
       </div>
     </div>
 
-    <!-- Sticker collage goes here (next batch) -->
-    <slot />
+    <!-- Fills the hero top to bottom like Figma -->
+    <HomeStickers
+      class="md:max-w-[37.5rem] xl:-my-80 xl:max-w-none xl:self-center min-[90rem]:-my-120"
+    />
   </section>
 </template>
