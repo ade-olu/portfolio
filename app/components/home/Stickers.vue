@@ -123,20 +123,41 @@ function showForTap(s: Sticker) {
   tapTimer = setTimeout(() => hide(s), 2000);
 }
 
+function hideNow() {
+  clearTimeout(tapTimer);
+  active.value = null;
+}
+
+// Keyboard focus only: a tap also focuses, which skipped the 2s timer
+function onFocus(e: FocusEvent, s: Sticker) {
+  if ((e.target as HTMLElement).matches(":focus-visible")) show(s);
+}
+
 function onClick(e: MouseEvent, s: Sticker) {
+  const isTap = lastPointer === "touch";
   if (s.song) {
+    const wasPlaying = preview.isPlaying(s.song);
     preview.toggle(s.song);
-    if (lastPointer === "touch") showForTap(s);
+    if (isTap) {
+      if (wasPlaying) hideNow();
+      else showForTap(s);
+    }
     return;
   }
   if (s.href) e.preventDefault();
-  // First tap shows the tooltip, the second follows the link
-  if (lastPointer === "touch" && active.value !== s.name) {
-    showForTap(s);
-    return;
-  }
+  // First tap lifts it; a second puts it back, or follows the link
+  if (isTap && active.value !== s.name) return showForTap(s);
+  if (isTap && !s.href) return hideNow();
   if (s.href) navigateTo({ hash: s.href });
 }
+
+// On touch, a tap anywhere else puts the sticker back
+function onPageDown(e: PointerEvent) {
+  if (e.pointerType !== "touch" || !active.value) return;
+  const sticker = (e.target as Element).closest(".sticker.base");
+  if (!sticker || !collage.value?.contains(sticker)) hideNow();
+}
+onMounted(() => document.addEventListener("pointerdown", onPageDown));
 
 // Keep tooltips 8px inside the screen
 const tipEls: (HTMLElement | null)[] = [];
@@ -153,7 +174,10 @@ watch([active, preview.playing], async () => {
   if (nudge) el.style.setProperty("--nudge", `${nudge}px`);
 });
 
-onBeforeUnmount(() => clearTimeout(tapTimer));
+onBeforeUnmount(() => {
+  clearTimeout(tapTimer);
+  document.removeEventListener("pointerdown", onPageDown);
+});
 </script>
 
 <template>
@@ -176,7 +200,7 @@ onBeforeUnmount(() => clearTimeout(tapTimer));
       @pointerleave="onLeave($event, s)"
       @pointerdown="onDown"
       @click="onClick($event, s)"
-      @focus="show(s)"
+      @focus="onFocus($event, s)"
       @blur="hide(s)"
     >
       <HomeStickerArt :sticker="s" />
