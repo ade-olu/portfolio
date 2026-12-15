@@ -1,5 +1,9 @@
 <script setup lang="ts">
-defineProps<{ links: CaseStudyLink[] }>();
+const { arrows = true } = defineProps<{
+  links: CaseStudyLink[];
+  // Names (team, client) go without the arrow, so the list stays calm
+  arrows?: boolean;
+}>();
 </script>
 
 <template>
@@ -13,7 +17,7 @@ defineProps<{ links: CaseStudyLink[] }>();
       class="inline-flex items-center gap-4 transition-colors duration-200 hover:text-secondary"
     >
       {{ link.label }}
-      <UiIcon name="arrow-up-right" />
+      <UiIcon v-if="arrows" name="arrow-up-right" />
     </a>
   </span>
 </template>

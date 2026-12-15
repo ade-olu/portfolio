@@ -1,0 +1,43 @@
+<script setup lang="ts">
+const { pair } = defineProps<{ pair: CaseStudyBeforeAfter }>();
+
+// Before is muted, After is in the accent color
+const sides = computed(() => [
+  { label: "Before", screen: pair.before, tone: "text-tertiary" },
+  { label: "After", screen: pair.after, tone: "text-accent" },
+]);
+</script>
+
+<template>
+  <!-- Old page and redesign side by side (up to 160 wide on phones, 180 from tablet), whole and top-aligned, labels centered -->
+  <figure class="flex flex-col gap-24">
+    <div
+      class="flex flex-1 justify-center gap-24 rounded-16 bg-subtle p-24 md:py-48"
+    >
+      <div
+        v-for="side in sides"
+        :key="side.label"
+        class="@container flex max-w-[10rem] flex-1 flex-col items-center gap-16 md:max-w-[11.25rem]"
+      >
+        <span class="text-label-12-caps" :class="side.tone">{{
+          side.label
+        }}</span>
+        <CaseStudyScreenButton
+          :screen="side.screen"
+          class="w-full rounded-screen"
+        >
+          <img
+            :src="side.screen.src"
+            :alt="side.screen.alt"
+            loading="lazy"
+            decoding="async"
+            class="w-full rounded-screen shadow-mockup transition-transform duration-300 ease-out motion-safe:pointer-fine:group-hover:scale-103"
+          />
+        </CaseStudyScreenButton>
+      </div>
+    </div>
+    <figcaption class="text-body-16 text-secondary">
+      {{ pair.caption }}
+    </figcaption>
+  </figure>
+</template>

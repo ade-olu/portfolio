@@ -1,14 +1,15 @@
 <script setup lang="ts">
-// color: the project's panel class, e.g. bg-project-footyseasons
-defineProps<{ color: string }>();
+const { aspect = "aspect-392/400 md:aspect-2/1" } = defineProps<{
+  // The project's panel class, e.g. bg-project-footyseasons
+  color: string;
+  // Cover shape; 2:1 from tablet up, mobile height follows the design
+  aspect?: string;
+}>();
 </script>
 
 <template>
   <div class="page-container">
-    <div
-      class="relative aspect-392/400 overflow-hidden rounded-16 md:aspect-2/1"
-      :class="color"
-    >
+    <div class="relative overflow-hidden rounded-16" :class="[color, aspect]">
       <div class="absolute inset-0 cover-shade" />
       <div class="rise @container relative size-full">
         <slot />

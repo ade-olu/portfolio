@@ -1,29 +1,26 @@
 <script setup lang="ts">
-const { feature, color } = defineProps<{
-  feature: CaseStudyFeature;
-  // The lead feature: full width on the project's panel class, e.g. bg-project-footyseasons
+const { feature, color, inset, aspect } = defineProps<{
+  // screen is optional when the #visual slot draws its own panels
+  feature: CaseStudyPoint & { screen?: CaseStudyScreen };
+  // The lead feature's panel class, e.g. bg-project-footyseasons
   color?: string;
+  inset?: "large" | "medium" | "small";
+  aspect?: string;
 }>();
 </script>
 
 <template>
-  <!-- A screen peeking from the bottom of its panel, caption below -->
+  <!-- A screen in its panel (or the #visual slot), caption below -->
   <figure class="flex flex-col gap-24">
-    <div
-      class="overflow-hidden rounded-16 px-24 pt-24"
-      :class="
-        color ? [color, 'md:px-48 md:pt-48'] : 'bg-subtle md:px-32 md:pt-32'
-      "
-    >
-      <!-- Corners like the project cards: 4 on phones, 8 from tablet up -->
-      <img
-        :src="feature.screen.src"
-        :alt="feature.screen.alt"
-        loading="lazy"
-        decoding="async"
-        class="aspect-16/10 w-full rounded-t-4 object-cover object-top shadow-mockup md:rounded-t-8"
+    <slot name="visual">
+      <CaseStudyScreenPanel
+        v-if="feature.screen"
+        :screen="feature.screen"
+        :color="color"
+        :inset="inset ?? (color ? 'large' : 'medium')"
+        :aspect="aspect"
       />
-    </div>
+    </slot>
     <figcaption class="flex max-w-heading flex-col gap-8">
       <h3 class="text-heading-24 text-primary">{{ feature.title }}</h3>
       <p class="text-body-16 text-secondary">{{ feature.description }}</p>

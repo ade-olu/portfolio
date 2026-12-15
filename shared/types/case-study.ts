@@ -42,3 +42,32 @@ export interface CaseStudyLink {
   label: string;
   href: string;
 }
+
+// One column in a survey bar chart; highlighted bars are the ones the headline counts
+export interface ChartBar {
+  label: string;
+  count: number;
+  highlight?: boolean;
+}
+
+// A survey question shown as columns, e.g. a 1 to 5 rating
+export interface CaseStudyBarChart {
+  title: string;
+  value: string;
+  axis: string;
+  bars: ChartBar[];
+}
+
+// A survey question shown as one bar split by answer
+export interface CaseStudySplitBar {
+  title: string;
+  value: string;
+  parts: ChartBar[];
+}
+
+// An old page next to its redesign
+export interface CaseStudyBeforeAfter {
+  before: CaseStudyScreen;
+  after: CaseStudyScreen;
+  caption: string;
+}
