@@ -9,7 +9,7 @@ defineProps<{
 <template>
   <button
     type="button"
-    class="group relative shrink-0 snap-start rounded-full border px-12 py-4 text-label-12-caps transition-colors duration-250 ease-out"
+    class="group relative shrink-0 snap-center rounded-full border px-12 py-4 text-label-12-caps transition-colors duration-250 ease-out"
     :class="[
       selected
         ? 'border-transparent text-inverse'

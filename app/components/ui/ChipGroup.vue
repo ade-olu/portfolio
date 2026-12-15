@@ -29,14 +29,16 @@ onMounted(() => {
 });
 onBeforeUnmount(() => observer?.disconnect());
 
-// Phones: keep the picked chip in view on the sideways strip
+// Phones: center the picked chip so the ones beside it come into view
 function pick(id: T, event: MouseEvent) {
   if (id === selected.value) return;
   selected.value = id;
   nextTick(() => placePill(false));
-  (event.currentTarget as HTMLElement).scrollIntoView({
-    block: "nearest",
-    inline: "nearest",
+  const strip = group.value;
+  const chip = event.currentTarget as HTMLElement;
+  if (!strip) return;
+  strip.scrollTo({
+    left: chip.offsetLeft - (strip.clientWidth - chip.offsetWidth) / 2,
     behavior: scrollMotion(),
   });
 }
