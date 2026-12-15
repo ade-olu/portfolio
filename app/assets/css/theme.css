@@ -238,3 +238,23 @@
     color-mix(in srgb, var(--neutral-900) 20%, transparent)
   );
 }
+
+/* Web screen corners grow with the screen: 4px up to 428 wide, 8px from 856; the screen's width is its container's (or --screen-width) */
+@utility rounded-screen {
+  border-radius: clamp(
+    var(--radius-4),
+    var(--screen-width, 100cqw) * 8 / 856,
+    var(--radius-8)
+  );
+}
+
+/* Same, top corners only, for screens the panel bottom crops */
+@utility rounded-t-screen {
+  --screen-radius: clamp(
+    var(--radius-4),
+    var(--screen-width, 100cqw) * 8 / 856,
+    var(--radius-8)
+  );
+  border-top-left-radius: var(--screen-radius);
+  border-top-right-radius: var(--screen-radius);
+}
