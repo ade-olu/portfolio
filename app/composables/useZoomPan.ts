@@ -4,6 +4,8 @@ import type { Ref } from "vue";
 export function useZoomPan(
   stage: Readonly<Ref<HTMLElement | null>>,
   image: Readonly<Ref<HTMLImageElement | null>>,
+  // Image pixels per screen pixel at real size, e.g. 2 for a 2x phone capture
+  pixelRatio: () => number = () => 1,
 ) {
   const scale = ref(1);
   const x = ref(0);
@@ -12,11 +14,26 @@ export function useZoomPan(
   const dragging = ref(false);
   const zoomed = computed(() => scale.value > 1.01);
 
-  // 100% = the image's own pixels
+  // Up to the image's own pixels, and at least 2x so every image can zoom
+  // Click and + zoom until the image fills the stage width, capped at its real size; at least 2x
+  function clickScale() {
+    const img = image.value;
+    const box = stage.value;
+    if (!img?.naturalWidth || !img.offsetWidth || !box) return 2;
+    const style = getComputedStyle(box);
+    const room =
+      box.clientWidth -
+      parseFloat(style.paddingLeft) -
+      parseFloat(style.paddingRight);
+    const fill = room / img.offsetWidth;
+    const real = img.naturalWidth / pixelRatio() / img.offsetWidth;
+    return Math.min(maxScale(), Math.max(2, Math.min(fill, real)));
+  }
+
   function maxScale() {
     const img = image.value;
-    if (!img?.naturalWidth || !img.offsetWidth) return 1;
-    return Math.max(1, img.naturalWidth / img.offsetWidth);
+    if (!img?.naturalWidth || !img.offsetWidth) return 2;
+    return Math.max(2, img.naturalWidth / img.offsetWidth);
   }
 
   // Keeps the image covering the stage, or centered when it is smaller
@@ -130,7 +147,7 @@ export function useZoomPan(
       smoothly(() =>
         zoomed.value
           ? reset()
-          : zoomAt(event.clientX, event.clientY, maxScale()),
+          : zoomAt(event.clientX, event.clientY, clickScale()),
       );
     }
   }
@@ -153,7 +170,7 @@ export function useZoomPan(
     style,
     reset,
     panBy,
-    zoomIn: () => smoothly(() => zoomCenter(maxScale())),
+    zoomIn: () => smoothly(() => zoomCenter(clickScale())),
     zoomOut: () => smoothly(reset),
     onPointerDown,
     onPointerMove,

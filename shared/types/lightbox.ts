@@ -2,6 +2,6 @@ export interface LightboxItem {
   src: string;
   alt: string;
   name: string;
-  // Click to zoom to 100% and drag around, for detailed images like the flowchart
-  zoom?: boolean;
+  // A phone screen: corners follow the phone rule (16 on 240) instead of the web screen rule
+  phone?: boolean;
 }

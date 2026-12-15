@@ -37,7 +37,6 @@ const lightboxItems: LightboxItem[] = [
     src: "/images/talkease/flowchart.png",
     alt: "TalkEase interaction flowchart of every screen and how to reach it",
     name: "Interaction flowchart",
-    zoom: true,
   },
 ];
 

@@ -17,22 +17,37 @@ const stage = useTemplateRef<HTMLElement>("stage");
 const image = useTemplateRef<HTMLImageElement>("image");
 
 const { trapTab, setReturnFocus } = useDialog(dialog, isOpen, closeButton);
-const zoom = useZoomPan(stage, image);
+// Phone screens are 2x captures, so they stop zooming at their real phone size
+const zoom = useZoomPan(stage, image, () => (item.value?.phone ? 2 : 1));
 const label = useFollowPointer();
+
+// The fitted image width, so its corners follow the screen or phone corner rule
+const fitWidth = ref(0);
+function measure() {
+  fitWidth.value = image.value?.offsetWidth ?? 0;
+}
+function onResize() {
+  zoom.reset();
+  measure();
+}
+const imageStyle = computed(() => ({
+  ...zoom.style.value,
+  "--screen-width": `${fitWidth.value}px`,
+}));
 
 // On the document, so keys still work after a click on the image moves focus out
 watch(isOpen, (open) => {
   if (open) {
     document.addEventListener("keydown", onKeydown);
-    window.addEventListener("resize", zoom.reset);
+    window.addEventListener("resize", onResize);
   } else {
     document.removeEventListener("keydown", onKeydown);
-    window.removeEventListener("resize", zoom.reset);
+    window.removeEventListener("resize", onResize);
   }
 });
 onBeforeUnmount(() => {
   document.removeEventListener("keydown", onKeydown);
-  window.removeEventListener("resize", zoom.reset);
+  window.removeEventListener("resize", onResize);
 });
 
 // The visible Close button (phones and desktop each have their own spot)
@@ -80,7 +95,6 @@ function go(step: number) {
   if (next < 0 || next >= items.length) return;
   index.value = next;
   zoom.reset();
-  stage.value?.scrollTo({ top: 0 });
   // A button that just got disabled can't keep focus
   nextTick(() => {
     const active = document.activeElement as HTMLButtonElement | null;
@@ -98,15 +112,13 @@ const pan: Record<string, [number, number]> = {
 
 function onKeydown(event: KeyboardEvent) {
   if (event.key === "Escape") return close();
-  if (item.value?.zoom) {
-    if (event.key === "+" || event.key === "=") return zoom.zoomIn();
-    if (event.key === "-" || event.key === "0") return zoom.zoomOut();
-    // While zoomed the arrow keys move around instead of changing items
-    const step = pan[event.key];
-    if (zoom.zoomed.value && step) {
-      event.preventDefault();
-      return zoom.panBy(...step);
-    }
+  if (event.key === "+" || event.key === "=") return zoom.zoomIn();
+  if (event.key === "-" || event.key === "0") return zoom.zoomOut();
+  // While zoomed the arrow keys move around instead of changing items
+  const step = pan[event.key];
+  if (zoom.zoomed.value && step) {
+    event.preventDefault();
+    return zoom.panBy(...step);
   }
   if (event.key === "ArrowLeft") return go(-1);
   if (event.key === "ArrowRight") return go(1);
@@ -114,7 +126,7 @@ function onKeydown(event: KeyboardEvent) {
 }
 
 // Touch: swipe sideways to move, swipe down to close
-let touch: { x: number; y: number; top: number; pinch: boolean } | null = null;
+let touch: { x: number; y: number; pinch: boolean } | null = null;
 
 function onTouchStart(event: TouchEvent) {
   const point = event.touches[0];
@@ -126,7 +138,6 @@ function onTouchStart(event: TouchEvent) {
   touch = {
     x: point.clientX,
     y: point.clientY,
-    top: stage.value?.scrollTop ?? 0,
     pinch: false,
   };
 }
@@ -138,7 +149,7 @@ function onTouchEnd(event: TouchEvent) {
   const dx = point.clientX - touch.x;
   const dy = point.clientY - touch.y;
   if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
-  else if (dy > 80 && dy > Math.abs(dx) && touch.top <= 0) close();
+  else if (dy > 80 && dy > Math.abs(dx)) close();
   touch = null;
 }
 
@@ -163,8 +174,7 @@ defineExpose({ open });
       >
         <div
           ref="stage"
-          class="relative flex min-h-0 flex-1 flex-col px-24 pb-24 md:px-40 md:pt-96 md:pb-0"
-          :class="item.zoom ? 'overflow-hidden' : 'overflow-auto'"
+          class="relative flex min-h-0 flex-1 flex-col overflow-hidden px-24 pb-24 md:px-40 md:pt-96 md:pb-0"
           @click.self="close"
           @touchstart.passive="onTouchStart"
           @touchend.passive="onTouchEnd"
@@ -175,14 +185,16 @@ defineExpose({ open });
             aria-hidden="true"
           />
           <img
-            v-if="item.zoom"
             ref="image"
             :key="item.src"
             :src="item.src"
             :alt="item.alt"
             draggable="false"
-            class="m-auto h-auto w-full touch-none rounded-8 select-none md:max-h-full md:w-auto md:max-w-[90vw]"
+            class="m-auto h-auto max-h-full w-auto max-w-full shrink-0 touch-none select-none md:max-w-[90vw]"
             :class="[
+              item.phone
+                ? 'rounded-[calc(var(--screen-width)*16/240)]'
+                : 'rounded-screen',
               {
                 'transition-transform duration-300 ease-lift':
                   zoom.animate.value,
@@ -193,7 +205,8 @@ defineExpose({ open });
                   ? 'cursor-zoom-out'
                   : 'cursor-zoom-in',
             ]"
-            :style="zoom.style.value"
+            :style="imageStyle"
+            @load="measure"
             @pointerdown="zoom.onPointerDown"
             @pointermove="
               zoom.onPointerMove($event);
@@ -204,18 +217,10 @@ defineExpose({ open });
             @pointerleave="label.hide"
             @wheel="zoom.onWheel"
           />
-          <img
-            v-else
-            ref="image"
-            :key="item.src"
-            :src="item.src"
-            :alt="item.alt"
-            class="m-auto h-auto w-full rounded-8 md:max-h-full md:w-auto md:max-w-[90vw]"
-          />
         </div>
 
         <UiCursorLabel
-          v-if="item.zoom && label.pointer.show && !zoom.dragging.value"
+          v-if="label.pointer.show && !zoom.dragging.value"
           class="pointer-events-none fixed top-0 left-0"
           :style="label.style.value"
           aria-hidden="true"
@@ -232,7 +237,7 @@ defineExpose({ open });
               {{ (index ?? 0) + 1 }} of {{ items.length }}
             </span>
             <span
-              v-if="item.zoom && zoom.zoomed.value"
+              v-if="zoom.zoomed.value"
               class="hidden text-on-footer-muted md:inline"
             >
               Drag to move around. Click to zoom out.
