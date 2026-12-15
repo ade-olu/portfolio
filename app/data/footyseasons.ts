@@ -33,6 +33,8 @@ export const features: CaseStudyFeature[] = [
       "See the final table with Overall, Home and Away views, recent form and the European and relegation places. Points deductions are marked and explained in a footnote.",
     screen: {
       src: `${images}/standings.webp`,
+      name: "Standings",
+      full: `${images}/full/standings.webp`,
       alt: "A final league table with form and qualification places",
     },
   },
@@ -42,6 +44,8 @@ export const features: CaseStudyFeature[] = [
       "Follow the whole season on one page, from the champion and the title race to the awards, the top scorers and the final day.",
     screen: {
       src: `${images}/overview.webp`,
+      name: "Overview",
+      full: `${images}/full/overview.webp`,
       alt: "A season overview with the champion and the title race",
     },
   },
@@ -51,6 +55,8 @@ export const features: CaseStudyFeature[] = [
       "Browse every result by matchweek, with a summary of each round and the match of the season.",
     screen: {
       src: `${images}/matches.webp`,
+      name: "Matches",
+      full: `${images}/full/matches.webp`,
       alt: "Match results grouped by matchweek",
     },
   },
@@ -60,6 +66,8 @@ export const features: CaseStudyFeature[] = [
       "Start with the season’s leaders, then sort, filter and search every player in one table.",
     screen: {
       src: `${images}/players.webp`,
+      name: "Player Stats",
+      full: `${images}/full/players.webp`,
       alt: "The season’s top players and a sortable player table",
     },
   },
@@ -69,6 +77,8 @@ export const features: CaseStudyFeature[] = [
       "Every club gets its own page, from its position after each round to its trophies, most-used XI and squad.",
     screen: {
       src: `${images}/clubs.webp`,
+      name: "Clubs",
+      full: `${images}/full/clubs.webp`,
       alt: "Arsenal’s club page with its league position through the season",
     },
   },
@@ -77,14 +87,20 @@ export const features: CaseStudyFeature[] = [
 export const phones: CaseStudyScreen[] = [
   {
     src: `${images}/phone-standings.webp`,
+    name: "Standings on a phone",
+    full: `${images}/full/phone-standings.webp`,
     alt: "The standings table on a phone",
   },
   {
     src: `${images}/phone-players.webp`,
+    name: "Player table on a phone",
+    full: `${images}/full/phone-players.webp`,
     alt: "The player table on a phone with the Stats dropdown",
   },
   {
     src: `${images}/phone-standings-scrolled.webp`,
+    name: "Standings scrolled on a phone",
+    full: `${images}/full/phone-standings-scrolled.webp`,
     alt: "The standings table scrolled, with its header still on screen",
   },
 ];
