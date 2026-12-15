@@ -5,7 +5,7 @@ import type { Thumbnail } from "~/components/case-study/Thumbnails.vue";
 const images = "/images/work-design";
 
 export const links = {
-  client: "https://www.workdesign.com",
+  client: "https://workdesign.beehiiv.com/",
   prototype:
     "https://www.figma.com/proto/Q7dsWkR0m4LJwho7hN4RZ3/Work-Design-Magazine-x-UMD-UX-Research-and-Web-Design?node-id=115-23&starting-point-node-id=115%3A23",
 };
