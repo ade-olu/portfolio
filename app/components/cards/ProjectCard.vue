@@ -16,7 +16,7 @@ const label = useCursorLabel(() => ({ text: project.label }));
     @pointerleave="label.hide"
   >
     <div
-      class="relative overflow-hidden rounded-16 px-24 pt-24 md:px-48 md:pt-48"
+      class="cover relative overflow-hidden rounded-16 px-24 pt-24 md:px-48 md:pt-48"
       :class="[project.cover, { 'md:h-[27.5rem]': wide }]"
     >
       <div class="absolute inset-0 cover-shade" />
@@ -27,7 +27,7 @@ const label = useCursorLabel(() => ({ text: project.label }));
       >
         <!-- On desktop it runs 16px past the bottom so it can rise on hover -->
         <div
-          class="absolute inset-0 transition-transform duration-200 ease-out md:-bottom-16 md:motion-safe:group-hover:-translate-y-16 md:motion-safe:group-focus-visible:-translate-y-16"
+          class="mockup absolute inset-0 transition-transform duration-200 ease-out md:-bottom-16 md:motion-safe:group-hover:-translate-y-16 md:motion-safe:group-focus-visible:-translate-y-16"
           :class="
             project.screen.kind === 'site'
               ? [
@@ -70,6 +70,25 @@ const label = useCursorLabel(() => ({ text: project.label }));
 </template>
 
 <style scoped>
+/* Phones: the mockup rises 16px into place as the card scrolls up to the middle */
+@supports (animation-timeline: view()) {
+  @media (max-width: 47.99rem) and (prefers-reduced-motion: no-preference) {
+    .cover {
+      view-timeline-name: --card-cover;
+    }
+    .mockup {
+      animation: mockup-rise linear both;
+      animation-timeline: --card-cover;
+      animation-range: entry 0% cover 50%;
+    }
+  }
+}
+@keyframes mockup-rise {
+  from {
+    translate: 0 var(--spacing-16);
+  }
+}
+
 /* Phone layout from the Figma card compositions (312 phones, 480 desktop) */
 .phone {
   width: var(--w);
