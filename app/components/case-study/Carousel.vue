@@ -1,6 +1,8 @@
 <script setup lang="ts">
 export interface CarouselSlide extends LightboxItem {
   description: string;
+  // The whole page for the lightbox; the slide shows its top
+  full?: string;
 }
 
 const { slides, title } = defineProps<{
@@ -9,6 +11,9 @@ const { slides, title } = defineProps<{
 }>();
 
 const current = ref(0);
+const fullPages = computed(() =>
+  slides.map((slide) => ({ ...slide, src: slide.full ?? slide.src })),
+);
 const lightbox = useTemplateRef("lightbox");
 
 // Wraps around at both ends
@@ -86,6 +91,6 @@ function onTouchEnd(event: TouchEvent) {
       </div>
     </div>
 
-    <UiLightbox ref="lightbox" :items="slides" />
+    <UiLightbox ref="lightbox" :items="fullPages" />
   </section>
 </template>
