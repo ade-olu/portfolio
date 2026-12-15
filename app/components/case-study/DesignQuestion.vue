@@ -1,7 +1,10 @@
 <template>
   <!-- Dark callout; wrap the key phrase in <em> to color it orange -->
   <div v-reveal class="flex flex-col gap-16 rounded-16 bg-callout p-24 md:p-40">
-    <p class="text-label-12-caps text-tertiary">The design question</p>
+    <!-- #B4B7BF in both themes: the footer label in light, secondary in dark -->
+    <p class="text-label-12-caps text-on-footer-muted dark:text-secondary">
+      The design question
+    </p>
     <p class="question text-heading-24 text-on-footer md:text-heading-32">
       <slot />
     </p>
