@@ -11,7 +11,7 @@ const { time } = useMarylandTime();
       <div class="flex flex-wrap items-center gap-16">
         <UiStatusPill>Available for work</UiStatusPill>
         <p class="flex gap-8 text-label-12-caps">
-          <span class="text-tertiary">Laurel, Maryland, USA</span>
+          <span class="text-tertiary">Maryland, USA</span>
           <span class="text-primary">{{ time }}</span>
         </p>
       </div>

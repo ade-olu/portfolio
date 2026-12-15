@@ -65,7 +65,7 @@ const year = new Date().getFullYear();
           <p
             class="flex flex-wrap gap-x-8 gap-y-8 text-label-12-caps whitespace-nowrap"
           >
-            <span class="text-on-footer-muted">Laurel, Maryland, USA</span>
+            <span class="text-on-footer-muted">Maryland, USA</span>
             <span class="text-on-footer">{{ time }}</span>
           </p>
           <div class="flex justify-end">

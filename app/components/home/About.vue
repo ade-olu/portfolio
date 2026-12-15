@@ -29,7 +29,7 @@
           </p>
         </div>
         <dl class="grid grid-cols-2 gap-x-24 gap-y-32 md:gap-x-32">
-          <UiMetaItem label="Based in">Laurel, Maryland, USA</UiMetaItem>
+          <UiMetaItem label="Based in">Maryland, USA</UiMetaItem>
           <UiMetaItem label="Open to">
             Design, web, IT and analyst roles
           </UiMetaItem>
