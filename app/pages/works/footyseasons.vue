@@ -47,7 +47,7 @@ const [lead, ...others] = features;
       <img
         :src="cover.desktop.src"
         :alt="cover.desktop.alt"
-        class="absolute top-[7.5cqw] left-[7.5cqw] w-[85cqw] rounded-t-8 shadow-mockup max-md:hidden"
+        class="absolute top-[7.5cqw] left-[7.5cqw] w-[85cqw] rounded-t-screen shadow-mockup [--screen-width:85cqw] max-md:hidden"
       />
       <UiPhone
         :src="cover.phone.src"
