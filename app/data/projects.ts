@@ -26,7 +26,7 @@ export const projects: Project[] = [
   {
     slug: "talkease",
     title: "TalkEase",
-    year: "2025",
+    year: "2026",
     description:
       "Translation for face-to-face conversations, with one phone between two people.",
     role: "UX research / Design",
