@@ -98,7 +98,7 @@ function toTop(event: MouseEvent) {
         </UiButton>
       </div>
     </div>
-    <UiScrollProgress v-if="route.meta.scrollProgress" />
+    <UiScrollProgress v-if="route.meta.scrollProgress" :visible="scrolled" />
   </header>
 
   <LayoutMenuSheet v-model:open="menuOpen" :active="active" />
