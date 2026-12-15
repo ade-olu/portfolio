@@ -8,7 +8,10 @@ const { time } = useMarylandTime();
   >
     <!-- Hugs the headline; laptops get the 88 size so the buttons stay above the fold -->
     <div class="flex flex-col gap-32 md:w-fit md:gap-48">
-      <div class="flex flex-wrap items-center gap-16">
+      <!-- Phones stack so the time can’t make it jump -->
+      <div
+        class="flex flex-col items-start gap-16 md:flex-row md:flex-wrap md:items-center"
+      >
         <UiStatusPill>Available for work</UiStatusPill>
         <p class="flex gap-8 text-label-12-caps">
           <span class="text-tertiary">Maryland, USA</span>
