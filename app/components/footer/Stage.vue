@@ -13,7 +13,8 @@ import net from "~/assets/footer/goal-net.svg";
 <template>
   <!-- Ball and goal at rest; kicking comes with the physics step -->
   <div
-    class="relative flex h-[15rem] flex-col justify-between border-t border-footer pt-24"
+    id="footer-game"
+    class="relative flex h-[15rem] scroll-mt-[calc(var(--spacing-80)+1px)] flex-col justify-between border-t border-footer pt-24 md:scroll-mt-[calc(var(--spacing-96)+1px)]"
   >
     <!-- Net sits behind the ball, the frame in front -->
     <div
