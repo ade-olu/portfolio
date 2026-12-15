@@ -259,7 +259,7 @@ export const takeaways: CaseStudyPoint[] = [
   {
     title: "Research settles arguments",
     description:
-      "Every change came with a survey answer or audit finding behind it, so client reviews were about priorities, not taste.",
+      "Every change came with a survey answer or audit finding behind it, so client reviews were about what to fix first, not personal taste.",
   },
   {
     title: "Design inside the client’s limits",
