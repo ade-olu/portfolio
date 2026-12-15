@@ -9,3 +9,32 @@ export interface CaseStudyPoint {
   title: string;
   description: string;
 }
+
+// A screenshot on a case study page
+export interface CaseStudyScreen {
+  src: string;
+  alt: string;
+}
+
+// A captioned screen in a features section
+export interface CaseStudyFeature extends CaseStudyPoint {
+  screen: CaseStudyScreen;
+}
+
+// One box in a pipeline diagram: a name and a short caps note
+export interface PipelineStep {
+  name: string;
+  note: string;
+}
+
+// A big number with a caps label under it
+export interface CaseStudyStat {
+  value: string;
+  label: string;
+}
+
+// A link button at the end of a case study
+export interface CaseStudyLink {
+  label: string;
+  href: string;
+}

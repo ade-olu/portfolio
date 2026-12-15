@@ -1,0 +1,16 @@
+<template>
+  <!-- Dark callout; wrap the key phrase in <em> to color it orange -->
+  <div v-reveal class="flex flex-col gap-16 rounded-16 bg-callout p-24 md:p-40">
+    <p class="text-label-12-caps text-on-footer">The design question</p>
+    <p class="question text-heading-24 text-on-footer md:text-heading-32">
+      <slot />
+    </p>
+  </div>
+</template>
+
+<style scoped>
+.question :deep(em) {
+  font-style: normal;
+  color: var(--color-text-accent);
+}
+</style>
