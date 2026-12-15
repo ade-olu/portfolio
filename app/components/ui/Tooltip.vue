@@ -47,10 +47,10 @@ const pointers: Record<TooltipColor, string> = {
     :class="[state, pointer === 'up' ? 'flex-col' : 'flex-col-reverse']"
   >
     <!-- eslint-disable vue/no-v-html -- our own SVG files -->
-    <!-- --pointer-shift moves the pointer off center -->
+    <!-- --pointer-shift moves the pointer off center; 1px overlap hides the seam -->
     <span
       class="inline-flex translate-x-(--pointer-shift)"
-      :class="pointers[color]"
+      :class="[pointers[color], pointer === 'up' ? '-mb-[1px]' : '-mt-[1px]']"
       v-html="pointer === 'up' ? pointerUp : pointerDown"
     />
     <!-- eslint-enable vue/no-v-html -->
