@@ -1,17 +1,47 @@
 const storageKey = "sound";
+let ctx: AudioContext | undefined;
 
-// Sound on/off for the hero sticker sounds, starts on and is remembered
+// Browsers block audio until a click, tap or key, so the first one starts it
+function unlock() {
+  if (!ctx) {
+    try {
+      ctx = new AudioContext();
+    } catch {
+      return;
+    }
+  }
+  ctx.resume().then(
+    () => {
+      document.removeEventListener("pointerdown", unlock);
+      document.removeEventListener("keydown", unlock);
+    },
+    () => {},
+  );
+}
+
+// Navbar Sound toggle + hover sounds; off pauses a song too
 export function useSound() {
   const enabled = useState("sound-enabled", () => true);
+  const preview = useSongPreview();
 
   onMounted(() => {
     enabled.value = localStorage.getItem(storageKey) !== "off";
+    document.addEventListener("pointerdown", unlock, { passive: true });
+    document.addEventListener("keydown", unlock);
   });
 
   function toggle() {
     enabled.value = !enabled.value;
+    if (!enabled.value) preview.pause();
     localStorage.setItem(storageKey, enabled.value ? "on" : "off");
   }
 
-  return { enabled: readonly(enabled), toggle };
+  // Silent when off, before the first click, in a hidden tab or during a song
+  function play(name: HoverSound) {
+    if (!enabled.value || !ctx || ctx.state !== "running") return;
+    if (document.hidden || preview.playing.value) return;
+    synth(ctx, name);
+  }
+
+  return { enabled: readonly(enabled), toggle, play };
 }
