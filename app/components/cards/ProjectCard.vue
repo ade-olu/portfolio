@@ -22,7 +22,7 @@ const label = useCursorLabel(() => ({ text: project.label }));
       <div class="absolute inset-0 cover-shade" />
       <!-- Keeps the Figma proportions at any card width -->
       <div
-        class="relative aspect-312/252 md:aspect-480/376"
+        class="@container relative aspect-312/252 md:aspect-480/376"
         :class="{ 'md:aspect-auto md:h-full': wide }"
       >
         <!-- On desktop it runs 16px past the bottom so it can rise on hover -->
@@ -31,7 +31,7 @@ const label = useCursorLabel(() => ({ text: project.label }));
           :class="
             project.screen.kind === 'site'
               ? [
-                  'overflow-hidden rounded-t-4 shadow-mockup md:rounded-t-8',
+                  'overflow-hidden rounded-t-screen shadow-mockup',
                   { 'border border-b-0 border-on-dark': project.screen.edge },
                 ]
               : ['phones @container', { 'is-wide': wide }]
