@@ -90,7 +90,9 @@ onBeforeUnmount(() => observer?.disconnect());
       @pointerenter="onEnter($event, i)"
       @focusin="onFocusIn($event, i)"
     >
-      <ListsProjectRow :row="row" :filter="filter" />
+      <div v-reveal="40">
+        <ListsProjectRow :row="row" :filter="filter" />
+      </div>
     </li>
   </ul>
 </template>

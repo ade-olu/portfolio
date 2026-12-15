@@ -19,7 +19,7 @@ const year = new Date().getFullYear();
     <div
       class="page-container flex flex-col gap-56 pt-56 pb-[calc(var(--spacing-32)+env(safe-area-inset-bottom))] md:gap-80 md:pt-80 md:pb-32"
     >
-      <FooterEmail />
+      <FooterEmail v-reveal />
 
       <div
         class="flex flex-col gap-32 border-t border-footer pt-32 md:flex-row md:justify-between md:pt-40"

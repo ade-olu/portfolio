@@ -28,8 +28,15 @@ const rows = computed(() =>
     id="archive"
     class="page-container flex flex-col gap-24 pt-96 md:gap-40 md:pt-160"
   >
-    <UiSectionHeading>More projects &amp; explorations</UiSectionHeading>
-    <UiChipGroup v-model="selected" :items="chips" label="Filter projects" />
+    <UiSectionHeading v-reveal
+      >More projects &amp; explorations</UiSectionHeading
+    >
+    <UiChipGroup
+      v-model="selected"
+      v-reveal
+      :items="chips"
+      label="Filter projects"
+    />
     <p class="sr-only" aria-live="polite">
       {{ rows.length }} {{ rows.length === 1 ? "project" : "projects" }}
     </p>

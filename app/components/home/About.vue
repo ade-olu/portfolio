@@ -3,8 +3,8 @@
     id="about"
     class="page-container flex flex-col gap-32 py-96 md:gap-64 md:py-160"
   >
-    <UiSectionHeading>About</UiSectionHeading>
-    <div class="grid gap-40 lg:grid-cols-2 lg:gap-32">
+    <UiSectionHeading v-reveal>About</UiSectionHeading>
+    <div v-reveal class="grid gap-40 lg:grid-cols-2 lg:gap-32">
       <p class="text-heading-48 text-primary">
         I sit between design, code and data.
       </p>
