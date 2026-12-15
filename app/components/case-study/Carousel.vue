@@ -43,13 +43,13 @@ function onTouchEnd(event: TouchEvent) {
     @keydown="onKeydown"
   >
     <div
-      class="overflow-hidden rounded-16 bg-subtle px-24 pt-24 md:px-48 md:pt-48"
+      class="@container overflow-hidden rounded-16 bg-subtle px-24 pt-24 md:px-48 md:pt-48"
       @touchstart.passive="onTouchStart"
       @touchend.passive="onTouchEnd"
     >
       <button
         type="button"
-        class="relative block aspect-[856/536] w-full overflow-hidden rounded-t-8 shadow-mockup"
+        class="relative block aspect-[856/536] w-full overflow-hidden rounded-t-screen shadow-mockup"
         :aria-label="`Open ${slides[current]?.name} larger`"
         @click="lightbox?.open(current, $event.currentTarget)"
       >
