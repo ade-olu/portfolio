@@ -2,8 +2,6 @@
 import pointerDown from "~/assets/svg/pointer-down.svg?raw";
 import pointerUp from "~/assets/svg/pointer-up.svg?raw";
 
-type TooltipColor = "orange" | "green" | "blue" | "red" | "pink" | "mint";
-
 const { color = "orange", pointer = "up" } = defineProps<{
   color?: TooltipColor;
   pointer?: "up" | "down";
