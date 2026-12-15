@@ -2,10 +2,24 @@
 import pointerDown from "~/assets/svg/pointer-down.svg?raw";
 import pointerUp from "~/assets/svg/pointer-up.svg?raw";
 
-const { color = "orange", pointer = "up" } = defineProps<{
+const {
+  color = "orange",
+  pointer = "up",
+  open = undefined,
+} = defineProps<{
   color?: TooltipColor;
   pointer?: "up" | "down";
+  // Set it to control the tooltip yourself instead of the parent group
+  open?: boolean;
 }>();
+
+const state = computed(() => {
+  if (open === undefined)
+    return "translate-y-4 opacity-0 duration-200 group-hover/tooltip:translate-y-0 group-hover/tooltip:opacity-100 group-focus-visible/tooltip:translate-y-0 group-focus-visible/tooltip:opacity-100";
+  return open
+    ? "translate-y-0 opacity-100 delay-50 duration-200"
+    : "translate-y-4 opacity-0 duration-150";
+});
 
 const fills: Record<TooltipColor, string> = {
   orange: "bg-tooltip-orange",
@@ -26,15 +40,16 @@ const pointers: Record<TooltipColor, string> = {
 </script>
 
 <template>
-  <!-- Shows when the parent with class group/tooltip is hovered or focused -->
+  <!-- Shows on hover/focus of the parent with class group/tooltip, unless open is set -->
   <span
     role="tooltip"
-    class="pointer-events-none inline-flex translate-y-4 items-center opacity-0 transition duration-200 ease-out group-hover/tooltip:translate-y-0 group-hover/tooltip:opacity-100 group-focus-visible/tooltip:translate-y-0 group-focus-visible/tooltip:opacity-100 motion-reduce:transition-none"
-    :class="pointer === 'up' ? 'flex-col' : 'flex-col-reverse'"
+    class="pointer-events-none inline-flex items-center transition ease-out motion-reduce:transition-none"
+    :class="[state, pointer === 'up' ? 'flex-col' : 'flex-col-reverse']"
   >
     <!-- eslint-disable vue/no-v-html -- our own SVG files -->
+    <!-- --pointer-shift moves the pointer off center -->
     <span
-      class="inline-flex"
+      class="inline-flex translate-x-(--pointer-shift)"
       :class="pointers[color]"
       v-html="pointer === 'up' ? pointerUp : pointerDown"
     />
