@@ -12,13 +12,15 @@ export interface StickerTip {
   label: string;
   color: TooltipColor;
   pointer: "up" | "down";
-  // Tooltip center x, pointer tip y
+  // Tooltip center x, edge y of the lifted sticker under the tooltip
   desktop: [x: number, y: number];
   mobile: [x: number, y: number];
 }
 
 export interface Sticker {
   name: string;
+  // Hash link, e.g. the ball to the footer game
+  href?: string;
   art: StickerArt;
   // Clockwise degrees
   tilt: number;
