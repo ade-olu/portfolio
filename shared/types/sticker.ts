@@ -1,3 +1,5 @@
+import type { SongId } from "../data/songs";
+import type { HoverSound } from "./sound";
 import type { TooltipColor } from "./tooltip";
 
 // Center x, center y, width, height in Figma px
@@ -22,6 +24,10 @@ export interface Sticker {
   // Hash link, e.g. the ball to the footer game
   href?: string;
   art: StickerArt;
+  // Plays on hover/focus
+  sound?: HoverSound;
+  // Click plays this song's preview
+  song?: SongId;
   // Clockwise degrees
   tilt: number;
   desktop: StickerBox;

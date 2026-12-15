@@ -2,6 +2,7 @@
 export const stickers: Sticker[] = [
   {
     name: "Barça crest",
+    sound: "chime",
     art: { kind: "crest" },
     tilt: -6,
     desktop: [485.9, 195.6, 189, 190],
@@ -16,6 +17,7 @@ export const stickers: Sticker[] = [
   },
   {
     name: "Polaroid",
+    sound: "shutter",
     art: {
       kind: "polaroid",
       src: "/images/hero/polaroid-photo.webp",
@@ -27,6 +29,8 @@ export const stickers: Sticker[] = [
   },
   {
     name: "Mandy & The Jungle vinyl",
+    sound: "needle",
+    song: "rx-64",
     art: { kind: "photo", src: "/images/hero/vinyl.webp" },
     tilt: -6,
     desktop: [443.8, 416.7, 292, 203],
@@ -41,6 +45,7 @@ export const stickers: Sticker[] = [
   },
   {
     name: "Ball",
+    sound: "pop",
     href: "#footer-game",
     art: { kind: "photo", src: "/images/hero/ball.webp" },
     tilt: 0,
@@ -56,6 +61,7 @@ export const stickers: Sticker[] = [
   },
   {
     name: "Laptop",
+    sound: "tick",
     art: {
       kind: "photo",
       src: "/images/hero/laptop-light.webp",
@@ -74,6 +80,7 @@ export const stickers: Sticker[] = [
   },
   {
     name: "Controller",
+    sound: "click",
     art: { kind: "photo", src: "/images/hero/controller.webp" },
     tilt: -10,
     desktop: [449.8, 609.5, 174, 117],
@@ -81,6 +88,7 @@ export const stickers: Sticker[] = [
   },
   {
     name: "Sparkle",
+    sound: "sparkle",
     art: { kind: "sparkle" },
     tilt: -12,
     desktop: [317, 327.6, 64, 64],
@@ -88,6 +96,7 @@ export const stickers: Sticker[] = [
   },
   {
     name: "UMD Terrapins logo",
+    sound: "chime",
     art: { kind: "photo", src: "/images/hero/terrapin.webp" },
     tilt: -6,
     desktop: [348.2, 139, 164, 166],
@@ -102,6 +111,7 @@ export const stickers: Sticker[] = [
   },
   {
     name: "Nigeria flag pin",
+    sound: "success",
     art: { kind: "pin" },
     tilt: 8,
     desktop: [78.3, 170.9, 83, 83],

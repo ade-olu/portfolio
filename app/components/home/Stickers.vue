@@ -1,7 +1,26 @@
 <script setup lang="ts">
+import { songs } from "#shared/data/songs";
 import { stickers } from "~/data/stickers";
 
 const tips = stickers.filter((s) => s.tip);
+const { play } = useSound();
+const preview = useSongPreview();
+
+// The vinyl's note names the song while it plays
+const tipLabel = (s: Sticker) =>
+  s.song && preview.isPlaying(s.song) ? songs[s.song].title : s.tip!.label;
+
+// What screen readers hear for each sticker
+function stickerLabel(s: Sticker) {
+  if (s.song) {
+    const song = songs[s.song];
+    return preview.isPlaying(s.song)
+      ? "Pause the preview"
+      : `Play a preview of ${song.title} by ${song.artist}`;
+  }
+  if (!s.tip) return undefined;
+  return s.href ? s.tip.label : s.name;
+}
 
 // Tab in reading order; z-index keeps the Figma stacking
 const tabOrder = [
@@ -75,7 +94,10 @@ function shine(s: Sticker) {
 
 function show(s: Sticker) {
   clearTimeout(tapTimer);
-  if (active.value !== s.name) shine(s);
+  if (active.value !== s.name) {
+    shine(s);
+    if (s.sound) play(s.sound);
+  }
   active.value = s.name;
 }
 
@@ -96,12 +118,21 @@ function onDown(e: PointerEvent) {
   lastPointer = e.pointerType;
 }
 
+function showForTap(s: Sticker) {
+  show(s);
+  tapTimer = setTimeout(() => hide(s), 2000);
+}
+
 function onClick(e: MouseEvent, s: Sticker) {
+  if (s.song) {
+    preview.toggle(s.song);
+    if (lastPointer === "touch") showForTap(s);
+    return;
+  }
   if (s.href) e.preventDefault();
   // First tap shows the tooltip, the second follows the link
   if (lastPointer === "touch" && active.value !== s.name) {
-    show(s);
-    tapTimer = setTimeout(() => hide(s), 2000);
+    showForTap(s);
     return;
   }
   if (s.href) navigateTo({ hash: s.href });
@@ -109,9 +140,9 @@ function onClick(e: MouseEvent, s: Sticker) {
 
 // Keep tooltips 8px inside the screen
 const tipEls: (HTMLElement | null)[] = [];
-watch(active, async (name) => {
+watch([active, preview.playing], async () => {
   await nextTick();
-  const i = tips.findIndex((s) => s.name === name);
+  const i = tips.findIndex((s) => s.name === active.value);
   const el = tipEls[i];
   if (!el) return;
   el.style.removeProperty("--nudge");
@@ -128,16 +159,18 @@ onBeforeUnmount(() => clearTimeout(tapTimer));
 <template>
   <div ref="collage" class="collage">
     <component
-      :is="s.href ? 'a' : 'div'"
+      :is="s.href ? 'a' : s.song ? 'button' : 'div'"
       v-for="s in ordered"
       :key="s.name"
       class="sticker base"
-      :class="{ 'is-active': active === s.name, 'is-link': s.href }"
+      :class="{ 'is-active': active === s.name, 'is-link': s.href || s.song }"
       :style="place(s)"
       :href="s.href"
-      :tabindex="s.tip && !s.href ? 0 : undefined"
-      :role="s.tip && !s.href ? 'img' : undefined"
-      :aria-label="s.tip ? (s.href ? s.tip.label : s.name) : undefined"
+      :type="s.song ? 'button' : undefined"
+      :tabindex="s.tip && !s.href && !s.song ? 0 : undefined"
+      :role="s.tip && !s.href && !s.song ? 'img' : undefined"
+      :aria-label="stickerLabel(s)"
+      :aria-pressed="s.song ? preview.isPlaying(s.song) : undefined"
       :aria-describedby="s.tip && !s.href ? tipId(s) : undefined"
       @pointerenter="onEnter($event, s)"
       @pointerleave="onLeave($event, s)"
@@ -176,7 +209,7 @@ onBeforeUnmount(() => clearTimeout(tapTimer));
         :pointer="s.tip!.pointer"
         :open="active === s.name"
       >
-        {{ s.tip!.label }}
+        {{ tipLabel(s) }}
       </UiTooltip>
     </div>
   </div>
