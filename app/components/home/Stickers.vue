@@ -257,13 +257,15 @@ onBeforeUnmount(() => {
   position: absolute;
   left: calc(var(--x) / var(--W) * 100%);
   top: calc(var(--y) / var(--H) * 100%);
-  width: calc(var(--w) / var(--W) * 100%);
+  /* Grows by width, not scale, so the art redraws sharp */
+  --grow: 1;
+  width: calc(var(--w) * var(--grow) / var(--W) * 100%);
   aspect-ratio: var(--w) / var(--h);
   translate: -50% -50%;
   rotate: var(--tilt);
   transition:
     translate 560ms var(--ease-settle),
-    scale 560ms var(--ease-settle),
+    width 560ms var(--ease-settle),
     opacity var(--fade);
   --ease-lift: cubic-bezier(0.2, 0, 0, 1);
   /* Soft spring: dips 2% past its spot, then rests */
@@ -306,10 +308,10 @@ onBeforeUnmount(() => {
 
 .sticker.is-active {
   translate: -50% calc(-50% - 8px);
-  scale: 1.025;
+  --grow: 1.025;
   transition:
     translate 220ms var(--ease-lift),
-    scale 220ms var(--ease-lift),
+    width 220ms var(--ease-lift),
     opacity var(--fade);
 }
 
@@ -344,15 +346,6 @@ onBeforeUnmount(() => {
   cursor: pointer;
 }
 
-.sticker > .art {
-  transition: filter 400ms ease-out;
-}
-
-.sticker.is-active > .art {
-  filter: brightness(1.035);
-  transition-duration: 180ms;
-}
-
 .tip {
   --tx: var(--tmx);
   --ty: var(--tmy);
@@ -376,14 +369,13 @@ onBeforeUnmount(() => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sticker,
-  .sticker > .art {
+  .sticker {
     transition: none;
   }
 
   .sticker.is-active {
     translate: -50% -50%;
-    scale: 1;
+    --grow: 1;
   }
 }
 
