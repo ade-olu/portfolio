@@ -4,11 +4,15 @@ const { row, filter = "all" } = defineProps<{
   filter?: RowFilter | "all";
 }>();
 
-const phoneCategory = computed(
-  () =>
-    (filter !== "all" && row.chipCategory?.[filter]) ||
-    row.category.split(" / ")[0],
-);
+// Phones show one part: the one matching the picked chip, or the first
+const phoneCategory = computed(() => {
+  const parts = row.category.split(" / ");
+  const match = (part: string) => {
+    const name = part.toLowerCase();
+    return name === filter || name.endsWith(` ${filter}`);
+  };
+  return parts.find(match) ?? parts[0];
+});
 
 const NuxtLink = resolveComponent("NuxtLink");
 
