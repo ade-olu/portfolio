@@ -130,7 +130,7 @@ export const projectRows: ProjectRowItem[] = [
     title: "Illustrations",
     category: "Illustration / Gallery",
     filters: ["galleries"],
-    year: "Ongoing",
+    year: "2021",
     to: "/designs/illustrations",
     label: "View gallery",
     thumb: {
@@ -146,7 +146,7 @@ export const projectRows: ProjectRowItem[] = [
     title: "3D",
     category: "3D design / Gallery",
     filters: ["galleries"],
-    year: "Ongoing",
+    year: "2021",
     to: "/designs/3d",
     label: "View gallery",
     thumb: {
