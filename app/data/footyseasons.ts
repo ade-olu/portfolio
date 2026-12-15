@@ -14,16 +14,10 @@ export const contents: ContentsSection[] = [
   { id: "takeaways", label: "Takeaways" },
 ];
 
-export const cover = {
-  desktop: {
-    src: `${images}/overview.webp`,
-    alt: "The FootySeasons overview page for a past season",
-  },
-  phone: {
-    src: `${images}/phone-overview.webp`,
-    alt: "The FootySeasons overview page on a phone",
-  },
-} satisfies Record<string, CaseStudyScreen>;
+export const cover: CaseStudyScreen = {
+  src: `${images}/overview.webp`,
+  alt: "The FootySeasons overview page for a past season",
+};
 
 // The big feature first, then the rest two per row
 export const features: CaseStudyFeature[] = [

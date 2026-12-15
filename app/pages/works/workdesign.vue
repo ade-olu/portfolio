@@ -47,17 +47,7 @@ useSeoMeta({
       </template>
     </CaseStudyIntro>
 
-    <CaseStudyCover
-      color="bg-project-workdesign"
-      aspect="aspect-392/280 md:aspect-2/1"
-    >
-      <!-- One screen cut off by the bottom edge: 96 inset on 1280, 24 on 392 -->
-      <img
-        :src="cover.src"
-        :alt="cover.alt"
-        class="absolute top-[calc(24/392*100cqw)] left-[calc(24/392*100cqw)] w-[calc(344/392*100cqw)] rounded-t-screen shadow-mockup [--screen-width:calc(344/392*100cqw)] md:top-[7.5cqw] md:left-[7.5cqw] md:w-[85cqw] md:[--screen-width:85cqw]"
-      />
-    </CaseStudyCover>
+    <CaseStudyCover color="bg-project-workdesign" :screen="cover" />
 
     <CaseStudyTldr
       problem="Work Design’s archive kept growing and its articles were getting harder to find. Most first-time visitors couldn’t tell what the site was for."

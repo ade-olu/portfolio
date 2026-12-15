@@ -1,18 +1,26 @@
 <script setup lang="ts">
-const { aspect = "aspect-392/400 md:aspect-2/1" } = defineProps<{
+defineProps<{
   // The project's panel class, e.g. bg-project-footyseasons
   color: string;
-  // Cover shape; 2:1 from tablet up, mobile height follows the design
-  aspect?: string;
+  // One web screen cut off by the bottom edge; the slot replaces it (e.g. phones)
+  screen?: CaseStudyScreen;
 }>();
 </script>
 
 <template>
   <div class="page-container">
-    <div class="relative overflow-hidden rounded-16" :class="[color, aspect]">
+    <!-- 2:1 at every size, phones show the desktop cover scaled down -->
+    <div class="relative aspect-2/1 overflow-hidden rounded-16" :class="color">
       <div class="absolute inset-0 cover-shade" />
       <div class="rise @container relative size-full">
-        <slot />
+        <slot>
+          <img
+            v-if="screen"
+            :src="screen.src"
+            :alt="screen.alt"
+            class="absolute top-[7.5cqw] left-[7.5cqw] w-[85cqw] rounded-t-screen shadow-mockup [--screen-width:85cqw]"
+          />
+        </slot>
       </div>
     </div>
   </div>

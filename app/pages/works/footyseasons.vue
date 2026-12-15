@@ -42,19 +42,7 @@ const [lead, ...others] = features;
       </template>
     </CaseStudyIntro>
 
-    <CaseStudyCover color="bg-project-footyseasons">
-      <!-- Desktop: one screen cut off by the bottom edge; phones: one phone, corners 16 on 240 -->
-      <img
-        :src="cover.desktop.src"
-        :alt="cover.desktop.alt"
-        class="absolute top-[7.5cqw] left-[7.5cqw] w-[85cqw] rounded-t-screen shadow-mockup [--screen-width:85cqw] max-md:hidden"
-      />
-      <UiPhone
-        :src="cover.phone.src"
-        :alt="cover.phone.alt"
-        class="absolute top-[calc(56/392*100cqw)] left-1/2 w-[calc(224/392*100cqw)] -translate-x-1/2 rounded-[calc(224/392*100cqw*16/240)] md:hidden"
-      />
-    </CaseStudyCover>
+    <CaseStudyCover color="bg-project-footyseasons" :screen="cover" />
 
     <CaseStudyTldr
       problem="Football apps are great for the current season but thin on past ones. Looking back at an old season usually means digging through Wikipedia tables."
