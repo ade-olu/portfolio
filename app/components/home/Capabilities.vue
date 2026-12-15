@@ -4,7 +4,6 @@ const items = [
   "Product design",
   "Design systems",
   "Web development",
-  "Full-stack",
   "Data analysis",
   "Accessibility",
   "IT support",
