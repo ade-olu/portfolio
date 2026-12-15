@@ -16,7 +16,7 @@ const label = useCursorLabel(() => ({ text: project.label }));
     @pointerleave="label.hide"
   >
     <div
-      class="relative overflow-hidden rounded-16 px-40 pt-40 md:px-64 md:pt-64"
+      class="relative overflow-hidden rounded-16 px-24 pt-24 md:px-48 md:pt-48"
       :class="[project.cover, { 'md:h-[27.5rem]': wide }]"
     >
       <div class="absolute inset-0 cover-shade" />
