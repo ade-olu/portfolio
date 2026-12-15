@@ -29,6 +29,9 @@
   /* Effects */
   --shadow-mockup:
     0 1px 3px rgb(15 18 33 / 0.04), 0 16px 40px rgb(15 18 33 / 0.08);
+  /* shadow/mockup for cut-out stickers */
+  --filter-mockup: drop-shadow(0 1px 1.5px rgb(15 18 33 / 0.04))
+    drop-shadow(0 16px 20px rgb(15 18 33 / 0.08));
   --blur-navbar: 24px;
   --shadow-stack:
     0 1px 2px rgb(15 18 33 / 0.04), 0 2px 6px rgb(15 18 33 / 0.08);
