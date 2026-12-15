@@ -15,7 +15,8 @@ export const projects: Project[] = [
     slug: "workdesign",
     title: "Work Design",
     year: "2026",
-    description: "UX research and a redesign for a workplace magazine.",
+    description:
+      "UX research and a redesign for a workplace magazine’s website.",
     role: "Client work / UX research / Design",
     to: "/works/workdesign",
     label: "View case study",
