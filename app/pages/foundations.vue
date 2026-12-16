@@ -28,13 +28,13 @@ const liveScore = ref<[number, number]>([2, 1]);
 const lightbox = useTemplateRef("lightbox");
 const lightboxItems: LightboxItem[] = [
   {
-    src: "/images/talkease/persona-funmi.png",
+    src: "/images/talkease/persona-funmi.webp",
     alt: "Persona card for Funmi, a nurse assistant",
     name: "Persona: Funmi",
   },
   ...otherPages.slice(0, 1),
   {
-    src: "/images/talkease/flowchart.png",
+    src: "/images/talkease/flowchart.webp",
     alt: "TalkEase interaction flowchart of every screen and how to reach it",
     name: "Interaction flowchart",
   },
