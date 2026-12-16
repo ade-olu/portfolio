@@ -4,6 +4,8 @@ defineProps<{
   color: string;
   // One web screen cut off by the bottom edge; the slot replaces it (e.g. phones)
   screen?: CaseStudyScreen;
+  // Thin edge so a dark screen doesn't melt into a dark cover
+  edge?: boolean;
 }>();
 </script>
 
@@ -18,6 +20,7 @@ defineProps<{
             v-if="screen"
             :src="screen.src"
             :alt="screen.alt"
+            :class="{ 'border border-b-0 border-on-dark': edge }"
             class="absolute top-24 left-24 w-[calc(100cqw-var(--spacing-48))] rounded-t-screen shadow-mockup [--screen-width:calc(100cqw-var(--spacing-48))] md:top-[7.5cqw] md:left-[7.5cqw] md:w-[85cqw] md:[--screen-width:85cqw]"
           />
         </slot>

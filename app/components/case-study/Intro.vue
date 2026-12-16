@@ -1,5 +1,12 @@
 <script setup lang="ts">
-defineProps<{ title: string; summary: string }>();
+const { columns = 4 } = defineProps<{
+  title: string;
+  summary: string;
+  // Five meta items get 3 columns on tablets and one row from 1280
+  columns?: 4 | 5;
+}>();
+
+const metaGrid = { 4: "md:grid-cols-4", 5: "md:grid-cols-3 xl:grid-cols-5" };
 </script>
 
 <template>
@@ -19,7 +26,7 @@ defineProps<{ title: string; summary: string }>();
       </h1>
       <p class="max-w-heading text-body-16 text-secondary">{{ summary }}</p>
     </div>
-    <dl class="grid grid-cols-2 gap-24 md:grid-cols-4 md:gap-32">
+    <dl class="grid grid-cols-2 gap-24 md:gap-32" :class="metaGrid[columns]">
       <slot name="meta" />
     </dl>
   </header>
