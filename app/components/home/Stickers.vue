@@ -27,7 +27,7 @@ const tabOrder = [
   "Nigeria flag pin",
   "UMD Terrapins logo",
   "Barça crest",
-  "Mandy & The Jungle vinyl",
+  "The Palmwine Express vinyl",
   "Ball",
   "Laptop",
 ];

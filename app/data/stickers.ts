@@ -28,9 +28,9 @@ export const stickers: Sticker[] = [
     mobile: [102.5, 150.2, 160, 192],
   },
   {
-    name: "Mandy & The Jungle vinyl",
+    name: "The Palmwine Express vinyl",
     sound: "needle",
-    song: "rx-64",
+    song: "do-me-nice",
     art: { kind: "photo", src: "/images/hero/vinyl.webp" },
     tilt: -6,
     desktop: [443.8, 416.7, 292, 203],
