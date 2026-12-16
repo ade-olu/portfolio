@@ -9,7 +9,7 @@ defineProps<{
 
 <template>
   <div class="page-container">
-    <!-- 2:1 at every size, phones show the desktop cover scaled down -->
+    <!-- 2:1 at every size; the screen sits 24 in on phones (8pt grid), 96 at 1280 from tablet up (7.5%) -->
     <div class="relative aspect-2/1 overflow-hidden rounded-16" :class="color">
       <div class="absolute inset-0 cover-shade" />
       <div class="rise @container relative size-full">
@@ -18,7 +18,7 @@ defineProps<{
             v-if="screen"
             :src="screen.src"
             :alt="screen.alt"
-            class="absolute top-[7.5cqw] left-[7.5cqw] w-[85cqw] rounded-t-screen shadow-mockup [--screen-width:85cqw]"
+            class="absolute top-24 left-24 w-[calc(100cqw-var(--spacing-48))] rounded-t-screen shadow-mockup [--screen-width:calc(100cqw-var(--spacing-48))] md:top-[7.5cqw] md:left-[7.5cqw] md:w-[85cqw] md:[--screen-width:85cqw]"
           />
         </slot>
       </div>
