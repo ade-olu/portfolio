@@ -30,9 +30,9 @@ defineProps<{
 </template>
 
 <style scoped>
-/* The screens rise into place on load */
+/* The screens rise into place on load; no fill, so no hairline at the edge on Android */
 .rise {
-  animation: rise 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: rise 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 @keyframes rise {
   from {

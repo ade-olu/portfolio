@@ -83,9 +83,11 @@ const label = useCursorLabel(() => ({ text: project.label }));
     }
   }
 }
+/* top/bottom, not translate, so no hairline at the cover edge on Android */
 @keyframes mockup-rise {
   from {
-    translate: 0 var(--spacing-16);
+    top: var(--spacing-16);
+    bottom: calc(var(--spacing-16) * -1);
   }
 }
 
