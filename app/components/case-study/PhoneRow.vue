@@ -1,12 +1,17 @@
 <script setup lang="ts">
-defineProps<{ screens: CaseStudyScreen[] }>();
+const { color = "bg-subtle" } = defineProps<{
+  screens: CaseStudyScreen[];
+  // Panel class, e.g. bg-project-talkease for a lead panel
+  color?: string;
+}>();
 </script>
 
 <template>
   <!-- Phones swipe sideways on mobile, no scrollbar; from tablet up they shrink to fit, centered -->
   <ul
     v-reveal
-    class="flex snap-x snap-mandatory [scrollbar-width:none] gap-16 overflow-x-auto rounded-16 bg-subtle py-40 pl-24 md:snap-none md:justify-center md:gap-32 md:overflow-visible md:p-48"
+    class="flex snap-x snap-mandatory [scrollbar-width:none] gap-16 overflow-x-auto rounded-16 py-40 pl-24 md:snap-none md:justify-center md:gap-32 md:overflow-visible md:p-48"
+    :class="color"
   >
     <li
       v-for="screen in screens"

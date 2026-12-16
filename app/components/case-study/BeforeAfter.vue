@@ -1,5 +1,9 @@
 <script setup lang="ts">
-const { pair } = defineProps<{ pair: CaseStudyBeforeAfter }>();
+const { pair, phone = false } = defineProps<{
+  pair: CaseStudyBeforeAfter;
+  // Phone screens in phone frames instead of web pages
+  phone?: boolean;
+}>();
 
 // Before is muted (secondary in dark, like every label on bg-subtle), After is in the accent color
 const sides = computed(() => [
@@ -27,6 +31,19 @@ const sides = computed(() => [
           side.label
         }}</span>
         <CaseStudyScreenButton
+          v-if="phone"
+          :screen="side.screen"
+          phone
+          class="w-full rounded-[calc(100cqw*16/240)]"
+        >
+          <UiPhone
+            :src="side.screen.src"
+            :alt="side.screen.alt"
+            class="rounded-[calc(100cqw*16/240)] transition-transform duration-300 ease-out motion-safe:pointer-fine:group-hover:scale-103"
+          />
+        </CaseStudyScreenButton>
+        <CaseStudyScreenButton
+          v-else
           :screen="side.screen"
           class="w-full rounded-screen"
         >
