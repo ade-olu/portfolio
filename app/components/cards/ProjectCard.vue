@@ -123,17 +123,17 @@ const label = useCursorLabel(() => ({ text: project.label }));
     left: calc(148 / 480 * 100cqw);
   }
 
-  /* Up next centers the phones, sides a little bigger */
+  /* Up next centers the phones, sides a little bigger; the wide cover has room, so they sit 24 apart */
   .is-wide .phone-left,
   .is-wide .phone-right {
     --w: 10rem;
     top: 3.3125rem;
   }
   .is-wide .phone-left {
-    left: calc(50% - 16.3125rem);
+    left: calc(50% - 17.25rem);
   }
   .is-wide .phone-right {
-    right: calc(50% - 16.3125rem);
+    right: calc(50% - 17.25rem);
   }
   .is-wide .phone-center {
     --w: 11.5rem;
