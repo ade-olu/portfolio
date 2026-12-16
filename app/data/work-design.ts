@@ -278,7 +278,7 @@ export const otherPages: CarouselSlide[] = [
   {
     name: "Expert Insights",
     description:
-      "each section opens with a short intro, its own search and article cards.",
+      "Each section opens with a short intro, its own search and article cards.",
     src: `${images}/expert-insights.webp`,
     full: `${images}/full/expert-insights.webp`,
     alt: "Expert Insights page with a search bar and a grid of article cards",
@@ -286,7 +286,7 @@ export const otherPages: CarouselSlide[] = [
   {
     name: "Article page",
     description:
-      "articles open with the title, a short summary, the author and the read time.",
+      "Articles open with the title, a short summary, the author and the read time.",
     src: `${images}/article.webp`,
     full: `${images}/full/article.webp`,
     alt: "Article page with the title, summary, author and read time at the top",
@@ -302,7 +302,7 @@ export const otherPages: CarouselSlide[] = [
   {
     name: "Industry Report",
     description:
-      "downloading the report is now a button next to the email field, not a link inside the text.",
+      "Downloading the report is now a button next to the email field, not a link inside the text.",
     src: `${images}/industry-report.webp`,
     full: `${images}/full/industry-report.webp`,
     alt: "Industry Report page with a download button next to the email field",
@@ -310,7 +310,7 @@ export const otherPages: CarouselSlide[] = [
   {
     name: "Editorial Calendar",
     description:
-      "writers can see each quarter’s theme and the article guidelines on one page.",
+      "Writers can see each quarter’s theme and the article guidelines on one page.",
     src: `${images}/editorial-calendar.webp`,
     full: `${images}/full/editorial-calendar.webp`,
     alt: "Editorial Calendar page with quarterly themes and article guidelines",
