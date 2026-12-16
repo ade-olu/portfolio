@@ -5,15 +5,40 @@ import type { SongId } from "#shared/data/songs";
 const volume = 0.6;
 const fadeInMs = 400;
 const pauseFadeMs = 300;
-const endFadeSeconds = 1.5;
+const endFadeSeconds = 4;
 
 let audio: HTMLAudioElement | undefined;
+// Web Audio gain, so fades also work on iPhones (audio.volume is fixed there)
+let context: AudioContext | undefined;
+let gain: GainNode | undefined;
 let fadeFrame = 0;
+let fadeTimer: ReturnType<typeof setTimeout> | undefined;
 // False from the pause click on, even during the fade-out
 let wantsToPlay = false;
 let fadingOutEnd = false;
 
-// Ramps the volume each frame
+// Routes the audio through a gain node; runs inside a click so phones allow it
+function connectGain(el: HTMLAudioElement) {
+  if (gain || !window.AudioContext) return;
+  try {
+    // Keeps playing with the silent switch on, like plain audio
+    const session = (navigator as { audioSession?: { type: string } })
+      .audioSession;
+    if (session) session.type = "playback";
+    context = new AudioContext();
+    gain = context.createGain();
+    context
+      .createMediaElementSource(el)
+      .connect(gain)
+      .connect(context.destination);
+    el.volume = 1;
+  } catch {
+    context = undefined;
+    gain = undefined;
+  }
+}
+
+// Ramps the gain (or the volume without Web Audio) to `to`
 function fadeTo(
   el: HTMLAudioElement,
   to: number,
@@ -21,6 +46,20 @@ function fadeTo(
   done?: () => void,
 ) {
   cancelAnimationFrame(fadeFrame);
+  clearTimeout(fadeTimer);
+  if (context && gain) {
+    const level = gain.gain;
+    const now = context.currentTime;
+    level.cancelScheduledValues(now);
+    level.setValueAtTime(ms > 0 ? level.value : to, now);
+    if (ms > 0) level.linearRampToValueAtTime(to, now + ms / 1000);
+    if (done) fadeTimer = setTimeout(done, ms);
+    return;
+  }
+  if (ms <= 0) {
+    el.volume = to;
+    return done?.();
+  }
   const from = el.volume;
   const start = performance.now();
   const step = (now: number) => {
@@ -40,6 +79,8 @@ export function useSongPreview() {
     if (audio) return audio;
     audio = new Audio();
     audio.preload = "none";
+    // Web Audio needs it; both preview hosts allow any origin
+    audio.crossOrigin = "anonymous";
     audio.addEventListener("playing", () => {
       playing.value = true;
       fadingOutEnd = false;
@@ -55,7 +96,8 @@ export function useSongPreview() {
       )
         return;
       fadingOutEnd = true;
-      fadeTo(el, 0, left * 1000);
+      // Silent a moment before the last frame, so the cut can't be heard
+      fadeTo(el, 0, Math.max(0, left - 0.2) * 1000);
     });
     audio.addEventListener("pause", () => (playing.value = false));
     // Next play starts from the beginning
@@ -103,8 +145,10 @@ export function useSongPreview() {
       el.src = `/api/preview/${id}`;
       current.value = id;
     }
+    connectGain(el);
+    void context?.resume();
     // Fade in, unless clicked again mid fade-out
-    if (el.paused) el.volume = 0;
+    if (el.paused) fadeTo(el, 0, 0);
     // Called inside the click so phones allow the audio
     el.play().then(
       () => {
