@@ -1,9 +1,13 @@
 <script setup lang="ts">
 const { pair } = defineProps<{ pair: CaseStudyBeforeAfter }>();
 
-// Before is muted, After is in the accent color
+// Before is muted (secondary in dark, like every label on bg-subtle), After is in the accent color
 const sides = computed(() => [
-  { label: "Before", screen: pair.before, tone: "text-tertiary" },
+  {
+    label: "Before",
+    screen: pair.before,
+    tone: "text-tertiary dark:text-secondary",
+  },
   { label: "After", screen: pair.after, tone: "text-accent" },
 ]);
 </script>
