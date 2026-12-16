@@ -231,9 +231,11 @@ defineExpose({ open });
         <div
           class="grid grid-cols-[1fr_auto] items-center gap-16 px-24 pt-24 pb-[calc(var(--spacing-32)+env(safe-area-inset-bottom))] md:h-96 md:grid-cols-[1fr_auto_auto] md:gap-8 md:px-40 md:py-0"
         >
-          <p class="col-start-1 row-start-1 flex gap-16 text-label-14-medium">
-            <span class="text-on-footer">{{ item.name }}</span>
-            <span class="text-on-footer-muted" aria-live="polite">
+          <p
+            class="col-start-1 row-start-1 flex min-w-0 items-center gap-16 text-label-14-medium"
+          >
+            <span class="min-w-0 text-on-footer">{{ item.name }}</span>
+            <span class="shrink-0 text-on-footer-muted" aria-live="polite">
               {{ (index ?? 0) + 1 }} of {{ items.length }}
             </span>
             <span
