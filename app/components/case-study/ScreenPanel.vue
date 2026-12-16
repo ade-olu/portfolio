@@ -27,7 +27,12 @@ const insets = {
   <CaseStudyScreenButton
     :screen="screen"
     class="@container w-full overflow-hidden rounded-16"
-    :class="[color, insets[inset].sides, whole && insets[inset].bottom]"
+    :class="[
+      color,
+      insets[inset].sides,
+      // A flush screen grows to fill a panel stretched by a taller neighbor
+      whole ? insets[inset].bottom : 'flex flex-col',
+    ]"
   >
     <img
       :src="screen.src"
@@ -35,7 +40,7 @@ const insets = {
       loading="lazy"
       decoding="async"
       class="w-full object-cover object-top shadow-mockup transition-transform duration-300 ease-out motion-safe:pointer-fine:group-hover:scale-103"
-      :class="[aspect, whole ? 'rounded-screen' : 'rounded-t-screen']"
+      :class="[aspect, whole ? 'rounded-screen' : 'grow rounded-t-screen']"
     />
   </CaseStudyScreenButton>
 </template>
