@@ -1,11 +1,19 @@
 <script setup lang="ts">
 const colorMode = useColorMode();
 
+// Back to following the system when the visitor picks the system's mode
+function choose(mode: "light" | "dark") {
+  const systemMode = matchMedia("(prefers-color-scheme: light)").matches
+    ? "light"
+    : "dark";
+  colorMode.preference = mode === systemMode ? "system" : mode;
+}
+
 // The new mode grows out of the toggle in a circle
 async function toggle(event: MouseEvent) {
   const next = colorMode.value === "dark" ? "light" : "dark";
   if (!document.startViewTransition || prefersReducedMotion()) {
-    colorMode.preference = next;
+    choose(next);
     return;
   }
 
@@ -18,7 +26,7 @@ async function toggle(event: MouseEvent) {
   );
 
   const transition = document.startViewTransition(async () => {
-    colorMode.preference = next;
+    choose(next);
     await nextTick();
   });
   await transition.ready;

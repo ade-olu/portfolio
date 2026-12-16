@@ -32,10 +32,10 @@ export default defineNuxtConfig({
     },
   },
 
-  // Light/dark follows the system until the visitor toggles it
+  // Light/dark follows the system; dark when the system gives no answer
   colorMode: {
     preference: "system",
-    fallback: "light",
+    fallback: "dark",
     classSuffix: "",
     storageKey: "color-mode",
   },
