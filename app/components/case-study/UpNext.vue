@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { projects } from "~/data/projects";
+import { projects, upNextOnly } from "~/data/projects";
 
 const { slug } = defineProps<{ slug: string }>();
-const project = computed(() => projects.find((p) => p.slug === slug));
+const project = computed(() =>
+  [...projects, ...upNextOnly].find((p) => p.slug === slug),
+);
 </script>
 
 <template>

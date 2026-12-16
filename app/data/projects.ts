@@ -56,6 +56,21 @@ export const projects: Project[] = [
   },
 ];
 
+// Projects that aren't Selected work but still get an Up next card
+export const upNextOnly: Project[] = [
+  {
+    slug: "travu",
+    title: "Travu",
+    year: "2022",
+    description: "Travel planning and booking, all in one place.",
+    role: "Design / Development",
+    to: "/works/travu",
+    label: "View project",
+    cover: "bg-project-travu-blue",
+    screen: { kind: "site", src: "/images/projects/travu.webp" },
+  },
+];
+
 // More projects & explorations
 export const projectRows: ProjectRowItem[] = [
   {
