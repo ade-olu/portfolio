@@ -3,6 +3,8 @@ const { color = "bg-subtle" } = defineProps<{
   screens: CaseStudyScreen[];
   // Panel class, e.g. bg-project-talkease for a lead panel
   color?: string;
+  // Phone screen shape, passed to UiPhone
+  aspect?: string;
 }>();
 </script>
 
@@ -27,6 +29,7 @@ const { color = "bg-subtle" } = defineProps<{
         <UiPhone
           :src="screen.src"
           :alt="screen.alt"
+          :aspect="aspect"
           class="rounded-[calc(100cqw*16/240)] transition-transform duration-300 ease-out motion-safe:pointer-fine:group-hover:scale-103"
         />
       </CaseStudyScreenButton>

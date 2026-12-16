@@ -5,12 +5,28 @@ export interface CarouselSlide extends LightboxItem {
   full?: string;
 }
 
-const { slides, title } = defineProps<{
+const {
+  slides,
+  title,
+  nameInCaption = true,
+  aspect = "aspect-[856/536]",
+} = defineProps<{
   title: string;
   slides: CarouselSlide[];
+  // Off when each description is a full sentence on its own
+  nameInCaption?: boolean;
+  // Slide shape; the page is cropped from the top
+  aspect?: string;
 }>();
 
 const current = ref(0);
+const caption = computed(() => {
+  const slide = slides[current.value];
+  if (!slide) return "";
+  return nameInCaption
+    ? `${slide.name}: ${slide.description}`
+    : slide.description;
+});
 const fullPages = computed(() =>
   slides.map((slide) => ({ ...slide, src: slide.full ?? slide.src })),
 );
@@ -54,7 +70,8 @@ function onTouchEnd(event: TouchEvent) {
     >
       <button
         type="button"
-        class="relative block aspect-[856/536] w-full overflow-hidden rounded-t-screen shadow-mockup"
+        class="relative block w-full overflow-hidden rounded-t-screen shadow-mockup"
+        :class="aspect"
         :aria-label="`Open ${slides[current]?.name} larger`"
         @click="lightbox?.open(current, $event.currentTarget)"
       >
@@ -76,7 +93,7 @@ function onTouchEnd(event: TouchEvent) {
       <div class="flex max-w-text flex-col gap-8">
         <h3 class="text-heading-24 text-primary">{{ title }}</h3>
         <p class="text-body-16 text-secondary">
-          {{ slides[current]?.name }}: {{ slides[current]?.description }}
+          {{ caption }}
         </p>
       </div>
       <div class="flex shrink-0 items-center gap-16">

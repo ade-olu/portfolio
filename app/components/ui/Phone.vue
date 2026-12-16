@@ -1,10 +1,15 @@
 <script setup lang="ts">
-defineProps<{ src: string; alt?: string }>();
+const { aspect = "aspect-430/932" } = defineProps<{
+  src: string;
+  alt?: string;
+  // Screen shape, for screenshots taller than the usual 430/932
+  aspect?: string;
+}>();
 </script>
 
 <template>
   <!-- Radius comes from the parent, scaled to the phone: 16 on 240 -->
-  <div class="aspect-430/932 overflow-hidden bg-subtle shadow-mockup">
+  <div class="overflow-hidden bg-subtle shadow-mockup" :class="aspect">
     <img
       :src="src"
       :alt="alt ?? ''"
