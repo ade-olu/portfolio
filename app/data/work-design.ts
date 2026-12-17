@@ -35,7 +35,7 @@ export const cover: CaseStudyScreen = {
   alt: "The redesigned Work Design homepage with a featured story and three more beside it",
 };
 
-// Survey of 20 readers outside Work Design
+// Survey answers from the 20 readers (the 1 team member left out)
 export const understood: CaseStudyBarChart = {
   title: "Understood the site quickly",
   value: "6 of 20",

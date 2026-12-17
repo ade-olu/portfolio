@@ -79,9 +79,9 @@ useSeoMeta({
         heading="Most visitors couldn’t tell what the site was for."
       >
         <p>
-          We audited the site and surveyed 21 people, 20 of them readers outside
-          Work Design. Only 6 of those 20 quickly understood what the site was
-          about, and 15 said it wouldn’t make them subscribe.
+          We audited the site and surveyed 21 people: 20 readers and 1 person
+          from the team. Only 6 of the 20 readers quickly understood what the
+          site was about, and 15 said it wouldn’t make them subscribe.
         </p>
         <template #visual>
           <div v-reveal class="grid gap-24 md:grid-cols-2 md:gap-32">
