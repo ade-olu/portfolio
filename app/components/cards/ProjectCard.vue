@@ -7,6 +7,10 @@ const { project, wide = false } = defineProps<{
 
 const label = useCursorLabel(() => ({ text: project.label }));
 
+const appScreen = computed(
+  () => project.screen.kind === "site" && project.screen.appScreen,
+);
+
 // Every mockup runs 16px past the bottom on desktop; a document page is centered and tall enough to be cut off, 480 wide in Up next
 const mockupClass = computed(() => {
   const screen = project.screen;
@@ -39,10 +43,13 @@ const mockupClass = computed(() => {
         v-if="project.screen.kind !== 'document'"
         class="absolute inset-0 cover-shade"
       />
-      <!-- Keeps the Figma proportions at any card width -->
+      <!-- Keeps the Figma proportions at any card width; app screens get their own 16:10 on phones -->
       <div
-        class="@container relative aspect-312/252 md:aspect-480/376"
-        :class="{ 'md:aspect-auto md:h-full': wide }"
+        class="@container relative md:aspect-480/376"
+        :class="[
+          appScreen ? 'aspect-16/10' : 'aspect-312/252',
+          { 'md:aspect-auto md:h-full': wide },
+        ]"
       >
         <!-- Rises 16px on hover; sites and phones have the room below -->
         <div

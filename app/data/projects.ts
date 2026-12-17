@@ -67,7 +67,11 @@ export const upNextOnly: Project[] = [
     to: "/works/travu",
     label: "View project",
     cover: "bg-project-travu-blue",
-    screen: { kind: "site", src: "/images/projects/travu.webp" },
+    screen: {
+      kind: "site",
+      src: "/images/projects/travu.webp",
+      appScreen: true,
+    },
   },
   {
     slug: "liveperson",
