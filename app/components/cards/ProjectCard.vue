@@ -6,6 +6,22 @@ const { project, wide = false } = defineProps<{
 }>();
 
 const label = useCursorLabel(() => ({ text: project.label }));
+
+// Every mockup runs 16px past the bottom on desktop; a document page is centered and tall enough to be cut off, 480 wide in Up next
+const mockupClass = computed(() => {
+  const screen = project.screen;
+  if (screen.kind === "document")
+    return [
+      "inset-x-0 mx-auto w-[70cqw] overflow-hidden rounded-t-screen shadow-screen [--screen-width:70cqw] md:-bottom-16",
+      { "md:w-[30rem] md:[--screen-width:30rem]": wide },
+    ];
+  if (screen.kind === "site")
+    return [
+      "overflow-hidden rounded-t-screen shadow-screen md:-bottom-16",
+      { "border border-b-0 border-on-dark": screen.edge },
+    ];
+  return ["phones @container md:-bottom-16", { "is-wide": wide }];
+});
 </script>
 
 <template>
@@ -19,26 +35,22 @@ const label = useCursorLabel(() => ({ text: project.label }));
       class="cover relative overflow-hidden rounded-16 px-24 pt-24 md:px-48 md:pt-48"
       :class="[project.cover, { 'md:h-[27.5rem]': wide }]"
     >
-      <div class="absolute inset-0 cover-shade" />
+      <div
+        v-if="project.screen.kind !== 'document'"
+        class="absolute inset-0 cover-shade"
+      />
       <!-- Keeps the Figma proportions at any card width -->
       <div
         class="@container relative aspect-312/252 md:aspect-480/376"
         :class="{ 'md:aspect-auto md:h-full': wide }"
       >
-        <!-- On desktop it runs 16px past the bottom so it can rise on hover -->
+        <!-- Rises 16px on hover; sites and phones have the room below -->
         <div
-          class="mockup absolute inset-0 transition-transform duration-200 ease-out md:-bottom-16 md:motion-safe:group-hover:-translate-y-16 md:motion-safe:group-focus-visible:-translate-y-16"
-          :class="
-            project.screen.kind === 'site'
-              ? [
-                  'overflow-hidden rounded-t-screen shadow-screen',
-                  { 'border border-b-0 border-on-dark': project.screen.edge },
-                ]
-              : ['phones @container', { 'is-wide': wide }]
-          "
+          class="mockup absolute inset-0 transition-transform duration-200 ease-out md:motion-safe:group-hover:-translate-y-16 md:motion-safe:group-focus-visible:-translate-y-16"
+          :class="mockupClass"
         >
           <img
-            v-if="project.screen.kind === 'site'"
+            v-if="'src' in project.screen"
             :src="project.screen.src"
             alt=""
             loading="lazy"

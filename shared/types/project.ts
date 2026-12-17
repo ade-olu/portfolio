@@ -1,7 +1,9 @@
 export type ProjectScreen =
   // Thin edge so a dark screen doesn't melt into a dark cover
   | { kind: "site"; src: string; edge?: boolean }
-  | { kind: "phones"; screens: [left: string, center: string, right: string] };
+  | { kind: "phones"; screens: [left: string, center: string, right: string] }
+  // A document page, centered and cut off by the bottom like a site
+  | { kind: "document"; src: string };
 
 export interface Project {
   slug: string;
