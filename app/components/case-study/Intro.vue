@@ -10,7 +10,7 @@ const metaGrid = { 4: "md:grid-cols-4", 5: "md:grid-cols-3 xl:grid-cols-5" };
 </script>
 
 <template>
-  <!-- Back link, title, summary and the meta row (2x2 on phones) -->
+  <!-- Back link, title, summary, then the meta row (2x2 on phones) or tabs -->
   <header
     class="page-container flex flex-col gap-32 py-40 md:gap-48 md:pt-96 md:pb-64"
   >
@@ -26,8 +26,13 @@ const metaGrid = { 4: "md:grid-cols-4", 5: "md:grid-cols-3 xl:grid-cols-5" };
       </h1>
       <p class="max-w-heading text-body-16 text-secondary">{{ summary }}</p>
     </div>
-    <dl class="grid grid-cols-2 gap-24 md:gap-32" :class="metaGrid[columns]">
+    <dl
+      v-if="$slots.meta"
+      class="grid grid-cols-2 gap-24 md:gap-32"
+      :class="metaGrid[columns]"
+    >
       <slot name="meta" />
     </dl>
+    <slot />
   </header>
 </template>
