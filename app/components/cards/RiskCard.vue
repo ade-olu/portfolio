@@ -7,7 +7,7 @@ defineProps<{ risk: CaseStudyRisk; n: number }>();
   <div
     class="flex h-full flex-col gap-16 rounded-16 bg-subtle p-32"
     :class="{
-      'outline-2 -outline-offset-2 outline-(--orange-500)': risk.mostSerious,
+      'outline-1 -outline-offset-1 outline-(--orange-500)': risk.mostSerious,
     }"
   >
     <div class="flex items-center gap-8">
