@@ -111,7 +111,8 @@ useSeoMeta({
         </p>
         <template #visual>
           <CaseStudyHeatMap :risks="risks" />
-          <ul class="grid gap-24 md:grid-cols-3 md:gap-32">
+          <!-- Stacked until 1440, where three fit beside the contents -->
+          <ul class="grid gap-24 md:gap-32 min-[90rem]:grid-cols-3">
             <li v-for="(risk, i) in risks" :key="risk.title" v-reveal="80">
               <CardsRiskCard :risk="risk" :n="i + 1" />
             </li>
