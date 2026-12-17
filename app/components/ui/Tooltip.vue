@@ -28,6 +28,7 @@ const fills: Record<TooltipColor, string> = {
   red: "bg-tooltip-red",
   pink: "bg-tooltip-pink",
   mint: "bg-tooltip-mint",
+  subtle: "bg-subtle",
 };
 const pointers: Record<TooltipColor, string> = {
   orange: "text-tooltip-orange",
@@ -36,6 +37,7 @@ const pointers: Record<TooltipColor, string> = {
   red: "text-tooltip-red",
   pink: "text-tooltip-pink",
   mint: "text-tooltip-mint",
+  subtle: "text-(--color-bg-subtle)",
 };
 </script>
 
@@ -55,8 +57,11 @@ const pointers: Record<TooltipColor, string> = {
     />
     <!-- eslint-enable vue/no-v-html -->
     <span
-      class="rounded-8 px-12 py-8 text-label-14-medium whitespace-nowrap text-tooltip-text"
-      :class="fills[color]"
+      class="rounded-8 px-12 py-8 text-label-14-medium whitespace-nowrap"
+      :class="[
+        fills[color],
+        color === 'subtle' ? 'text-primary' : 'text-tooltip-text',
+      ]"
     >
       <slot />
     </span>
