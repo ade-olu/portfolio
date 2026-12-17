@@ -67,21 +67,30 @@ const summary = computed(() =>
               v-for="risk in risksIn(row, col)"
               :key="risk.n"
               :n="risk.n"
-              class="relative size-[2.25rem]"
+              class="relative size-[1.75rem] md:size-[2.25rem]"
             />
           </span>
         </template>
       </div>
-      <div class="col-start-2 grid grid-cols-5 gap-4 pt-16">
+      <!-- Small screens only fit the two ends of the scale -->
+      <div
+        class="col-start-2 flex justify-between pt-16 sm:grid sm:grid-cols-5 sm:gap-4"
+      >
         <span
-          v-for="col in ratings"
+          v-for="(col, i) in ratings"
           :key="col"
-          class="flex justify-center text-label-14-medium whitespace-nowrap text-secondary"
+          class="text-label-14-medium whitespace-nowrap text-secondary sm:flex sm:justify-center"
+          :class="{ 'hidden sm:flex': i > 0 && i < ratings.length - 1 }"
         >
           {{ col }}
         </span>
       </div>
-      <p class="col-start-2 pt-16 text-label-12-caps text-secondary">Impact</p>
+      <p
+        class="col-start-2 flex items-center gap-4 pt-16 text-label-12-caps text-secondary"
+      >
+        Impact
+        <UiIcon name="arrow-right" class="sm:hidden" />
+      </p>
     </div>
 
     <figcaption class="flex flex-col gap-16">
