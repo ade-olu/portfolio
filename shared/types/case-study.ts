@@ -71,3 +71,20 @@ export interface CaseStudyBeforeAfter {
   after: CaseStudyScreen;
   caption: string;
 }
+
+// Ratings on the risk heat map, lowest first
+export type RiskRating = "Very low" | "Low" | "Medium" | "High" | "Extreme";
+
+// A risk from an assessment: where it sits on the heat map and what it costs a year
+export interface CaseStudyRisk extends CaseStudyPoint {
+  likelihood: RiskRating;
+  impact: RiskRating;
+  mostSerious?: boolean;
+  loss: { today: LossAmount; withFix: LossAmount };
+}
+
+// A yearly loss in dollars, with the label as the report rounds it
+export interface LossAmount {
+  amount: number;
+  label: string;
+}
