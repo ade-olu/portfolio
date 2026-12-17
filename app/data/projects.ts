@@ -69,6 +69,18 @@ export const upNextOnly: Project[] = [
     cover: "bg-project-travu-blue",
     screen: { kind: "site", src: "/images/projects/travu.webp" },
   },
+  {
+    slug: "liveperson",
+    title: "LivePerson risk assessment",
+    year: "2026",
+    description:
+      "What a cyberattack could cost LivePerson, and which fixes would save the most.",
+    role: "Risk assessment / Cybersecurity",
+    to: "/works/liveperson-risk-assessment",
+    label: "View case study",
+    cover: "bg-subtle",
+    screen: { kind: "document", src: "/images/liveperson/report-cover.webp" },
+  },
 ];
 
 // More projects & explorations

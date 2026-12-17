@@ -109,6 +109,6 @@ useSeoMeta({
       />
     </CaseStudyBody>
 
-    <CaseStudyUpNext slug="travu" />
+    <CaseStudyUpNext slug="liveperson" />
   </main>
 </template>
