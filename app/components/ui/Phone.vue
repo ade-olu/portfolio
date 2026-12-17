@@ -1,9 +1,11 @@
 <script setup lang="ts">
-const { aspect = "aspect-430/932" } = defineProps<{
+const { aspect = "aspect-430/932", eager = false } = defineProps<{
   src: string;
   alt?: string;
   // Screen shape, for screenshots taller than the usual 430/932
   aspect?: string;
+  // Load right away; phone Chrome skips lazy images in sideways scrollers
+  eager?: boolean;
 }>();
 </script>
 
@@ -13,7 +15,7 @@ const { aspect = "aspect-430/932" } = defineProps<{
     <img
       :src="src"
       :alt="alt ?? ''"
-      loading="lazy"
+      :loading="eager ? undefined : 'lazy'"
       decoding="async"
       class="size-full object-cover"
     />

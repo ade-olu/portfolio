@@ -30,6 +30,7 @@ const { color = "bg-subtle" } = defineProps<{
           :src="screen.src"
           :alt="screen.alt"
           :aspect="aspect"
+          eager
           class="rounded-[calc(100cqw*16/240)] transition-transform duration-300 ease-out motion-safe:pointer-fine:group-hover:scale-103"
         />
       </CaseStudyScreenButton>
