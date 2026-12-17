@@ -6,6 +6,8 @@ export interface Thumbnail extends LightboxItem {
   wholeOnPhones?: boolean;
   // Spans both columns on phones
   wide?: boolean;
+  // Shown whole, 24 in on phones too (the LivePerson charts), not 16
+  roomy?: boolean;
   // Panel shape, e.g. "aspect-184/232 md:aspect-296/240"
   aspect?: string;
 }
@@ -21,9 +23,12 @@ const label = useCursorLabel(() => ({ text: "View full size" }));
 
 // Whole images sit centered with the inset all round; the rest run off the panel bottom
 function panelFit(item: Thumbnail) {
-  if (item.whole) return "items-center pb-16 md:pb-24";
-  if (item.wholeOnPhones) return "items-center pb-16 md:items-start md:pb-0";
-  return "";
+  if (item.roomy) return "items-center p-24";
+  const inset = "px-16 pt-16 md:px-24 md:pt-24";
+  if (item.whole) return `${inset} items-center pb-16 md:pb-24`;
+  if (item.wholeOnPhones)
+    return `${inset} items-center pb-16 md:items-start md:pb-0`;
+  return inset;
 }
 function imageFit(item: Thumbnail) {
   // At their own ratio, as big as the panel allows
@@ -64,7 +69,7 @@ function open(index: number, event: MouseEvent) {
         @pointerleave="label.hide"
       >
         <span
-          class="@container flex w-full justify-center overflow-hidden rounded-16 bg-subtle px-16 pt-16 outline-offset-2 outline-(--color-bg-accent) group-focus-visible:outline-2 md:px-24 md:pt-24"
+          class="@container flex w-full justify-center overflow-hidden rounded-16 bg-subtle outline-offset-2 outline-(--color-bg-accent) group-focus-visible:outline-2"
           :class="[item.aspect ?? 'aspect-296/256', panelFit(item)]"
         >
           <img

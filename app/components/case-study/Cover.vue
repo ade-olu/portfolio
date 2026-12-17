@@ -6,6 +6,8 @@ defineProps<{
   screen?: CaseStudyScreen;
   // Thin edge so a dark screen doesn't melt into a dark cover
   edge?: boolean;
+  // A plain panel (a document page) skips the shade
+  flat?: boolean;
 }>();
 </script>
 
@@ -13,7 +15,7 @@ defineProps<{
   <div class="page-container">
     <!-- 2:1 at every size; the screen sits 24 in on phones (8pt grid), 96 at 1280 from tablet up (7.5%) -->
     <div class="relative aspect-2/1 overflow-hidden rounded-16" :class="color">
-      <div class="absolute inset-0 cover-shade" />
+      <div v-if="!flat" class="absolute inset-0 cover-shade" />
       <div class="rise @container relative size-full">
         <slot>
           <img

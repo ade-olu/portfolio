@@ -1,13 +1,20 @@
 <script setup lang="ts">
-const { problem, solution, outcome } = defineProps<{
+const {
+  problem,
+  solution,
+  outcome,
+  solutionLabel = "Solution",
+} = defineProps<{
   problem: string;
   solution: string;
   outcome: string;
+  // Research pages call it Approach
+  solutionLabel?: string;
 }>();
 
 const parts = computed(() => [
   { label: "Problem", text: problem },
-  { label: "Solution", text: solution },
+  { label: solutionLabel, text: solution },
   { label: "Outcome", text: outcome },
 ]);
 </script>
