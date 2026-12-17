@@ -64,7 +64,7 @@ useSeoMeta({
         <template #visual>
           <CaseStudyDesignQuestion>
             What does a translation app feel like when it’s built around
-            <em>how people actually talk to each other</em>, rather than how
+            <em>how people actually talk</em> to each other, rather than how
             they look up words?
           </CaseStudyDesignQuestion>
         </template>

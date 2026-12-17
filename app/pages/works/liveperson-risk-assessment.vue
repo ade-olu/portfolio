@@ -74,7 +74,7 @@ useSeoMeta({
         <template #visual>
           <CaseStudyDesignQuestion label="The question">
             Which attack would cost LivePerson the most, and what’s
-            <em>the cheapest way to shrink that cost</em>?
+            <em>the cheapest way</em> to shrink that cost?
           </CaseStudyDesignQuestion>
         </template>
       </CaseStudySection>
