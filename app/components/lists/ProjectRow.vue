@@ -164,14 +164,15 @@ const label = useCursorLabel(() => ({ text: row.label, locked: row.locked }));
   }
 }
 
-/* The row above drops its divider too, so the pill has no line on top */
+/* The row above drops its divider too, so the pill has no line on top
+   (descendant, not child: each row sits in a reveal wrapper) */
 @media (min-width: 48rem) {
-  li:has(+ li > .row:focus-visible) > .row {
+  li:has(+ li .row:focus-visible) .row {
     border-color: transparent;
   }
 }
 @media (min-width: 48rem) and (hover: hover) {
-  li:has(+ li > .row:hover) > .row {
+  li:has(+ li .row:hover) .row {
     border-color: transparent;
   }
 }
