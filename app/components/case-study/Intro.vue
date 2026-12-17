@@ -1,7 +1,9 @@
 <script setup lang="ts">
-const { columns = 4 } = defineProps<{
+const { columns = 4, back = "work" } = defineProps<{
   title: string;
   summary: string;
+  // The Home section the page was opened from
+  back?: "work" | "archive";
   // Five meta items get 3 columns on tablets and one row from 1280
   columns?: 4 | 5;
 }>();
@@ -15,10 +17,10 @@ const metaGrid = { 4: "md:grid-cols-4", 5: "md:grid-cols-3 xl:grid-cols-5" };
     class="page-container flex flex-col gap-32 py-40 md:gap-48 md:pt-96 md:pb-64"
   >
     <NuxtLink
-      to="/#work"
+      :to="`/#${back}`"
       class="self-start text-label-14-medium text-secondary transition-colors duration-200 hover:text-primary"
     >
-      Back to work
+      Back to {{ back }}
     </NuxtLink>
     <div class="flex flex-col gap-24">
       <h1 class="text-display-50 text-primary md:text-display-88">

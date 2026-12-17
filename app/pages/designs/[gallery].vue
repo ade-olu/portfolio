@@ -24,6 +24,7 @@ useSeoMeta({
   <main>
     <CaseStudyIntro
       class="gallery-intro"
+      back="archive"
       :title="gallery.title"
       :summary="gallery.summary"
     >
