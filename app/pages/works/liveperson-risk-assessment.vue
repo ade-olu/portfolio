@@ -131,7 +131,7 @@ useSeoMeta({
             <p class="text-body-16 text-secondary">
               Charts from the FAIR model. The full report has all of them.
             </p>
-            <CaseStudyThumbnails :items="charts" flow="row" />
+            <CaseStudyThumbnails :items="charts" flow="row" :columns="2" />
           </div>
         </template>
       </CaseStudySection>

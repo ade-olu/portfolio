@@ -71,7 +71,7 @@ export const risks: CaseStudyRisk[] = [
   },
 ];
 
-// Customer data charts from the report, shown whole
+// Customer data charts from the report, shown whole: before on the left, after on the right
 const chart = {
   whole: true,
   wide: true,
@@ -96,6 +96,12 @@ export const charts: Thumbnail[] = [
     src: `${images}/fair-model-before.webp`,
     name: "Customer data: FAIR model, before",
     alt: "The FAIR model for the customer data risk before the fix, from threat event frequency to the expected loss",
+  },
+  {
+    ...chart,
+    src: `${images}/fair-model-after.webp`,
+    name: "Customer data: FAIR model, after",
+    alt: "The FAIR model for the customer data risk with phishing-resistant logins, with a lower expected loss",
   },
 ];
 

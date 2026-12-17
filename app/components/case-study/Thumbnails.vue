@@ -12,11 +12,15 @@ export interface Thumbnail extends LightboxItem {
   aspect?: string;
 }
 
-const { flow = "column" } = defineProps<{
+const { flow = "column", columns = 3 } = defineProps<{
   items: Thumbnail[];
   // Phone order: "column" puts each persona beside its map, "row" fills two per row
   flow?: "column" | "row";
+  // Columns from 768px; two for before/after pairs
+  columns?: 2 | 3;
 }>();
+
+const desktopColumns = { 2: "md:grid-cols-2", 3: "md:grid-cols-3" };
 
 const lightbox = useTemplateRef("lightbox");
 const label = useCursorLabel(() => ({ text: "View full size" }));
@@ -48,12 +52,15 @@ function open(index: number, event: MouseEvent) {
 
 <template>
   <!--
-    Three per row from 768px; two columns on phones, filled down each column
-    (each persona beside its map) or across each row
+    Three (or two) per row from 768px; two columns on phones, filled down each
+    column (each persona beside its map) or across each row
   -->
   <ul
-    class="grid grid-cols-2 gap-24 md:grid-flow-row md:grid-cols-3 md:grid-rows-none md:gap-32"
-    :class="{ 'grid-flow-col grid-rows-3': flow === 'column' }"
+    class="grid grid-cols-2 gap-24 md:grid-flow-row md:grid-rows-none md:gap-32"
+    :class="[
+      desktopColumns[columns],
+      { 'grid-flow-col grid-rows-3': flow === 'column' },
+    ]"
   >
     <li
       v-for="(item, i) in items"
