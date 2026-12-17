@@ -35,7 +35,7 @@ function toTop(event: MouseEvent) {
 </script>
 
 <template>
-  <header class="sticky top-0 z-40">
+  <header class="site-navbar sticky top-0 z-40">
     <div
       class="hidden border-b transition-colors duration-300 ease-out md:block"
       :class="

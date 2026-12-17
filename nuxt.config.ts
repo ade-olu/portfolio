@@ -40,7 +40,11 @@ export default defineNuxtConfig({
     storageKey: "color-mode",
   },
 
+  // Fade and rise between pages (skipped under reduced motion)
+  experimental: { viewTransition: true },
+
   app: {
+    viewTransition: { enabled: true, types: ["page"] },
     head: {
       htmlAttrs: { lang: "en" },
       title: "Oluwatobiloba Adegbaju - Product Designer & Web Developer",

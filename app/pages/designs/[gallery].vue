@@ -1,8 +1,14 @@
 <script setup lang="ts">
+import type { RouteLocationNormalized } from "vue-router";
 import { galleries, isGalleryId } from "~/data/galleries";
 
 definePageMeta({
   validate: (route) => isGalleryId(route.params.gallery),
+  // Between galleries only the pieces change
+  viewTransition: {
+    types: (to: RouteLocationNormalized, from: RouteLocationNormalized) =>
+      to.name === from.name ? ["gallery"] : ["page"],
+  },
 });
 
 const route = useRoute("designs-gallery");
@@ -16,7 +22,11 @@ useSeoMeta({
 
 <template>
   <main>
-    <CaseStudyIntro :title="gallery.title" :summary="gallery.summary">
+    <CaseStudyIntro
+      class="gallery-intro"
+      :title="gallery.title"
+      :summary="gallery.summary"
+    >
       <GalleryTabs :current="gallery.id" />
     </CaseStudyIntro>
     <GalleryGrid :gallery="gallery" />

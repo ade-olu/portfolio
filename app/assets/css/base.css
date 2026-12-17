@@ -83,4 +83,36 @@
     animation: none;
     mix-blend-mode: normal;
   }
+
+  /* Page change: the old page fades out, the new one fades in and rises */
+  html:active-view-transition-type(page, gallery) {
+    &::view-transition-old(root) {
+      animation: page-out 150ms ease-out both;
+    }
+    &::view-transition-new(root) {
+      animation: page-in 300ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+    }
+  }
+
+  /* The navbar stays put on page changes */
+  html:active-view-transition-type(page, gallery) .site-navbar {
+    view-transition-name: navbar;
+  }
+
+  /* Between galleries the intro stays put and only the pieces change */
+  html:active-view-transition-type(gallery) .gallery-intro {
+    view-transition-name: gallery-intro;
+  }
+
+  @keyframes page-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      translate: 0 var(--spacing-16);
+    }
+  }
 }
