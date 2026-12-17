@@ -15,6 +15,7 @@ const item = computed(() =>
 const dialog = useTemplateRef<HTMLElement>("dialog");
 const stage = useTemplateRef<HTMLElement>("stage");
 const image = useTemplateRef<HTMLImageElement>("image");
+const screens = useTemplateRef<HTMLElement>("screens");
 
 const { trapTab, setReturnFocus } = useDialog(dialog, isOpen, closeButton);
 // Phone screens are 2x captures, so they stop zooming at their real phone size
@@ -59,9 +60,9 @@ function closeButton() {
 async function flipFrom(origin: HTMLElement) {
   if (prefersReducedMotion()) return;
   await nextTick();
-  const img = image.value;
+  const img = image.value ?? screens.value;
   if (!img) return;
-  await img.decode().catch(() => {});
+  if (img instanceof HTMLImageElement) await img.decode().catch(() => {});
   const from = origin.getBoundingClientRect();
   const to = img.getBoundingClientRect();
   if (!to.width || !to.height) return;
@@ -112,6 +113,11 @@ const pan: Record<string, [number, number]> = {
 
 function onKeydown(event: KeyboardEvent) {
   if (event.key === "Escape") return close();
+  if (item.value?.screens) {
+    if (event.key === "ArrowLeft") return go(-1);
+    if (event.key === "ArrowRight") return go(1);
+    return trapTab(event);
+  }
   if (event.key === "+" || event.key === "=") return zoom.zoomIn();
   if (event.key === "-" || event.key === "0") return zoom.zoomOut();
   // While zoomed the arrow keys move around instead of changing items
@@ -126,7 +132,8 @@ function onKeydown(event: KeyboardEvent) {
 }
 
 // Touch: swipe sideways to move, swipe down to close
-let touch: { x: number; y: number; pinch: boolean } | null = null;
+let touch: { x: number; y: number; pinch: boolean; screens: boolean } | null =
+  null;
 
 function onTouchStart(event: TouchEvent) {
   const point = event.touches[0];
@@ -139,6 +146,8 @@ function onTouchStart(event: TouchEvent) {
     x: point.clientX,
     y: point.clientY,
     pinch: false,
+    // Sideways swipes on the phone screens scroll them instead
+    screens: !!(event.target as Element).closest("[data-screens]"),
   };
 }
 
@@ -148,7 +157,8 @@ function onTouchEnd(event: TouchEvent) {
   if (zoom.zoomed.value) return void (touch = null);
   const dx = point.clientX - touch.x;
   const dy = point.clientY - touch.y;
-  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+  const sideways = Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy);
+  if (sideways && !touch.screens) go(dx < 0 ? 1 : -1);
   else if (dy > 80 && dy > Math.abs(dx)) close();
   touch = null;
 }
@@ -184,7 +194,28 @@ defineExpose({ open });
             class="pointer-events-none min-h-[calc(var(--spacing-24)+env(safe-area-inset-top))] shrink basis-[calc(var(--controls)+var(--spacing-24))] md:hidden"
             aria-hidden="true"
           />
+          <div
+            v-if="item.screens"
+            ref="screens"
+            :key="item.src"
+            data-screens
+            class="-mx-24 my-auto flex h-[min(37.875rem,100%)] w-[calc(100%+var(--spacing-48))] shrink-0 snap-x snap-mandatory scroll-px-24 [scrollbar-width:none] gap-16 overflow-x-auto px-24 md:mx-auto md:h-full md:w-auto md:max-w-full md:px-0"
+          >
+            <div
+              v-for="screen in item.screens"
+              :key="screen.src"
+              class="@container aspect-430/932 h-full shrink-0 snap-start"
+            >
+              <img
+                :src="screen.src"
+                :alt="screen.alt"
+                draggable="false"
+                class="size-full rounded-[calc(100cqw*16/240)] object-cover select-none"
+              />
+            </div>
+          </div>
           <img
+            v-else
             ref="image"
             :key="item.src"
             :src="item.src"
@@ -239,7 +270,7 @@ defineExpose({ open });
               {{ (index ?? 0) + 1 }} of {{ items.length }}
             </span>
             <span
-              v-if="zoom.zoomed.value"
+              v-if="zoom.zoomed.value && !item.screens"
               class="hidden text-on-footer-muted md:inline"
             >
               Drag to move around. Click to zoom out.
