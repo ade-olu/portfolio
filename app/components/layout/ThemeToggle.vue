@@ -56,6 +56,8 @@ async function toggle(event: MouseEvent) {
     icon="moon"
     dark-icon="sun"
     label="Dark mode"
+    tip="Switch to dark mode"
+    dark-tip="Switch to light mode"
     :aria-pressed="mounted ? colorMode.value === 'dark' : undefined"
     @click="toggle"
   />

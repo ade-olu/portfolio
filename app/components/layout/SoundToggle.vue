@@ -5,7 +5,8 @@ const { enabled, toggle } = useSound();
 <template>
   <UiIconButton
     :icon="enabled ? 'sound' : 'sound-off'"
-    :label="enabled ? 'Turn sounds off' : 'Turn sounds on'"
+    label="Sounds"
+    :tip="enabled ? 'Turn sounds off' : 'Turn sounds on'"
     :aria-pressed="enabled"
     @click="toggle"
   />
