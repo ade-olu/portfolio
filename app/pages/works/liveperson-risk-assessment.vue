@@ -138,12 +138,9 @@ useSeoMeta({
 
       <CaseStudySection
         id="recommendations"
-        heading="Start with stronger logins."
+        heading="Protect customer data first."
       >
-        <p>
-          I ranked the fixes by how serious the risk they address is, starting
-          with customer data.
-        </p>
+        <p>I ranked the fixes by how serious the risk they address is.</p>
         <template #visual>
           <div class="flex flex-col gap-32">
             <ul class="flex max-w-text flex-col gap-24">
