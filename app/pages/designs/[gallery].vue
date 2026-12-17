@@ -19,5 +19,6 @@ useSeoMeta({
     <CaseStudyIntro :title="gallery.title" :summary="gallery.summary">
       <GalleryTabs :current="gallery.id" />
     </CaseStudyIntro>
+    <GalleryGrid :gallery="gallery" />
   </main>
 </template>
