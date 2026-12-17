@@ -52,7 +52,7 @@ const sides = computed(() => [
             :alt="side.screen.alt"
             loading="lazy"
             decoding="async"
-            class="w-full rounded-screen shadow-mockup transition-transform duration-300 ease-out motion-safe:pointer-fine:group-hover:scale-103"
+            class="w-full rounded-screen shadow-screen transition-transform duration-300 ease-out motion-safe:pointer-fine:group-hover:scale-103"
           />
         </CaseStudyScreenButton>
       </div>

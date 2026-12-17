@@ -202,6 +202,10 @@
   --color-border-strong: var(--neutral-900);
   --color-border-footer: var(--neutral-700);
 
+  /* Mockup shadow colors (dark values below) */
+  --shadow-mockup-edge: rgb(15 18 33 / 0.04);
+  --shadow-mockup-soft: rgb(15 18 33 / 0.08);
+
   color-scheme: light;
 }
 
@@ -242,6 +246,10 @@
   --color-gallery-ear1: var(--gallery-ear1-dim);
   --color-gallery-tripvoyager: var(--gallery-tripvoyager-dim);
   --color-gallery-liveaccess: var(--gallery-liveaccess-dim);
+
+  /* No drop shadow in dark: on a navy panel it shows as a band under the mockup */
+  --shadow-mockup-edge: rgb(15 18 33 / 0.04);
+  --shadow-mockup-soft: transparent;
 
   color-scheme: dark;
 }

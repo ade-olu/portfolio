@@ -11,7 +11,7 @@ const { aspect = "aspect-430/932", eager = false } = defineProps<{
 
 <template>
   <!-- Radius comes from the parent, scaled to the phone: 16 on 240 -->
-  <div class="overflow-hidden bg-subtle shadow-mockup" :class="aspect">
+  <div class="overflow-hidden bg-subtle shadow-phone" :class="aspect">
     <img
       :src="src"
       :alt="alt ?? ''"

@@ -239,6 +239,29 @@
   );
 }
 
+/* Mockup shadow sized to the screen like its corners: half up to 428 wide, full (y16 blur40) from 856 */
+@utility shadow-screen {
+  box-shadow:
+    0 1px 3px var(--shadow-mockup-edge),
+    0
+      clamp(
+        var(--spacing-8),
+        var(--screen-width, 100cqw) * 16 / 856,
+        var(--spacing-16)
+      )
+      clamp(1.25rem, var(--screen-width, 100cqw) * 40 / 856, 2.5rem)
+      var(--shadow-mockup-soft);
+}
+
+/* Same for phones: full on 240 wide, smaller below; the width is its container's (or --phone-width) */
+@utility shadow-phone {
+  box-shadow:
+    0 1px 3px var(--shadow-mockup-edge),
+    0 min(var(--spacing-16), var(--phone-width, 100cqw) * 16 / 240)
+      min(2.5rem, var(--phone-width, 100cqw) * 40 / 240)
+      var(--shadow-mockup-soft);
+}
+
 /* Web screen corners grow with the screen: 4px up to 428 wide, 8px from 856; the screen's width is its container's (or --screen-width) */
 @utility rounded-screen {
   border-radius: clamp(

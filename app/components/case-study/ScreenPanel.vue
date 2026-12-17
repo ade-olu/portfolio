@@ -39,7 +39,7 @@ const insets = {
       :alt="screen.alt"
       loading="lazy"
       decoding="async"
-      class="w-full object-cover object-top shadow-mockup transition-transform duration-300 ease-out motion-safe:pointer-fine:group-hover:scale-103"
+      class="w-full object-cover object-top shadow-screen transition-transform duration-300 ease-out motion-safe:pointer-fine:group-hover:scale-103"
       :class="[aspect, whole ? 'rounded-screen' : 'grow rounded-t-screen']"
     />
   </CaseStudyScreenButton>

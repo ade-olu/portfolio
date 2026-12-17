@@ -70,7 +70,7 @@ function onTouchEnd(event: TouchEvent) {
     >
       <button
         type="button"
-        class="relative block w-full overflow-hidden rounded-t-screen shadow-mockup"
+        class="relative block w-full overflow-hidden rounded-t-screen shadow-screen"
         :class="aspect"
         :aria-label="`Open ${slides[current]?.name} larger`"
         @click="lightbox?.open(current, $event.currentTarget)"

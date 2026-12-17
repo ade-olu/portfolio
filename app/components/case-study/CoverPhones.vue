@@ -21,6 +21,7 @@ const positions = ["phone-left", "phone-center", "phone-right"];
 
 <style scoped>
 .phone {
+  --phone-width: var(--w);
   width: var(--w);
 }
 .phone-screen {

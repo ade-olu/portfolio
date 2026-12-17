@@ -31,7 +31,7 @@ const label = useCursorLabel(() => ({ text: project.label }));
           :class="
             project.screen.kind === 'site'
               ? [
-                  'overflow-hidden rounded-t-screen shadow-mockup',
+                  'overflow-hidden rounded-t-screen shadow-screen',
                   { 'border border-b-0 border-on-dark': project.screen.edge },
                 ]
               : ['phones @container', { 'is-wide': wide }]
@@ -93,6 +93,7 @@ const label = useCursorLabel(() => ({ text: project.label }));
 
 /* Phone layout from the Figma card compositions (312 phones, 480 desktop) */
 .phone {
+  --phone-width: var(--w);
   width: var(--w);
   /* Same roundness as the case study phones (16 on 240) */
   border-radius: calc(var(--w) * 16 / 240);

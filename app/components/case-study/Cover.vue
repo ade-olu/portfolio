@@ -21,7 +21,7 @@ defineProps<{
             :src="screen.src"
             :alt="screen.alt"
             :class="{ 'border border-b-0 border-on-dark': edge }"
-            class="absolute top-24 left-24 w-[calc(100cqw-var(--spacing-48))] rounded-t-screen shadow-mockup [--screen-width:calc(100cqw-var(--spacing-48))] md:top-[7.5cqw] md:left-[7.5cqw] md:w-[85cqw] md:[--screen-width:85cqw]"
+            class="absolute top-24 left-24 w-[calc(100cqw-var(--spacing-48))] rounded-t-screen shadow-screen [--screen-width:calc(100cqw-var(--spacing-48))] md:top-[7.5cqw] md:left-[7.5cqw] md:w-[85cqw] md:[--screen-width:85cqw]"
           />
         </slot>
       </div>
