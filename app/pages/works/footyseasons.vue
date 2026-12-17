@@ -62,7 +62,7 @@ const [lead, ...others] = features;
           I wanted past seasons to be as easy to look at as this one.
         </p>
         <template #visual>
-          <CaseStudyDesignQuestion>
+          <CaseStudyDesignQuestion label="The question">
             What would make <em>an old season</em> as easy to explore as the
             current one?
           </CaseStudyDesignQuestion>
