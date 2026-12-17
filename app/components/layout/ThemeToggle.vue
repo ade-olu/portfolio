@@ -1,6 +1,10 @@
 <script setup lang="ts">
 const colorMode = useColorMode();
 
+// The server can't know the mode, so aria-pressed is set once mounted (hydration skips attributes)
+const mounted = ref(false);
+onMounted(() => (mounted.value = true));
+
 // Back to following the system when the visitor picks the system's mode
 function choose(mode: "light" | "dark") {
   const systemMode = matchMedia("(prefers-color-scheme: light)").matches
@@ -47,12 +51,12 @@ async function toggle(event: MouseEvent) {
 </script>
 
 <template>
-  <!-- Shows the mode it switches to; aria-pressed waits for the client, which knows the mode -->
+  <!-- Shows the mode it switches to -->
   <UiIconButton
     icon="moon"
     dark-icon="sun"
     label="Dark mode"
-    :aria-pressed="colorMode.unknown ? undefined : colorMode.value === 'dark'"
+    :aria-pressed="mounted ? colorMode.value === 'dark' : undefined"
     @click="toggle"
   />
 </template>
