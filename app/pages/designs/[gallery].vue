@@ -31,5 +31,6 @@ useSeoMeta({
       <GalleryTabs :current="gallery.id" />
     </CaseStudyIntro>
     <GalleryGrid :gallery="gallery" />
+    <GalleryMore :current="gallery.id" />
   </main>
 </template>
