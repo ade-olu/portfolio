@@ -99,8 +99,9 @@ const summary = computed(() =>
         <li
           v-for="risk in numbered"
           :key="risk.n"
-          class="flex items-center gap-8 text-body-16-semibold text-primary"
+          class="flex items-start gap-8 text-body-16-semibold text-primary"
         >
+          <!-- Top aligned so a wrapped title keeps its number on the first line -->
           <CaseStudyRiskNumber :n="risk.n" class="size-[1.75rem]" />
           {{ risk.title }}
         </li>

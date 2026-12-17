@@ -47,8 +47,11 @@ const bars = (risk: CaseStudyRisk) => [
         :key="risk.title"
         class="flex flex-col gap-8"
       >
-        <dt class="flex items-center gap-8 text-body-16-semibold text-primary">
-          <CaseStudyRiskNumber :n="i + 1" class="size-24" />
+        <dt class="flex items-start gap-8 text-body-16-semibold text-primary">
+          <!-- One line tall, so the number centers on the first line when the title wraps -->
+          <span class="flex h-[1.75rem] shrink-0 items-center">
+            <CaseStudyRiskNumber :n="i + 1" class="size-24" />
+          </span>
           {{ risk.title }}
         </dt>
         <dd
