@@ -8,6 +8,7 @@ import Linkedin from "reicon-vue/icons/Linkedin";
 import Lock from "reicon-vue/icons/Lock";
 import Moon3 from "reicon-vue/icons/Moon3";
 import Mute from "reicon-vue/icons/Mute";
+import Sun from "reicon-vue/icons/Sun";
 import VolumeUp from "reicon-vue/icons/VolumeUp";
 
 // Reicon icons, same picks as the Figma icon/* components (size in px)
@@ -16,6 +17,7 @@ const icons = {
   "arrow-right": { icon: ArrowRight, weight: "Outline", size: 16 },
   "arrow-up": { icon: ArrowUp, weight: "Outline", size: 16 },
   moon: { icon: Moon3, weight: "Outline", size: 16 },
+  sun: { icon: Sun, weight: "Outline", size: 16 },
   lock: { icon: Lock, weight: "Filled", size: 16 },
   sound: { icon: VolumeUp, weight: "Outline", size: 16 },
   "sound-off": { icon: Mute, weight: "Outline", size: 16 },

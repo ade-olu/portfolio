@@ -47,9 +47,10 @@ async function toggle(event: MouseEvent) {
 </script>
 
 <template>
-  <!-- The mode isn't known on the server, so aria-pressed waits for the client -->
+  <!-- Shows the mode it switches to; aria-pressed waits for the client, which knows the mode -->
   <UiIconButton
     icon="moon"
+    dark-icon="sun"
     label="Dark mode"
     :aria-pressed="colorMode.unknown ? undefined : colorMode.value === 'dark'"
     @click="toggle"
