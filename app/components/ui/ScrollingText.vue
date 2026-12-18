@@ -7,16 +7,11 @@ const { text, active = false } = defineProps<{
 }>();
 
 const startDelayMs = 1500;
-const pxPerSecond = 40;
+const pxPerSecond = 35;
 const loopPauseMs = 2000;
 // Matches the gap-48 between the two copies
 const loopGapPx = 48;
 const settleMs = 300;
-// Short speed-up and slow-down at each end; steady pxPerSecond in between
-const rampMs = 500;
-// Quadratic curves, so the speed meets the steady part without a jump
-const rampIn = "cubic-bezier(0.33, 0, 0.67, 0.33)";
-const rampOut = "cubic-bezier(0.33, 0.67, 0.67, 1)";
 
 const box = useTemplateRef("box");
 const first = useTemplateRef("first");
@@ -44,25 +39,15 @@ function start() {
   if (scrolling.value || !truncated.value || prefersReducedMotion()) return;
   if (!box.value) return;
   scrolling.value = true;
-  const distance = loopDistance.value;
-  // Each ramp covers half what the steady pace would in the same time
-  const rampPx = (pxPerSecond * rampMs) / 2000;
-  const steadyMs = ((distance - 2 * rampPx) / pxPerSecond) * 1000;
-  const scrollMs = steadyMs + 2 * rampMs;
+  const end = `${-loopDistance.value}px`;
+  const scrollMs = (loopDistance.value / pxPerSecond) * 1000;
   const total = scrollMs + loopPauseMs;
-  const at = (ms: number) => ms / total;
-  // Scrolls one copy's width, then holds 2s where the copy looks like the start
+  // One steady speed for a copy's width, then a 2s hold where the copy looks like the start
   loop = box.value.animate(
     [
-      { "--scroll-x": "0px", easing: rampIn },
-      { "--scroll-x": `${-rampPx}px`, offset: at(rampMs) },
-      {
-        "--scroll-x": `${rampPx - distance}px`,
-        offset: at(rampMs + steadyMs),
-        easing: rampOut,
-      },
-      { "--scroll-x": `${-distance}px`, offset: at(scrollMs) },
-      { "--scroll-x": `${-distance}px` },
+      { "--scroll-x": "0px" },
+      { "--scroll-x": end, offset: scrollMs / total },
+      { "--scroll-x": end },
     ],
     {
       duration: total,
