@@ -24,6 +24,14 @@ const idleActivities: IdleActivity[] = [
   "gaming",
 ];
 const liveScore = ref<[number, number]>([2, 1]);
+// Steps through every activity, to watch the swap
+const swapSteps = ["loading", ...idleActivities, "match"] as const;
+const swapStep = ref(0);
+const swapDemo = computed(() => {
+  const step = swapSteps[swapStep.value % swapSteps.length]!;
+  if (step === "loading" || step === "match") return { state: step };
+  return { state: "idle" as const, idle: step };
+});
 
 const lightbox = useTemplateRef("lightbox");
 const lightboxItems: LightboxItem[] = [
@@ -415,6 +423,15 @@ const tooltipColors = [
             <UiPillButton @click="liveScore = [liveScore[0] + 1, liveScore[1]]">
               Barça scores
             </UiPillButton>
+          </div>
+          <div class="flex flex-col items-start gap-16">
+            <UiActivity
+              v-bind="swapDemo"
+              label="Watching"
+              :text="`Barça vs Sevilla, ${liveScore[0]}-${liveScore[1]} (54’)`"
+              :score="liveScore"
+            />
+            <UiPillButton @click="swapStep++">Next activity</UiPillButton>
           </div>
         </div>
 
