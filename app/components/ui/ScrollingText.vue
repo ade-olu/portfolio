@@ -1,7 +1,6 @@
 <script setup lang="ts">
-// One line; a line that doesn't fit fades out at the right edge and, while
-// active, scrolls left on a loop (music-app style). Touch screens can't hover,
-// so there it scrolls once the first time it is fully on screen.
+// A cut-off line fades at the right edge and loops while active;
+// touch screens can't hover, so there it scrolls once when fully on screen
 const { text, active = false } = defineProps<{
   text?: string;
   active?: boolean;
@@ -18,7 +17,7 @@ const box = useTemplateRef("box");
 const first = useTemplateRef("first");
 const truncated = ref(false);
 const scrolling = ref(false);
-// One copy's width plus the gap: the copy sits here like the start
+// One copy's width plus the gap
 const loopDistance = ref(0);
 let loop: Animation | undefined;
 
@@ -28,7 +27,7 @@ function measure() {
   loopDistance.value = first.value.offsetWidth + loopGapPx;
 }
 
-// How far the line has moved, from --scroll-x on the box
+// How far the line has moved
 function scrollX() {
   if (!box.value) return 0;
   return (
@@ -45,7 +44,7 @@ function run(iterations: number, delay: number) {
   const scrollMs = (loopDistance.value / pxPerSecond) * 1000;
   const holdMs = iterations === Infinity ? loopPauseMs : 0;
   const total = scrollMs + holdMs;
-  // One steady speed for a copy's width; at the end the copy looks like the start
+  // Steady speed for one copy's width; the copy then looks like the start
   loop = box.value.animate(
     [
       { "--scroll-x": "0px" },
@@ -151,7 +150,7 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-/* A registered length, so the scroll can animate and the fade can follow it */
+/* Registered so the scroll can animate */
 @property --scroll-x {
   syntax: "<length>";
   inherits: true;
@@ -162,8 +161,7 @@ onBeforeUnmount(() => {
   translate: var(--scroll-x) 0;
 }
 
-/* Right edge always fades on a cut-off line. The left fade grows with how far
-   the first letter has gone (up to 16px) and shrinks as the copy arrives. */
+/* Right edge fades when cut off; the left fade follows the scroll, up to 16px */
 .fade-edges {
   --fade-left: clamp(
     0px,

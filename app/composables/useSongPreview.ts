@@ -1,5 +1,4 @@
-// One 30s song preview at a time, for the hero vinyl and the footer.
-// Ids are what /api/preview/<id> takes: a hero song or a matched track.
+// One 30s preview at a time for the hero vinyl and footer, by /api/preview/<id>
 
 const volume = 0.6;
 const fadeInMs = 400;

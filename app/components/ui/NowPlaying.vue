@@ -46,7 +46,7 @@ const label = computed(() => {
   return state === "playing" ? "Listening to" : "Last played";
 });
 
-// Ring: r 23 with a 2px stroke fills the 48px box; starts at the top
+// Ring fills clockwise from the top
 const ringOffset = computed(() => 1 - preview.progress.value);
 
 // A cover that fails to load leaves the orange sleeve
@@ -76,7 +76,7 @@ watch(
       shownPreviewId.value = nextPreviewId;
       return;
     }
-    // The old song's preview would no longer match what's shown
+    // Stop the old song's preview
     if (previewing.value) preview.pause();
     const run = ++swapRun;
     swap.value = "out";
@@ -122,7 +122,7 @@ const scrollTitle = computed(
 );
 
 const title = useTemplateRef("title");
-// Screen readers may read · aloud, so the button label uses a comma
+// Comma for screen readers, they read · aloud
 const spokenTrack = computed(() => shownTrack.value?.replace(" · ", ", "));
 
 const badgeClass =
@@ -197,7 +197,7 @@ const badgeClass =
             alt=""
             class="absolute inset-0 m-auto size-[104.76%] max-w-none"
           />
-          <!-- Centre label printed with the cover, orange without one -->
+          <!-- Center label printed with the cover, orange without one -->
           <span
             class="absolute inset-0 m-auto size-[38.1%] overflow-hidden rounded-full"
             :class="{ 'bg-accent': !showCover }"
