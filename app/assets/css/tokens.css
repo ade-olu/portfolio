@@ -60,6 +60,42 @@
   /* Motion from the Figma specs */
   --ease-roll: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-lift: cubic-bezier(0.2, 0, 0, 1);
+  /* Soft spring: dips 2% past its spot, then rests */
+  --ease-settle: linear(
+    0,
+    0.0273,
+    0.0956,
+    0.1883,
+    0.2927,
+    0.3997,
+    0.503,
+    0.5985,
+    0.6838,
+    0.7578,
+    0.8203,
+    0.872,
+    0.9135,
+    0.9461,
+    0.9709,
+    0.9893,
+    1.0022,
+    1.0109,
+    1.0162,
+    1.019,
+    1.0199,
+    1.0195,
+    1.0182,
+    1.0164,
+    1.0144,
+    1.0122,
+    1.0102,
+    1.0082,
+    1.0065,
+    1.005,
+    1.0037,
+    1.0027,
+    1
+  );
   --animate-skeleton: skeleton 1.2s ease-in-out infinite;
   --animate-vinyl: vinyl 1.8s linear infinite;
 
