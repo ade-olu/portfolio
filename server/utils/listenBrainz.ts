@@ -19,9 +19,8 @@ export interface Listen {
 const api = "https://api.listenbrainz.org/1/user";
 
 async function firstListen(url: string) {
-  const found = await $fetch<{ payload: { listens: ListenBrainzListen[] } }>(
+  const found = await musicApi<{ payload: { listens: ListenBrainzListen[] } }>(
     url,
-    { headers: apiHeaders, timeout: 4000 },
   );
   return found.payload.listens[0];
 }

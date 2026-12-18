@@ -5,24 +5,21 @@ interface ItunesTrack {
   previewUrl?: string;
 }
 
-// Same rule as Deezer: title and primary artist both match, never a near miss.
-// Throws when iTunes can't be reached, so callers don't keep that as "no match".
+// Like Deezer: title and primary artist must match.
+// Throws when iTunes is down, so callers don't cache that as "no match".
 export async function findItunesTrack(title: string, artist: string) {
-  const found = await $fetch<{ results?: ItunesTrack[] }>(
+  const found = await itunesApi<{ results?: ItunesTrack[] }>(
     "https://itunes.apple.com/search",
     {
       query: { term: `${artist} ${title}`, entity: "song", limit: 10 },
-      headers: apiHeaders,
-      timeout: 4000,
-      // iTunes labels its JSON as JavaScript
-      parseResponse: JSON.parse,
     },
   );
 
-  const wanted = { title: matchKey(title), artist: matchKey(artist) };
-  return found.results?.find(
-    (track) =>
-      matchKey(stripFeatures(track.trackName)) === wanted.title &&
-      matchKey(primaryArtist(track.artistName)) === wanted.artist,
+  // iTunes lists every artist, so compare the first
+  return found.results?.find((track) =>
+    isSameSong(
+      { title, artist },
+      { title: track.trackName, artist: primaryArtist(track.artistName) },
+    ),
   );
 }

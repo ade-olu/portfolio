@@ -12,24 +12,22 @@ interface DeezerAlbum {
   cover_medium?: string;
 }
 
-// Every track whose title and primary artist both match, never a near miss.
-// Throws when Deezer can't be reached, so callers don't keep that as "no match".
+// Tracks whose title and primary artist both match.
+// Throws when Deezer is down, so callers don't cache that as "no match".
 export async function findDeezerTracks(title: string, artist: string) {
-  const found = await $fetch<{ data?: DeezerTrack[] }>(
+  const found = await musicApi<{ data?: DeezerTrack[] }>(
     "https://api.deezer.com/search",
     {
       // Plain search: the artist:"" track:"" form misses some songs
       query: { q: `${artist} ${title}`, limit: 10 },
-      headers: apiHeaders,
-      timeout: 4000,
     },
   );
 
-  const wanted = { title: matchKey(title), artist: matchKey(artist) };
-  return (found.data ?? []).filter(
-    (track) =>
-      matchKey(stripFeatures(track.title)) === wanted.title &&
-      matchKey(track.artist.name) === wanted.artist,
+  return (found.data ?? []).filter((track) =>
+    isSameSong(
+      { title, artist },
+      { title: track.title, artist: track.artist.name },
+    ),
   );
 }
 
@@ -46,7 +44,7 @@ function releaseRank(album: DeezerAlbum | undefined, artist: string) {
   return 2;
 }
 
-// The cover of the album the song is on, rather than its single's
+// Album cover over the single's
 export async function deezerAlbumCover(tracks: DeezerTrack[], artist: string) {
   const albumIds = [...new Set(tracks.map((track) => track.album.id))].slice(
     0,
@@ -54,13 +52,12 @@ export async function deezerAlbumCover(tracks: DeezerTrack[], artist: string) {
   );
   const albums = await Promise.all(
     albumIds.map((id) =>
-      $fetch<DeezerAlbum>(`https://api.deezer.com/album/${id}`, {
-        headers: apiHeaders,
-        timeout: 4000,
-      }).catch(() => undefined),
+      musicApi<DeezerAlbum>(`https://api.deezer.com/album/${id}`).catch(
+        () => undefined,
+      ),
     ),
   );
-  // Search order breaks ties, so the first good match wins
+  // Ties go to Deezer's search order
   let best: DeezerAlbum | undefined;
   let bestRank = Infinity;
   for (const album of albums) {

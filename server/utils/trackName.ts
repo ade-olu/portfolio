@@ -22,3 +22,19 @@ export function matchKey(text: string) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "");
 }
+
+// Same title and artist, ignoring features, case, accents and punctuation
+export function isSameSong(
+  wanted: { title: string; artist: string },
+  found: { title: string; artist: string },
+) {
+  return (
+    matchKey(stripFeatures(found.title)) === matchKey(wanted.title) &&
+    matchKey(found.artist) === matchKey(wanted.artist)
+  );
+}
+
+// Cache key for per-song lookups
+export function songKey(title: string, artist: string) {
+  return `${matchKey(artist)}-${matchKey(title)}`;
+}

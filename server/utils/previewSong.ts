@@ -11,8 +11,7 @@ export function previewSong(id: string): PreviewTrack | undefined {
     : { itunes: Number(trackId) };
 }
 
-// The id for /api/preview/<id>: Deezer first, iTunes if Deezer has no preview.
-// Kept a day per song; the track id is kept, never the expiring mp3 link.
+// Deezer first, then iTunes; caches the track id a day, never the expiring mp3 link
 export const songPreviewId = defineCachedFunction(
   async (title: string, artist: string): Promise<string | null> => {
     let deezerDown = false;
@@ -22,14 +21,13 @@ export const songPreviewId = defineCachedFunction(
     if (deezer?.preview) return `deezer-${deezer.id}`;
     const itunes = await findItunesTrack(title, artist);
     if (itunes?.previewUrl) return `itunes-${itunes.trackId}`;
-    // Not kept as "no preview" while Deezer was unreachable
+    // Don't cache "no preview" while Deezer is down
     if (deezerDown) throw new Error("Deezer unreachable");
     return null;
   },
   {
     name: "song-preview-id",
     maxAge: 60 * 60 * 24,
-    getKey: (title: string, artist: string) =>
-      `${matchKey(artist)}-${matchKey(title)}`,
+    getKey: (title: string, artist: string) => songKey(title, artist),
   },
 );

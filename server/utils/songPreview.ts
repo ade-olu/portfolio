@@ -1,21 +1,16 @@
 import type { PreviewTrack } from "#shared/types/song";
 
-// Give up on a source after 4s
-const timeout = 4000;
-
 async function deezer(id: number) {
-  const track = await $fetch<{ preview?: string }>(
+  const track = await musicApi<{ preview?: string }>(
     `https://api.deezer.com/track/${id}`,
-    { headers: apiHeaders, timeout },
   );
   return track.preview || undefined;
 }
 
 async function itunes(id: number) {
-  const found = await $fetch<{ results?: { previewUrl?: string }[] }>(
+  const found = await itunesApi<{ results?: { previewUrl?: string }[] }>(
     "https://itunes.apple.com/lookup",
-    // iTunes labels its JSON as JavaScript
-    { query: { id }, headers: apiHeaders, timeout, parseResponse: JSON.parse },
+    { query: { id } },
   );
   return found.results?.[0]?.previewUrl;
 }
