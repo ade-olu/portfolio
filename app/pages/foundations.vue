@@ -369,7 +369,7 @@ const tooltipColors = [
 
         <div class="grid gap-48 rounded-16 bg-footer p-32 md:grid-cols-3">
           <div class="flex flex-col gap-24">
-            <UiNowPlaying state="playing" track="Song title, Artist" />
+            <UiNowPlaying state="playing" track="Song title · Artist" />
             <UiActivity
               state="match"
               label="Watching"
@@ -381,7 +381,7 @@ const tooltipColors = [
           <div class="flex flex-col gap-24">
             <UiNowPlaying
               state="last-played"
-              track="A song title long enough to scroll past the edge, Artist"
+              track="A song title long enough to scroll past the edge · Artist"
             />
             <UiActivity
               state="match"

@@ -122,6 +122,8 @@ const scrollTitle = computed(
 );
 
 const title = useTemplateRef("title");
+// Screen readers may read · aloud, so the button label uses a comma
+const spokenTrack = computed(() => shownTrack.value?.replace(" · ", ", "));
 
 const badgeClass =
   "absolute inset-0 m-auto flex size-[1.25rem] items-center justify-center rounded-full bg-(--neutral-900)/60 text-on-footer backdrop-blur-[12px] transition-opacity duration-300 ease-out";
@@ -158,7 +160,7 @@ const badgeClass =
       :type="canPreview ? 'button' : undefined"
       class="group relative block size-48 shrink-0 rounded-4"
       :aria-label="
-        canPreview ? `Play 30-second preview of ${shownTrack}` : undefined
+        canPreview ? `Play 30-second preview of ${spokenTrack}` : undefined
       "
       :aria-pressed="canPreview ? previewing : undefined"
       @click="togglePreview"
