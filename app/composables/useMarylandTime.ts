@@ -1,6 +1,8 @@
 // Local time in Maryland, like "10:24 AM EST", ticking every minute
 export function useMarylandTime() {
   const time = ref("");
+  // The same minute as a Date, for the footer's idle line
+  const now = ref<Date>();
   const format = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/New_York",
     hour: "numeric",
@@ -10,14 +12,15 @@ export function useMarylandTime() {
   let timer: ReturnType<typeof setTimeout> | undefined;
 
   function tick() {
-    const now = new Date();
-    time.value = format.format(now);
-    timer = setTimeout(tick, 60_000 - (now.getTime() % 60_000));
+    const date = new Date();
+    now.value = date;
+    time.value = format.format(date);
+    timer = setTimeout(tick, 60_000 - (date.getTime() % 60_000));
   }
 
   // Client only, so the server render never disagrees with the visitor's clock
   onMounted(tick);
   onBeforeUnmount(() => clearTimeout(timer));
 
-  return { time };
+  return { time, now };
 }

@@ -6,7 +6,7 @@ const links = [
   { label: "Resume", href: resumeUrl },
 ];
 
-const { time } = useMarylandTime();
+const { time, now } = useMarylandTime();
 const year = new Date().getFullYear();
 
 const activityRow = useTemplateRef("activityRow");
@@ -19,6 +19,22 @@ const song = computed(() =>
         .join(" · ")
     : undefined,
 );
+
+const match = useMatch(activityRow);
+// Loading until the match check answers (3s at most), then live or idle
+const activity = computed(() => {
+  const line = match.value;
+  if (!line || !now.value) return { state: "loading" as const };
+  if (line.state === "idle")
+    return { state: "idle" as const, idle: idleActivity(now.value) };
+  const [home, away] = line.score;
+  return {
+    state: "match" as const,
+    label: "Watching",
+    text: `${line.home} vs ${line.away}, ${home}-${away} (${line.minute})`,
+    score: [home, away] as [number, number],
+  };
+});
 </script>
 
 <template>
@@ -35,7 +51,6 @@ const song = computed(() =>
       <div
         class="flex flex-col gap-32 border-t border-footer pt-32 md:flex-row md:justify-between md:pt-40"
       >
-        <!-- The activity line gets its live data in the next step -->
         <div ref="activityRow" class="flex flex-col gap-24">
           <UiNowPlaying
             :state="listening?.state"
@@ -43,7 +58,10 @@ const song = computed(() =>
             :cover="listening?.cover"
             :preview-id="listening?.previewId"
           />
-          <UiActivity :disc-out="listening?.state === 'playing'" />
+          <UiActivity
+            v-bind="activity"
+            :disc-out="listening?.state === 'playing'"
+          />
         </div>
 
         <ul class="hidden flex-col items-end gap-8 md:flex">
