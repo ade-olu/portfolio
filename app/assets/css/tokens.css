@@ -75,6 +75,30 @@
     }
   }
 
+  /* Song change in the footer: new cover slides over the old, text rises in */
+  --animate-cover-in: cover-in 300ms var(--ease-lift) both;
+  --animate-song-in: song-in 300ms var(--ease-lift) both;
+  --animate-fade-in: fade-in 300ms ease-out both;
+
+  @keyframes cover-in {
+    from {
+      translate: -100% 0;
+    }
+  }
+
+  @keyframes song-in {
+    from {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
   /* Colors for any utility (dark values are in .dark) */
   --color-status-available: var(--green-700);
 
