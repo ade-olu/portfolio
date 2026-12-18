@@ -1,92 +1,93 @@
 <script setup lang="ts">
-// One line that ends in an ellipsis; while active, a line that doesn't fit
-// scrolls left on a loop instead (music-app style)
+// One line; a line that doesn't fit fades out at the right edge and, while
+// active, scrolls left on a loop (music-app style)
 const { text, active = false } = defineProps<{
   text?: string;
   active?: boolean;
 }>();
 
 const startDelayMs = 1500;
-const pxPerSecond = 30;
+const pxPerSecond = 40;
 const loopPauseMs = 2000;
-// Matches the gap-32 between the two copies
-const loopGapPx = 32;
-// Edge fades and the ease back both take 300ms (matches .fade-edges)
-const fadeMs = 300;
+// Matches the gap-48 between the two copies
+const loopGapPx = 48;
+const settleMs = 300;
+// Short speed-up and slow-down at each end; steady pxPerSecond in between
+const rampMs = 500;
+// Quadratic curves, so the speed meets the steady part without a jump
+const rampIn = "cubic-bezier(0.33, 0, 0.67, 0.33)";
+const rampOut = "cubic-bezier(0.33, 0.67, 0.67, 1)";
 
 const box = useTemplateRef("box");
-const track = useTemplateRef("track");
+const first = useTemplateRef("first");
 const truncated = ref(false);
-// Edge fades on; they grow in first, so the ellipsis never swaps abruptly
-const faded = ref(false);
 const scrolling = ref(false);
+// One copy's width plus the gap: the copy sits here like the start
+const loopDistance = ref(0);
 let loop: Animation | undefined;
-// Newer start/stop calls win over ones still waiting
-let run = 0;
-
-const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
 function measure() {
-  if (box.value && !scrolling.value)
-    truncated.value = box.value.scrollWidth > box.value.clientWidth;
+  if (!box.value || !first.value || scrolling.value) return;
+  truncated.value = first.value.offsetWidth > box.value.clientWidth;
+  loopDistance.value = first.value.offsetWidth + loopGapPx;
 }
 
-async function start() {
+// How far the line has moved, from --scroll-x on the box
+function scrollX() {
+  if (!box.value) return 0;
+  return (
+    parseFloat(getComputedStyle(box.value).getPropertyValue("--scroll-x")) || 0
+  );
+}
+
+function start() {
   if (scrolling.value || !truncated.value || prefersReducedMotion()) return;
-  const thisRun = ++run;
-  faded.value = true;
-  await wait(fadeMs);
-  if (thisRun !== run || !active) return;
+  if (!box.value) return;
   scrolling.value = true;
-  await nextTick();
-  const first = track.value?.firstElementChild as HTMLElement | null;
-  if (!track.value || !first || thisRun !== run) return;
-  const distance = first.offsetWidth + loopGapPx;
-  const scrollMs = (distance / pxPerSecond) * 1000;
-  const end = `${-distance}px 0`;
+  const distance = loopDistance.value;
+  // Each ramp covers half what the steady pace would in the same time
+  const rampPx = (pxPerSecond * rampMs) / 2000;
+  const steadyMs = ((distance - 2 * rampPx) / pxPerSecond) * 1000;
+  const scrollMs = steadyMs + 2 * rampMs;
+  const total = scrollMs + loopPauseMs;
+  const at = (ms: number) => ms / total;
   // Scrolls one copy's width, then holds 2s where the copy looks like the start
-  loop = track.value.animate(
+  loop = box.value.animate(
     [
-      { translate: "0 0" },
-      { translate: end, offset: scrollMs / (scrollMs + loopPauseMs) },
-      { translate: end },
+      { "--scroll-x": "0px", easing: rampIn },
+      { "--scroll-x": `${-rampPx}px`, offset: at(rampMs) },
+      {
+        "--scroll-x": `${rampPx - distance}px`,
+        offset: at(rampMs + steadyMs),
+        easing: rampOut,
+      },
+      { "--scroll-x": `${-distance}px`, offset: at(scrollMs) },
+      { "--scroll-x": `${-distance}px` },
     ],
     {
-      duration: scrollMs + loopPauseMs,
-      delay: startDelayMs - fadeMs,
+      duration: total,
+      delay: startDelayMs,
       iterations: Infinity,
     },
   );
 }
 
-// Eases to the nearest start instead of snapping back, then the fades shrink
+// Eases to the nearest start instead of snapping back
 async function stop() {
-  ++run;
-  if (!scrolling.value) return (faded.value = false);
-  const el = track.value;
-  const first = el?.firstElementChild as HTMLElement | null;
-  const x = el ? parseFloat(getComputedStyle(el).translate) || 0 : 0;
+  if (!scrolling.value) return;
+  const x = scrollX();
   loop?.cancel();
   loop = undefined;
-  if (el && first && x < 0) {
-    const distance = first.offsetWidth + loopGapPx;
-    const to = -x > distance / 2 ? -distance : 0;
-    await el.animate([{ translate: `${x}px 0` }, { translate: `${to}px 0` }], {
-      duration: fadeMs,
-      easing: "ease-out",
-    }).finished;
+  if (box.value && x < 0) {
+    const to = -x > loopDistance.value / 2 ? -loopDistance.value : 0;
+    await box.value.animate(
+      [{ "--scroll-x": `${x}px` }, { "--scroll-x": `${to}px` }],
+      { duration: settleMs, easing: "ease-out" },
+    ).finished;
   }
+  scrolling.value = false;
   // Hovered again while it eased back
-  if (active) return restart();
-  scrolling.value = false;
-  faded.value = false;
-}
-
-async function restart() {
-  loop?.cancel();
-  scrolling.value = false;
-  await nextTick();
-  void start();
+  if (active) start();
 }
 
 watch(
@@ -98,13 +99,11 @@ watch(
 watch(
   () => text,
   async () => {
-    ++run;
     loop?.cancel();
     scrolling.value = false;
-    faded.value = false;
     await nextTick();
     measure();
-    if (active) void start();
+    if (active) start();
   },
 );
 
@@ -123,43 +122,43 @@ onBeforeUnmount(() => {
 <template>
   <span
     ref="box"
-    class="fade-edges block overflow-hidden whitespace-nowrap"
-    :class="{ faded, 'text-ellipsis': !scrolling }"
+    class="block overflow-hidden whitespace-nowrap"
+    :class="{ 'fade-edges': truncated }"
+    :style="{ '--loop-distance': `${loopDistance}px` }"
   >
-    <span v-if="scrolling" ref="track" class="inline-flex gap-32">
-      <span>{{ text }}</span>
-      <span aria-hidden="true">{{ text }}</span>
+    <span class="scroll-track inline-flex gap-48">
+      <span ref="first">{{ text }}</span>
+      <span v-if="truncated" aria-hidden="true">{{ text }}</span>
     </span>
-    <template v-else>{{ text }}</template>
   </span>
 </template>
 
 <style scoped>
-/* A registered length, so the fade width can transition */
-@property --edge-fade {
+/* A registered length, so the scroll can animate and the fade can follow it */
+@property --scroll-x {
   syntax: "<length>";
-  inherits: false;
+  inherits: true;
   initial-value: 0px;
 }
 
+.scroll-track {
+  translate: var(--scroll-x) 0;
+}
+
+/* Right edge always fades on a cut-off line. The left fade grows with how far
+   the first letter has gone (up to 16px) and shrinks as the copy arrives. */
 .fade-edges {
+  --fade-left: clamp(
+    0px,
+    min(-1 * var(--scroll-x), var(--scroll-x) + var(--loop-distance)),
+    var(--spacing-16)
+  );
   mask-image: linear-gradient(
     to right,
     transparent,
-    black var(--edge-fade),
-    black calc(100% - var(--edge-fade)),
+    black var(--fade-left),
+    black calc(100% - var(--spacing-16)),
     transparent
   );
-  transition: --edge-fade 300ms ease-out;
-}
-
-.fade-edges.faded {
-  --edge-fade: var(--spacing-16);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fade-edges {
-    transition: none;
-  }
 }
 </style>
