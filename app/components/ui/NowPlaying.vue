@@ -8,15 +8,19 @@ const {
   state = "loading",
   track,
   cover,
+  previewId,
 } = defineProps<{
   state?: "loading" | "playing" | "last-played";
   track?: string;
   cover?: string;
+  // For /api/preview/<id>; without one the record isn't clickable
+  previewId?: string;
 }>();
 
 // What's on screen; lags the props while a new song swaps in
 const shownTrack = ref(track);
 const shownCover = ref(cover);
+const shownPreviewId = ref(previewId);
 // The old cover stays under the new one while it slides in
 const leavingCover = ref<string>();
 
@@ -26,7 +30,24 @@ const outMs = 200;
 const inMs = 300;
 let swapRun = 0;
 
-const discOut = computed(() => state === "playing" && swap.value === "none");
+const preview = useSongPreview();
+const canPreview = computed(
+  () => state !== "loading" && Boolean(shownPreviewId.value),
+);
+const previewing = computed(
+  () => !!shownPreviewId.value && preview.isPlaying(shownPreviewId.value),
+);
+// Live or previewing: the disc sits out and spins
+const spinning = computed(() => state === "playing" || previewing.value);
+const discOut = computed(() => spinning.value && swap.value === "none");
+
+const label = computed(() => {
+  if (previewing.value) return "Previewing";
+  return state === "playing" ? "Listening to" : "Last played";
+});
+
+// Ring: r 23 with a 2px stroke fills the 48px box; starts at the top
+const ringOffset = computed(() => 1 - preview.progress.value);
 
 // A cover that fails to load leaves the orange sleeve
 const coverFailed = ref(false);
@@ -45,15 +66,18 @@ function preload(src?: string) {
 }
 
 watch(
-  () => [track, cover] as const,
-  async ([nextTrack, nextCover]) => {
+  () => [track, cover, previewId] as const,
+  async ([nextTrack, nextCover, nextPreviewId]) => {
     // First song, or the cover arrived for the same song: no swap
     if (!shownTrack.value || nextTrack === shownTrack.value) {
       if (nextCover !== shownCover.value) coverFailed.value = false;
       shownTrack.value = nextTrack;
       shownCover.value = nextCover;
+      shownPreviewId.value = nextPreviewId;
       return;
     }
+    // The old song's preview would no longer match what's shown
+    if (previewing.value) preview.pause();
     const run = ++swapRun;
     swap.value = "out";
     await Promise.all([wait(outMs), preload(nextCover)]);
@@ -63,6 +87,7 @@ watch(
     coverFailed.value = false;
     shownTrack.value = nextTrack;
     shownCover.value = nextCover;
+    shownPreviewId.value = nextPreviewId;
     swap.value = "in";
     await wait(inMs);
     if (run !== swapRun) return;
@@ -71,6 +96,33 @@ watch(
     swap.value = "none";
   },
 );
+
+function togglePreview() {
+  if (shownPreviewId.value) preview.toggle(shownPreviewId.value);
+}
+
+const cursor = useCursorLabel(() => ({
+  text: previewing.value ? "Pause" : "Play preview",
+  surface: "footer",
+}));
+
+function onPointerMove(event: PointerEvent) {
+  if (canPreview.value) cursor.move(event);
+}
+
+// A cut-off title scrolls on hover, on focus and while previewing
+const hovered = ref(false);
+const focused = ref(false);
+// Keyboard focus only; a click also focuses the button
+function onFocusIn(event: FocusEvent) {
+  focused.value = (event.target as HTMLElement).matches(":focus-visible");
+}
+const scrollTitle = computed(
+  () => hovered.value || focused.value || previewing.value,
+);
+
+const badgeClass =
+  "absolute inset-0 m-auto flex size-[1.25rem] items-center justify-center rounded-full bg-(--neutral-900) transition-opacity duration-300 ease-out";
 </script>
 
 <template>
@@ -93,71 +145,148 @@ watch(
   <div
     v-else
     class="relative flex items-center transition-[gap] duration-400 ease-out motion-reduce:transition-none"
-    :class="state === 'playing' ? 'gap-40' : 'gap-12'"
+    :class="spinning ? 'gap-40' : 'gap-12'"
+    @pointerenter="hovered = true"
+    @pointerleave="hovered = false"
+    @focusin="onFocusIn"
+    @focusout="focused = false"
   >
-    <!-- Tucks faster for a song change, so it is in before the new cover -->
-    <span
-      class="absolute top-[0.125rem] size-[2.75rem] overflow-hidden rounded-full border border-footer bg-(--neutral-800) transition-[left] ease-out motion-reduce:transition-none"
-      :class="[
-        discOut ? 'left-32' : 'left-[0.125rem]',
-        swap === 'out' ? 'duration-200' : 'duration-400',
-        { 'motion-safe:animate-vinyl': discOut },
-      ]"
-      aria-hidden="true"
+    <component
+      :is="canPreview ? 'button' : 'span'"
+      :type="canPreview ? 'button' : undefined"
+      class="group relative block size-48 shrink-0 rounded-4"
+      :aria-label="
+        canPreview ? `Play 30-second preview of ${shownTrack}` : undefined
+      "
+      :aria-pressed="canPreview ? previewing : undefined"
+      @click="togglePreview"
+      @pointermove="onPointerMove"
+      @pointerleave="cursor.hide"
     >
-      <img
-        :src="groove1"
-        alt=""
-        class="absolute inset-0 m-auto size-[80.95%]"
-      />
-      <img
-        :src="groove2"
-        alt=""
-        class="absolute inset-0 m-auto size-[52.38%]"
-      />
-      <img
-        :src="sheen"
-        alt=""
-        class="absolute inset-0 m-auto size-[104.76%] max-w-none"
-      />
-      <!-- Centre label printed with the cover, orange without one -->
+      <!-- Disc and ring travel together; a previewable disc peeks out on hover -->
       <span
-        class="absolute inset-0 m-auto size-[38.1%] overflow-hidden rounded-full"
-        :class="{ 'bg-accent': !showCover }"
+        class="absolute top-0 size-48 transition-[left] ease-out motion-reduce:transition-none"
+        :class="[
+          discOut
+            ? 'left-[1.875rem]'
+            : 'left-0 motion-safe:pointer-fine:group-hover:left-8',
+          swap === 'out' ? 'duration-200' : 'duration-400',
+        ]"
+        aria-hidden="true"
+      >
+        <span
+          class="absolute top-[0.125rem] left-[0.125rem] size-[2.75rem] overflow-hidden rounded-full border border-footer bg-(--neutral-800)"
+          :class="{ 'motion-safe:animate-vinyl': discOut }"
+        >
+          <img
+            :src="groove1"
+            alt=""
+            class="absolute inset-0 m-auto size-[80.95%]"
+          />
+          <img
+            :src="groove2"
+            alt=""
+            class="absolute inset-0 m-auto size-[52.38%]"
+          />
+          <img
+            :src="sheen"
+            alt=""
+            class="absolute inset-0 m-auto size-[104.76%] max-w-none"
+          />
+          <!-- Centre label printed with the cover, orange without one -->
+          <span
+            class="absolute inset-0 m-auto size-[38.1%] overflow-hidden rounded-full"
+            :class="{ 'bg-accent': !showCover }"
+          >
+            <img
+              v-if="showCover"
+              :src="shownCover"
+              alt=""
+              class="size-full object-cover"
+            />
+          </span>
+          <img
+            :src="spindle"
+            alt=""
+            class="absolute inset-0 m-auto size-[9.52%]"
+          />
+        </span>
+        <!-- 30s progress; fades in once a tucked disc is out -->
+        <svg
+          viewBox="0 0 48 48"
+          class="absolute inset-0 size-full -rotate-90 transition-opacity duration-300 ease-out"
+          :class="[
+            previewing ? 'opacity-100' : 'opacity-0',
+            previewing && state !== 'playing' ? 'delay-400' : '',
+          ]"
+        >
+          <circle
+            cx="24"
+            cy="24"
+            r="23"
+            fill="none"
+            stroke-width="2"
+            class="stroke-(--color-border-footer)"
+          />
+          <circle
+            cx="24"
+            cy="24"
+            r="23"
+            fill="none"
+            stroke-width="2"
+            pathLength="1"
+            stroke-dasharray="1"
+            :stroke-dashoffset="ringOffset"
+            class="stroke-(--color-bg-accent)"
+          />
+        </svg>
+      </span>
+      <!-- Orange only without a cover, or it shows at the rounded corners -->
+      <span
+        class="relative block size-48 overflow-hidden rounded-4 shadow-sleeve"
+        :class="{ 'bg-accent': !showCover && !leavingCover }"
       >
         <img
+          v-if="leavingCover"
+          :src="leavingCover"
+          alt=""
+          class="absolute inset-0 size-full object-cover"
+        />
+        <img
           v-if="showCover"
+          :key="shownCover"
           :src="shownCover"
           alt=""
-          class="size-full object-cover"
+          class="relative size-full object-cover"
+          :class="{
+            'motion-safe:animate-cover-in motion-reduce:animate-fade-in':
+              swap === 'in',
+          }"
+          @error="coverFailed = true"
         />
+        <template v-if="canPreview">
+          <!-- Touch screens can't hover, so they show a play badge -->
+          <span
+            class="opacity-0"
+            :class="[badgeClass, { 'pointer-coarse:opacity-100': !previewing }]"
+            aria-hidden="true"
+          >
+            <span class="play ml-px size-8 bg-(--color-text-on-footer)" />
+          </span>
+          <span
+            class="gap-[0.1875rem]"
+            :class="[badgeClass, previewing ? 'opacity-100' : 'opacity-0']"
+            aria-hidden="true"
+          >
+            <span
+              v-for="bar in 2"
+              :key="bar"
+              class="h-8 w-[0.125rem] rounded-[1px] bg-(--color-text-on-footer)"
+            />
+          </span>
+        </template>
       </span>
-      <img :src="spindle" alt="" class="absolute inset-0 m-auto size-[9.52%]" />
-    </span>
-    <!-- Orange only without a cover, or it shows at the rounded corners -->
-    <span
-      class="relative size-48 shrink-0 overflow-hidden rounded-4 shadow-sleeve"
-      :class="{ 'bg-accent': !showCover && !leavingCover }"
-    >
-      <img
-        v-if="leavingCover"
-        :src="leavingCover"
-        alt=""
-        class="absolute inset-0 size-full object-cover"
-      />
-      <img
-        v-if="showCover"
-        :key="shownCover"
-        :src="shownCover"
-        alt=""
-        class="relative size-full object-cover"
-        :class="{
-          'motion-safe:animate-cover-in motion-reduce:animate-fade-in':
-            swap === 'in',
-        }"
-        @error="coverFailed = true"
-      />
-    </span>
+    </component>
     <!-- Fades out and up, the new song rises back in -->
     <div
       :key="shownTrack"
@@ -170,13 +299,19 @@ watch(
       ]"
     >
       <span class="text-label-12-caps text-on-footer-muted">
-        {{ state === "playing" ? "Listening to" : "Last played" }}
+        {{ label }}
       </span>
-      <span
-        class="max-w-[17.5rem] truncate text-label-14-semibold text-on-footer"
-      >
-        {{ shownTrack }}
-      </span>
+      <UiScrollingText
+        :text="shownTrack"
+        :active="scrollTitle"
+        class="max-w-[17.5rem] text-label-14-semibold text-on-footer"
+      />
     </div>
   </div>
 </template>
+
+<style scoped>
+.play {
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+</style>

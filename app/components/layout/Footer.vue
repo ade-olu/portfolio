@@ -39,6 +39,7 @@ const song = computed(() =>
             :state="listening?.state"
             :track="song"
             :cover="listening?.cover"
+            :preview-id="listening?.previewId"
           />
           <UiActivity :disc-out="listening?.state === 'playing'" />
         </div>
