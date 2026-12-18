@@ -5,3 +5,6 @@ export interface Song {
   deezer?: number;
   itunes?: number;
 }
+
+// Just the ids a preview needs
+export type PreviewTrack = Pick<Song, "deezer" | "itunes">;

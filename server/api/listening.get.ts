@@ -9,17 +9,19 @@ export default defineCachedEventHandler(
     const listen = await latestListen(listenbrainzUser).catch(() => undefined);
     if (!listen) return null;
 
-    const cover = await songCover(
-      listen.title,
-      listen.artist,
-      listen.releaseId,
-    ).catch(() => null);
+    const [cover, previewId] = await Promise.all([
+      songCover(listen.title, listen.artist, listen.releaseId).catch(
+        () => null,
+      ),
+      songPreviewId(listen.title, listen.artist).catch(() => null),
+    ]);
 
     return {
       state: listen.playing ? "playing" : "last-played",
       title: listen.title,
       artist: listen.artist,
       cover: cover ?? undefined,
+      previewId: previewId ?? undefined,
     };
   },
   // No stale answers: after a quiet hour the old song would show first

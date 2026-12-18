@@ -1,4 +1,4 @@
-import type { Song } from "#shared/types/song";
+import type { PreviewTrack } from "#shared/types/song";
 
 // Give up on a source after 4s
 const timeout = 4000;
@@ -21,7 +21,7 @@ async function itunes(id: number) {
 }
 
 // Deezer first, iTunes if it fails
-export async function songPreviewUrl(song: Song) {
+export async function songPreviewUrl(song: PreviewTrack) {
   if (song.deezer) {
     const url = await deezer(song.deezer).catch(() => undefined);
     if (url) return url;

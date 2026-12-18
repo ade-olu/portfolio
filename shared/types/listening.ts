@@ -4,4 +4,6 @@ export interface Listening {
   title: string;
   artist: string;
   cover?: string;
+  // For /api/preview/<id>; missing when no 30s preview matched
+  previewId?: string;
 }
