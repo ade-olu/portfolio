@@ -22,10 +22,10 @@ export function idleActivity(now: Date): IdleActivity {
   if (hour >= 1 && hour < 8) return "asleep";
   if (weekday && hour >= 9 && hour < 17) return "working";
 
-  const day = Date.UTC(
-    Number(parts.year),
-    Number(parts.month) - 1,
-    Number(parts.day),
-  );
-  return freeTime[Math.floor(day / 86_400_000) % freeTime.length]!;
+  // Midnight to 1 AM still belongs to the evening before
+  const day =
+    Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day)) /
+      86_400_000 -
+    (hour < 1 ? 1 : 0);
+  return freeTime[day % freeTime.length]!;
 }
