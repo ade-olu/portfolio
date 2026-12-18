@@ -1,6 +1,5 @@
-import type { SongId } from "#shared/data/songs";
-
-// One 30s song preview at a time, for the hero vinyl and the footer
+// One 30s song preview at a time, for the hero vinyl and the footer.
+// Ids are what /api/preview/<id> takes: a hero song or a matched track.
 
 const volume = 0.6;
 const fadeInMs = 400;
@@ -16,6 +15,7 @@ let fadeTimer: ReturnType<typeof setTimeout> | undefined;
 // False from the pause click on, even during the fade-out
 let wantsToPlay = false;
 let fadingOutEnd = false;
+let progressFrame = 0;
 
 // Routes the audio through a gain node; runs inside a click so phones allow it
 function connectGain(el: HTMLAudioElement) {
@@ -72,8 +72,20 @@ function fadeTo(
 }
 
 export function useSongPreview() {
-  const current = useState<SongId | null>("preview-song", () => null);
+  const current = useState<string | null>("preview-song", () => null);
   const playing = useState("preview-playing", () => false);
+  // 0 to 1 through the clip, for the footer's progress ring
+  const progress = useState("preview-progress", () => 0);
+
+  function trackProgress() {
+    cancelAnimationFrame(progressFrame);
+    const step = () => {
+      const el = audio!;
+      if (el.duration > 0) progress.value = el.currentTime / el.duration;
+      if (!el.paused) progressFrame = requestAnimationFrame(step);
+    };
+    step();
+  }
 
   function getAudio() {
     if (audio) return audio;
@@ -84,6 +96,7 @@ export function useSongPreview() {
     audio.addEventListener("playing", () => {
       playing.value = true;
       fadingOutEnd = false;
+      trackProgress();
     });
     audio.addEventListener("timeupdate", () => {
       const el = audio!;
@@ -135,7 +148,7 @@ export function useSongPreview() {
   }
 
   // Click to play, again to pause; another song replaces this one
-  function toggle(id: SongId) {
+  function toggle(id: string) {
     const el = getAudio();
     if (current.value === id && wantsToPlay) return pause();
     wantsToPlay = true;
@@ -144,6 +157,7 @@ export function useSongPreview() {
       el.pause();
       el.src = `/api/preview/${id}`;
       current.value = id;
+      progress.value = 0;
     }
     connectGain(el);
     void context?.resume();
@@ -164,11 +178,12 @@ export function useSongPreview() {
     );
   }
 
-  const isPlaying = (id: SongId) => playing.value && current.value === id;
+  const isPlaying = (id: string) => playing.value && current.value === id;
 
   return {
     current: readonly(current),
     playing: readonly(playing),
+    progress: readonly(progress),
     toggle,
     pause,
     isPlaying,
