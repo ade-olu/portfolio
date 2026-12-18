@@ -10,10 +10,15 @@ export default defineCachedEventHandler(
     if (!listen) return null;
 
     const [cover, previewId] = await Promise.all([
-      songCover(listen.title, listen.artist, listen.releaseId).catch(
+      songCover(
+        listen.title,
+        listen.artist,
+        listen.releaseId,
+        listen.album,
+      ).catch(() => null),
+      songPreviewId(listen.title, listen.artist, listen.album).catch(
         () => null,
       ),
-      songPreviewId(listen.title, listen.artist).catch(() => null),
     ]);
 
     return {

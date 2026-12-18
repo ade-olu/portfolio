@@ -13,9 +13,13 @@ export function previewSong(id: string): PreviewTrack | undefined {
 
 // Deezer first, then iTunes; caches the track id a day, never the expiring mp3 link
 export const songPreviewId = defineCachedFunction(
-  async (title: string, artist: string): Promise<string | null> => {
+  async (
+    title: string,
+    artist: string,
+    album?: string,
+  ): Promise<string | null> => {
     let deezerDown = false;
-    const deezer = await findDeezerTrack(title, artist).catch(() => {
+    const deezer = await findDeezerTrack(title, artist, album).catch(() => {
       deezerDown = true;
     });
     if (deezer?.preview) return `deezer-${deezer.id}`;
@@ -28,6 +32,7 @@ export const songPreviewId = defineCachedFunction(
   {
     name: "song-preview-id",
     maxAge: 60 * 60 * 24,
-    getKey: (title: string, artist: string) => songKey(title, artist),
+    getKey: (title: string, artist: string, _album?: string) =>
+      songKey(title, artist),
   },
 );

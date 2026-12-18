@@ -2,6 +2,7 @@ interface ListenBrainzListen {
   track_metadata: {
     track_name: string;
     artist_name: string;
+    release_name?: string;
     mbid_mapping?: {
       release_mbid?: string;
       artists?: { artist_credit_name: string }[];
@@ -14,6 +15,7 @@ export interface Listen {
   title: string;
   artist: string;
   releaseId?: string;
+  album?: string;
 }
 
 const api = "https://api.listenbrainz.org/1/user";
@@ -36,6 +38,7 @@ function toListen(
     title: stripFeatures(track.track_name),
     artist: knownArtistName(credited ?? primaryArtist(track.artist_name)),
     releaseId: track.mbid_mapping?.release_mbid,
+    album: track.release_name,
   };
 }
 

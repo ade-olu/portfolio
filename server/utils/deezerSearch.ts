@@ -12,15 +12,11 @@ interface DeezerAlbum {
   cover_medium?: string;
 }
 
-// Tracks whose title and primary artist both match.
-// Throws when Deezer is down, so callers don't cache that as "no match".
-export async function findDeezerTracks(title: string, artist: string) {
+async function searchDeezer(query: string, title: string, artist: string) {
   const found = await musicApi<{ data?: DeezerTrack[] }>(
     "https://api.deezer.com/search",
-    {
-      // Plain search: the artist:"" track:"" form misses some songs
-      query: { q: `${artist} ${title}`, limit: 10 },
-    },
+    // Plain search: the artist:"" track:"" form misses some songs
+    { query: { q: query, limit: 10 } },
   );
 
   return (found.data ?? []).filter((track) =>
@@ -31,8 +27,25 @@ export async function findDeezerTracks(title: string, artist: string) {
   );
 }
 
-export async function findDeezerTrack(title: string, artist: string) {
-  const [track] = await findDeezerTracks(title, artist);
+// Tracks whose title and primary artist both match.
+// Throws when Deezer is down, so callers don't cache that as "no match".
+export async function findDeezerTracks(
+  title: string,
+  artist: string,
+  album?: string,
+) {
+  const tracks = await searchDeezer(`${artist} ${title}`, title, artist);
+  if (tracks.length || !album) return tracks;
+  // The album name narrows it when the title alone is too common, like "Ruger" by Ruger
+  return searchDeezer(`${artist} ${title} ${album}`, title, artist);
+}
+
+export async function findDeezerTrack(
+  title: string,
+  artist: string,
+  album?: string,
+) {
+  const [track] = await findDeezerTracks(title, artist, album);
   return track;
 }
 

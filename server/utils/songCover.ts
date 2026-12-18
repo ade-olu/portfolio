@@ -2,8 +2,8 @@
 // Kept a day per song, so Deezer is asked once per song, not every 30s.
 // A failed request throws and isn't kept, so the next one tries again.
 export const songCover = defineCachedFunction(
-  async (title: string, artist: string, releaseId?: string) => {
-    const tracks = await findDeezerTracks(title, artist);
+  async (title: string, artist: string, releaseId?: string, album?: string) => {
+    const tracks = await findDeezerTracks(title, artist, album);
     const cover = tracks.length
       ? await deezerAlbumCover(tracks, artist)
       : undefined;
@@ -16,7 +16,11 @@ export const songCover = defineCachedFunction(
     // New name, so cached single covers aren't reused
     name: "song-album-cover",
     maxAge: 60 * 60 * 24,
-    getKey: (title: string, artist: string, _releaseId?: string) =>
-      songKey(title, artist),
+    getKey: (
+      title: string,
+      artist: string,
+      _releaseId?: string,
+      _album?: string,
+    ) => songKey(title, artist),
   },
 );
