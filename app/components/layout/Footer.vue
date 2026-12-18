@@ -10,6 +10,8 @@ const { time, now } = useMarylandTime();
 const year = new Date().getFullYear();
 
 const activityRow = useTemplateRef("activityRow");
+// Live or previewing: both lines shift right with the disc
+const discOut = ref(false);
 const listening = useListening(activityRow);
 // "Title · Artist"; the fallback has no artist
 const song = computed(() =>
@@ -53,15 +55,13 @@ const activity = computed(() => {
       >
         <div ref="activityRow" class="flex flex-col gap-24">
           <UiNowPlaying
+            v-model:text-shifted="discOut"
             :state="listening?.state"
             :track="song"
             :cover="listening?.cover"
             :preview-id="listening?.previewId"
           />
-          <UiActivity
-            v-bind="activity"
-            :disc-out="listening?.state === 'playing'"
-          />
+          <UiActivity v-bind="activity" :disc-out="discOut" />
         </div>
 
         <ul class="hidden flex-col items-end gap-8 md:flex">

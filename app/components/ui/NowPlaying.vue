@@ -17,6 +17,9 @@ const {
   previewId?: string;
 }>();
 
+// True while the disc sits out, so the activity line below shifts with our text
+const textShifted = defineModel<boolean>("textShifted", { default: false });
+
 // What's on screen; lags the props while a new song swaps in
 const shownTrack = ref(track);
 const shownCover = ref(cover);
@@ -40,6 +43,7 @@ const previewing = computed(
 // Live or previewing: the disc sits out and spins
 const spinning = computed(() => state === "playing" || previewing.value);
 const discOut = computed(() => spinning.value && swap.value === "none");
+watch(spinning, (out) => (textShifted.value = out), { immediate: true });
 
 const label = computed(() => {
   if (previewing.value) return "Previewing";
