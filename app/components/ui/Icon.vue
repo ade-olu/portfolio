@@ -8,6 +8,8 @@ import Linkedin from "reicon-vue/icons/Linkedin";
 import Lock from "reicon-vue/icons/Lock";
 import Moon3 from "reicon-vue/icons/Moon3";
 import Mute from "reicon-vue/icons/Mute";
+import Pause from "reicon-vue/icons/Pause";
+import Play from "reicon-vue/icons/Play";
 import Sun from "reicon-vue/icons/Sun";
 import VolumeUp from "reicon-vue/icons/VolumeUp";
 
@@ -19,6 +21,8 @@ const icons = {
   moon: { icon: Moon3, weight: "Outline", size: 16 },
   sun: { icon: Sun, weight: "Outline", size: 16 },
   lock: { icon: Lock, weight: "Filled", size: 16 },
+  play: { icon: Play, weight: "Filled", size: 16 },
+  pause: { icon: Pause, weight: "Filled", size: 16 },
   sound: { icon: VolumeUp, weight: "Outline", size: 16 },
   "sound-off": { icon: Mute, weight: "Outline", size: 16 },
   linkedin: { icon: Linkedin, weight: "Outline", size: 20 },

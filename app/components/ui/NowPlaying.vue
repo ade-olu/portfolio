@@ -122,7 +122,7 @@ const scrollTitle = computed(
 );
 
 const badgeClass =
-  "absolute inset-0 m-auto flex size-[1.25rem] items-center justify-center rounded-full bg-(--neutral-900) transition-opacity duration-300 ease-out";
+  "absolute inset-0 m-auto flex size-[1.25rem] items-center justify-center rounded-full bg-(--neutral-900)/60 text-on-footer backdrop-blur-[12px] transition-opacity duration-300 ease-out";
 </script>
 
 <template>
@@ -271,18 +271,13 @@ const badgeClass =
             :class="[badgeClass, { 'pointer-coarse:opacity-100': !previewing }]"
             aria-hidden="true"
           >
-            <span class="play ml-px size-8 bg-(--color-text-on-footer)" />
+            <UiIcon name="play" :size="10" />
           </span>
           <span
-            class="gap-[0.1875rem]"
             :class="[badgeClass, previewing ? 'opacity-100' : 'opacity-0']"
             aria-hidden="true"
           >
-            <span
-              v-for="bar in 2"
-              :key="bar"
-              class="h-8 w-[0.125rem] rounded-[1px] bg-(--color-text-on-footer)"
-            />
+            <UiIcon name="pause" :size="10" />
           </span>
         </template>
       </span>
@@ -309,9 +304,3 @@ const badgeClass =
     </div>
   </div>
 </template>
-
-<style scoped>
-.play {
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
-}
-</style>
