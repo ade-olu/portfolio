@@ -11,9 +11,10 @@ const year = new Date().getFullYear();
 
 const activityRow = useTemplateRef("activityRow");
 const listening = useListening(activityRow);
+// "Title, Artist"; the fallback has no artist
 const song = computed(() =>
   listening.value
-    ? `${listening.value.title}, ${listening.value.artist}`
+    ? [listening.value.title, listening.value.artist].filter(Boolean).join(", ")
     : undefined,
 );
 </script>

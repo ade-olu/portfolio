@@ -1,15 +1,14 @@
 import type { Ref } from "vue";
-import { songs } from "#shared/data/songs";
 import type { Listening } from "#shared/types/listening";
 
 const fallbackAfterMs = 3000;
 const refreshMs = 60_000;
 
-// Shown when ListenBrainz is down or slow: the hero's favorite song
+// Shown when ListenBrainz is down or slow; claims no song
 const fallback: Listening = {
   state: "last-played",
-  title: songs["do-me-nice"].title,
-  artist: songs["do-me-nice"].artist,
+  title: "Nothing yet",
+  artist: "",
 };
 
 // The footer music line; refreshes every minute while the footer is in view
