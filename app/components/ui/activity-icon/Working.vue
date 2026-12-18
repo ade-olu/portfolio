@@ -80,9 +80,11 @@ const lines = [
   .code-lines {
     animation: retype 3s infinite;
   }
+  /* Longhands: the build minifier turns a shorthand without a name into "none" */
   .code-line {
     transform-origin: left;
-    animation: 3s infinite;
+    animation-duration: 3s;
+    animation-iteration-count: infinite;
   }
   .code-line-1 {
     animation-name: type-1;
