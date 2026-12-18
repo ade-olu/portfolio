@@ -40,6 +40,11 @@ export default defineNuxtConfig({
     storageKey: "color-mode",
   },
 
+  // Server-only, set with NUXT_LISTENBRAINZ_USER
+  runtimeConfig: {
+    listenbrainzUser: "",
+  },
+
   // Fade and rise between pages (skipped under reduced motion)
   experimental: { viewTransition: true },
 
