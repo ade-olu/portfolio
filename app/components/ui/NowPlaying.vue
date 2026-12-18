@@ -1,17 +1,24 @@
 <script setup lang="ts">
 import groove1 from "~/assets/footer/disc-groove-1.svg";
 import groove2 from "~/assets/footer/disc-groove-2.svg";
-import discLabel from "~/assets/footer/disc-label.svg";
 import sheen from "~/assets/footer/disc-sheen.png";
 import spindle from "~/assets/footer/disc-spindle.svg";
 
-const { state = "loading" } = defineProps<{
+const { state = "loading", cover } = defineProps<{
   state?: "loading" | "playing" | "last-played";
   track?: string;
   cover?: string;
 }>();
 
 const discOut = computed(() => state === "playing");
+
+// A cover that fails to load leaves the orange sleeve
+const coverFailed = ref(false);
+watch(
+  () => cover,
+  () => (coverFailed.value = false),
+);
+const showCover = computed(() => Boolean(cover) && !coverFailed.value);
 </script>
 
 <template>
@@ -59,17 +66,32 @@ const discOut = computed(() => state === "playing");
         alt=""
         class="absolute inset-0 m-auto size-[104.76%] max-w-none"
       />
-      <img
-        :src="discLabel"
-        alt=""
-        class="absolute inset-0 m-auto size-[26.19%]"
-      />
+      <!-- Centre label printed with the cover, orange without one -->
+      <span
+        class="absolute inset-0 m-auto size-[38.1%] overflow-hidden rounded-full"
+        :class="{ 'bg-accent': !showCover }"
+      >
+        <img
+          v-if="showCover"
+          :src="cover"
+          alt=""
+          class="size-full object-cover"
+        />
+      </span>
       <img :src="spindle" alt="" class="absolute inset-0 m-auto size-[9.52%]" />
     </span>
+    <!-- Orange only without a cover, or it shows at the rounded corners -->
     <span
-      class="relative size-48 shrink-0 overflow-hidden rounded-4 bg-accent shadow-sleeve"
+      class="relative size-48 shrink-0 overflow-hidden rounded-4 shadow-sleeve"
+      :class="{ 'bg-accent': !showCover }"
     >
-      <img v-if="cover" :src="cover" alt="" class="size-full object-cover" />
+      <img
+        v-if="showCover"
+        :src="cover"
+        alt=""
+        class="size-full object-cover"
+        @error="coverFailed = true"
+      />
     </span>
     <div class="flex min-w-0 flex-col">
       <span class="text-label-12-caps text-on-footer-muted">

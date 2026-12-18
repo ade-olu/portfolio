@@ -8,6 +8,14 @@ const links = [
 
 const { time } = useMarylandTime();
 const year = new Date().getFullYear();
+
+const activityRow = useTemplateRef("activityRow");
+const listening = useListening(activityRow);
+const song = computed(() =>
+  listening.value
+    ? `${listening.value.title}, ${listening.value.artist}`
+    : undefined,
+);
 </script>
 
 <template>
@@ -24,10 +32,14 @@ const year = new Date().getFullYear();
       <div
         class="flex flex-col gap-32 border-t border-footer pt-32 md:flex-row md:justify-between md:pt-40"
       >
-        <!-- Live data arrives with step 7, until then they show their loading state -->
-        <div class="flex flex-col gap-24">
-          <UiNowPlaying />
-          <UiActivity />
+        <!-- The activity line gets its live data in the next step -->
+        <div ref="activityRow" class="flex flex-col gap-24">
+          <UiNowPlaying
+            :state="listening?.state"
+            :track="song"
+            :cover="listening?.cover"
+          />
+          <UiActivity :disc-out="listening?.state === 'playing'" />
         </div>
 
         <ul class="hidden flex-col items-end gap-8 md:flex">
