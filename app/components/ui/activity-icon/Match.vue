@@ -140,13 +140,36 @@ watch(
 </template>
 
 <style scoped>
-/* Figma Motion / Match, 4s: the digits flicker twice like an LED board */
+/* Figma Motion / Match, 4s: the digits flicker twice like an LED board; first they power on */
 @media (prefers-reduced-motion: no-preference) {
   .score {
-    animation: flicker 4s infinite;
+    animation:
+      power-on 600ms ease-out both,
+      flicker 4s 600ms infinite;
   }
   .flash {
     animation: flash 240ms 3;
+  }
+}
+
+@keyframes power-on {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.7;
+  }
+  40% {
+    opacity: 0.15;
+  }
+  65% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
   }
 }
 
