@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // One line; a line that doesn't fit fades out at the right edge and, while
-// active, scrolls left on a loop (music-app style)
+// active, scrolls left on a loop (music-app style). Touch screens can't hover,
+// so there it scrolls once the first time it is fully on screen.
 const { text, active = false } = defineProps<{
   text?: string;
   active?: boolean;
@@ -35,27 +36,46 @@ function scrollX() {
   );
 }
 
-function start() {
+// Infinite loops hold 2s between passes; a single pass just ends
+function run(iterations: number, delay: number) {
   if (scrolling.value || !truncated.value || prefersReducedMotion()) return;
   if (!box.value) return;
   scrolling.value = true;
   const end = `${-loopDistance.value}px`;
   const scrollMs = (loopDistance.value / pxPerSecond) * 1000;
-  const total = scrollMs + loopPauseMs;
-  // One steady speed for a copy's width, then a 2s hold where the copy looks like the start
+  const holdMs = iterations === Infinity ? loopPauseMs : 0;
+  const total = scrollMs + holdMs;
+  // One steady speed for a copy's width; at the end the copy looks like the start
   loop = box.value.animate(
     [
       { "--scroll-x": "0px" },
       { "--scroll-x": end, offset: scrollMs / total },
       { "--scroll-x": end },
     ],
-    {
-      duration: total,
-      delay: startDelayMs,
-      iterations: Infinity,
-    },
+    { duration: total, delay, iterations },
   );
+  if (iterations === Infinity) return;
+  const pass = loop;
+  pass.finished
+    .then(() => {
+      if (loop !== pass) return;
+      pass.cancel();
+      loop = undefined;
+      scrolling.value = false;
+      // A preview started during the pass
+      if (active) start();
+    })
+    .catch(() => {});
 }
+
+const start = () => run(Infinity, startDelayMs);
+
+// One pass, e.g. on a tap; does nothing while already scrolling
+function scrollOnce(delay = 0) {
+  run(1, delay);
+}
+
+defineExpose({ scrollOnce });
 
 // Eases to the nearest start instead of snapping back
 async function stop() {
@@ -93,13 +113,25 @@ watch(
 );
 
 let resize: ResizeObserver | undefined;
+let inView: IntersectionObserver | undefined;
 onMounted(() => {
   measure();
   resize = new ResizeObserver(measure);
   if (box.value) resize.observe(box.value);
+  if (!matchMedia("(hover: none)").matches || !box.value) return;
+  inView = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry?.isIntersecting) return;
+      inView?.disconnect();
+      scrollOnce(startDelayMs);
+    },
+    { threshold: 1 },
+  );
+  inView.observe(box.value);
 });
 onBeforeUnmount(() => {
   resize?.disconnect();
+  inView?.disconnect();
   loop?.cancel();
 });
 </script>

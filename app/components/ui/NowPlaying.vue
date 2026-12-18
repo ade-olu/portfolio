@@ -121,6 +121,8 @@ const scrollTitle = computed(
   () => hovered.value || focused.value || previewing.value,
 );
 
+const title = useTemplateRef("title");
+
 const badgeClass =
   "absolute inset-0 m-auto flex size-[1.25rem] items-center justify-center rounded-full bg-(--neutral-900)/60 text-on-footer backdrop-blur-[12px] transition-opacity duration-300 ease-out";
 </script>
@@ -296,10 +298,13 @@ const badgeClass =
       <span class="text-label-12-caps text-on-footer-muted">
         {{ label }}
       </span>
+      <!-- A tap on the title replays one pass -->
       <UiScrollingText
+        ref="title"
         :text="shownTrack"
         :active="scrollTitle"
         class="max-w-[17.5rem] text-label-14-semibold text-on-footer"
+        @click="title?.scrollOnce()"
       />
     </div>
   </div>
