@@ -4,22 +4,6 @@ import type { KickCounts } from "#shared/types/kicks";
 const kicksPerMinute = 60;
 const kicksPerDay = 500;
 
-async function runCommand<T>(command: (string | number)[]) {
-  const { kickStoreUrl, kickStoreToken } = useRuntimeConfig();
-  // Still the placeholder when Upstash isn't connected
-  if (!kickStoreUrl.startsWith("http"))
-    throw new Error("The kick store isn't set up");
-
-  const { result } = await $fetch<{ result: T }>(kickStoreUrl, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${kickStoreToken}` },
-    body: command,
-    timeout: 4000,
-    retry: 0,
-  });
-  return result;
-}
-
 export async function kickCounts(): Promise<KickCounts> {
   const [kicks, goals] = await runCommand<(string | null)[]>([
     "MGET",
@@ -49,8 +33,8 @@ return { redis.call("INCRBY", KEYS[1], kicks), redis.call("INCRBY", KEYS[2], goa
 
 // Tells visitors apart without storing their IP
 async function visitorId(ip: string) {
-  const { kickStoreToken } = useRuntimeConfig();
-  const bytes = new TextEncoder().encode(`${kickStoreToken}:${ip}`);
+  const { upstashToken } = useRuntimeConfig();
+  const bytes = new TextEncoder().encode(`${upstashToken}:${ip}`);
   const hash = await crypto.subtle.digest("SHA-256", bytes);
   return Array.from(new Uint8Array(hash).slice(0, 16), (byte) =>
     byte.toString(16).padStart(2, "0"),

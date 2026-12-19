@@ -44,8 +44,8 @@ export default defineNuxtConfig({
   runtimeConfig: {
     listenbrainzUser: "",
     // The Upstash integration on Vercel sets these two
-    kickStoreUrl: "{{KV_REST_API_URL}}",
-    kickStoreToken: "{{KV_REST_API_TOKEN}}",
+    upstashUrl: "{{KV_REST_API_URL}}",
+    upstashToken: "{{KV_REST_API_TOKEN}}",
   },
 
   // Fills in the {{…}} values above when the server starts
