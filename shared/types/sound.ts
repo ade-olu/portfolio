@@ -7,3 +7,7 @@ export type HoverSound =
   | "shutter"
   | "sparkle"
   | "needle";
+
+export type BallSound = "kick" | "net" | "goal" | "post";
+
+export type SoundName = HoverSound | BallSound;

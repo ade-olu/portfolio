@@ -19,7 +19,7 @@ function unlock() {
   );
 }
 
-// Navbar Sound toggle + hover sounds; off pauses a song too
+// Navbar Sound toggle + every short sound; off pauses a song too
 export function useSound() {
   const enabled = useState("sound-enabled", () => true);
   const preview = useSongPreview();
@@ -37,15 +37,15 @@ export function useSound() {
   }
 
   // Silent when off, before the first click, in a hidden tab or during a song
-  function play(name: HoverSound) {
+  function play(name: SoundName, strength = 1) {
     if (!enabled.value || !ctx) return;
     if (document.hidden || preview.playing.value) return;
     const audio = ctx;
-    if (audio.state === "running") return synth(audio, name);
+    if (audio.state === "running") return synth(audio, name, strength);
     // A phone's first tap only allows audio once the finger lifts
     if (!navigator.userActivation?.isActive) return;
     audio.resume().then(
-      () => synth(audio, name),
+      () => synth(audio, name, strength),
       () => {},
     );
   }
