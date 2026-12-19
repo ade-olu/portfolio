@@ -40,10 +40,16 @@ export default defineNuxtConfig({
     storageKey: "color-mode",
   },
 
-  // Server-only, set with NUXT_LISTENBRAINZ_USER
+  // Server-only; listenbrainzUser is set with NUXT_LISTENBRAINZ_USER
   runtimeConfig: {
     listenbrainzUser: "",
+    // The Upstash integration on Vercel sets these two
+    kickStoreUrl: "{{KV_REST_API_URL}}",
+    kickStoreToken: "{{KV_REST_API_TOKEN}}",
   },
+
+  // Fills in the {{…}} values above when the server starts
+  nitro: { experimental: { envExpansion: true } },
 
   // Fade and rise between pages (skipped under reduced motion)
   experimental: { viewTransition: true },
