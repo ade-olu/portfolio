@@ -11,6 +11,8 @@ const highestKick = 190;
 const squashMs = 90;
 const bounce = 0.6;
 const bounceInNet = 0.2;
+// Softer touches on the goal frame don't count as a hit
+const softestHit = 1;
 // The net gives this much before it stops the ball, then springs back
 const netGive = 9;
 const netSpring = 0.05;
@@ -61,6 +63,7 @@ export function createBallWorld(stage: BallStage) {
 
   const engine = Engine.create({ enableSleeping: true });
   const solid = { isStatic: true, restitution: 0.6, friction: 0.02 };
+  const frame = { ...solid, label: "frame" };
   const backTop = { x: goalX + goal.roof, y: barY };
   const backBottom = { x: goalX + goal.width - 3, y: height - 1 };
   const backSlope = {
@@ -80,7 +83,7 @@ export function createBallWorld(stage: BallStage) {
     backLength,
     goal.tube + 1,
     {
-      ...solid,
+      ...frame,
       angle: Math.atan2(backSlope.y, backSlope.x),
       restitution: 0.2,
     },
@@ -104,15 +107,15 @@ export function createBallWorld(stage: BallStage) {
     Bodies.rectangle(width + 50, height / 2, 100, height * 3, solid),
     Bodies.rectangle(width / 2, -50, width + 400, 100, solid),
     // Crossbar, roof, and the slanted tube at the back
-    Bodies.circle(goalX + goal.post / 2, barY, goal.tube + 2, solid),
+    Bodies.circle(goalX + goal.post / 2, barY, goal.tube + 2, frame),
     Bodies.rectangle(
       goalX + (goal.post / 2 + goal.roof) / 2,
       barY,
       goal.roof - goal.post / 2,
       goal.tube + 2,
-      { ...solid, restitution: 0.4 },
+      { ...frame, restitution: 0.4 },
     ),
-    Bodies.circle(backTop.x, backTop.y, goal.tube + 1, solid),
+    Bodies.circle(backTop.x, backTop.y, goal.tube + 1, frame),
     back,
     ball,
   ]);
@@ -130,6 +133,24 @@ export function createBallWorld(stage: BallStage) {
   });
 
   let scored = false;
+
+  // How hard the ball hit the goal frame in the latest step, 0 when it didn't
+  let frameHit = 0;
+  let framesSinceFrameHit = Infinity;
+  Events.on(engine, "collisionStart", ({ pairs }) => {
+    for (const { bodyA, bodyB, collision } of pairs) {
+      const other = bodyA === ball ? bodyB : bodyA;
+      // After a goal the back is a net, not a tube
+      if (other.label !== "frame" || (scored && other === back)) continue;
+      const { x, y } = collision.normal;
+      const velocity = Body.getVelocity(ball);
+      const speed = Math.abs(velocity.x * x + velocity.y * y);
+      if (speed < softestHit || framesSinceFrameHit < 8) continue;
+      frameHit = clamp(speed / power, 0, 1);
+      framesSinceFrameHit = 0;
+    }
+  });
+
   // Where the cursor holds the ball while dragging, and how fast it's moving it
   let held: Point | undefined;
   let heldSpeed = { x: 0, y: 0 };
@@ -292,6 +313,8 @@ export function createBallWorld(stage: BallStage) {
   // One 60 Hz frame, in three smaller steps so fast shots can't pass the posts.
   // True on the frame the ball goes in
   function step() {
+    frameHit = 0;
+    framesSinceFrameHit++;
     if (held) followHand(held);
     else {
       for (let i = 0; i < 3; i++) Engine.update(engine, frameMs / 3);
@@ -331,6 +354,9 @@ export function createBallWorld(stage: BallStage) {
     release,
     step,
     respawn,
+    // How fast the ball is moving compared to a full-power kick, from 0 to 1
+    strength: () => clamp(ball.speed / power, 0, 1),
+    frameHit: () => frameHit,
     netHitAt: () => net.at,
     isOffSpot: () => !scored && Math.abs(ball.position.x - stage.kickOffX) > 1,
     isStill: () => !held && ball.isSleeping && squash === 0 && net.push === 0,

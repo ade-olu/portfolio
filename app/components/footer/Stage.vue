@@ -8,6 +8,7 @@ const stage = useTemplateRef("stage");
 const ball = useTemplateRef("ball");
 const pattern = useTemplateRef("pattern");
 const { counts, addKick, addGoal } = useKicks(stage);
+const { play } = useSound();
 const {
   action,
   canReset,
@@ -22,7 +23,21 @@ const {
   onPointerMove,
   onPointerUp,
   onPointerLeave,
-} = useBallGame({ stage, ball, pattern }, { onKick: addKick, onGoal: addGoal });
+} = useBallGame(
+  { stage, ball, pattern },
+  {
+    onKick(strength) {
+      addKick();
+      play("kick", strength);
+    },
+    onGoal(strength) {
+      addGoal();
+      play("net", 0.5 + strength / 2);
+      play("goal");
+    },
+    onFrameHit: (strength) => play("post", strength),
+  },
+);
 
 const tallyLine = computed(() => `You’re ${tally.goals} for ${tally.kicks}.`);
 </script>

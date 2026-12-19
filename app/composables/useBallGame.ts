@@ -9,10 +9,17 @@ const goalMessageMs = 1500;
 // Less than this is a click on the ball, more is a drag
 const dragFromPx = 5;
 
+// Each gets how hard the ball was hit, from 0 to 1
+interface BallEvents {
+  onKick: (strength: number) => void;
+  onGoal: (strength: number) => void;
+  onFrameHit: (strength: number) => void;
+}
+
 // Runs the footer ball: loads the physics near the footer, then moves the ball after each kick
 export function useBallGame(
   elements: { stage: Target; ball: Target; pattern: Target },
-  { onKick, onGoal }: { onKick: () => void; onGoal: () => void },
+  { onKick, onGoal, onFrameHit }: BallEvents,
 ) {
   const { stage, ball, pattern } = elements;
   // What a click or drag does right now
@@ -103,6 +110,7 @@ export function useBallGame(
     for (; unplayedMs >= frameMs; unplayedMs -= frameMs) {
       lastPose = world.pose();
       if (world.step()) celebrate();
+      if (world.frameHit()) onFrameHit(world.frameHit());
     }
     const isStill = world.isStill();
     draw(isStill ? 1 : unplayedMs / frameMs);
@@ -118,7 +126,7 @@ export function useBallGame(
   function celebrate() {
     tally.goals++;
     showGoal.value = true;
-    onGoal();
+    onGoal(world?.strength() ?? 0);
     goalTimer = setTimeout(() => {
       showGoal.value = false;
       void respawn();
@@ -248,21 +256,20 @@ export function useBallGame(
 
   function countKick() {
     tally.kicks++;
-    onKick();
+    onKick(world?.strength() ?? 0);
   }
 
   function kickFrom(point: Point) {
     if (!world || !zoneAt(point)) return;
-    countKick();
-    if (prefersReducedMotion()) return kickUnseen(point);
     world.kick(point);
-    start();
+    countKick();
+    if (prefersReducedMotion()) finishUnseen();
+    else start();
   }
 
   // Reduced motion: plays the kick without showing it, then shows the ball in the net
-  function kickUnseen(point: Point) {
+  function finishUnseen() {
     if (!world) return;
-    world.kick(point);
     let isGoal = false;
     for (let i = 0; i < 900 && !world.isStill(); i++)
       isGoal = world.step() || isGoal;
