@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import ball from "~/assets/footer/ball.svg";
+import ballPattern from "~/assets/footer/ball-pattern.svg";
+import ballShading from "~/assets/footer/ball-shading.svg";
 import goalFrameMobile from "~/assets/footer/goal-frame-mobile.svg";
 import goalFrame from "~/assets/footer/goal-frame.svg";
 import netMaskMobile from "~/assets/footer/goal-net-mask-mobile.svg";
@@ -10,15 +11,25 @@ import netMobile from "~/assets/footer/goal-net-mobile.svg";
 import net from "~/assets/footer/goal-net.svg";
 
 const stage = useTemplateRef("stage");
-const { counts } = useKicks(stage);
+const ball = useTemplateRef("ball");
+const pattern = useTemplateRef("pattern");
+const { counts, addKick } = useKicks(stage);
+const { zone, onClick, onPointerMove, onPointerLeave } = useBallGame(
+  { stage, ball, pattern },
+  addKick,
+);
 </script>
 
 <template>
-  <!-- Ball and goal at rest; kicking comes with the physics step -->
+  <!-- Click near the ball to kick it; scoring comes with the goal step -->
   <div
     id="footer-game"
     ref="stage"
-    class="relative flex h-[15rem] scroll-mt-[calc(var(--spacing-80)+1px)] flex-col justify-between border-t border-footer pt-24 md:scroll-mt-[calc(var(--spacing-96)+1px)]"
+    class="relative flex h-[15rem] scroll-mt-[calc(var(--spacing-80)+1px)] flex-col justify-between border-t border-footer pt-24 select-none md:scroll-mt-[calc(var(--spacing-96)+1px)]"
+    :class="{ 'cursor-pointer': zone }"
+    @click="onClick"
+    @pointermove="onPointerMove"
+    @pointerleave="onPointerLeave"
   >
     <!-- Net sits behind the ball, the frame in front -->
     <div
@@ -79,7 +90,25 @@ const { counts } = useKicks(stage);
     </div>
 
     <div class="relative flex pl-64 md:justify-center md:pl-0">
-      <img :src="ball" alt="" class="size-48" />
+      <button
+        ref="ball"
+        type="button"
+        aria-label="Kick the ball"
+        class="group relative size-48 origin-bottom touch-manipulation rounded-full"
+      >
+        <!-- Only the patches turn, the light stays still -->
+        <span class="wobble block">
+          <span ref="pattern" class="block">
+            <img :src="ballPattern" alt="" class="size-48" draggable="false" />
+          </span>
+        </span>
+        <img
+          :src="ballShading"
+          alt=""
+          class="absolute inset-0 size-48"
+          draggable="false"
+        />
+      </button>
     </div>
 
     <img
@@ -94,3 +123,20 @@ const { counts } = useKicks(stage);
     />
   </div>
 </template>
+
+<style scoped>
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  button:hover .wobble {
+    animation: wobble 300ms ease-in-out;
+  }
+}
+
+@keyframes wobble {
+  25% {
+    rotate: -6deg;
+  }
+  75% {
+    rotate: 6deg;
+  }
+}
+</style>
