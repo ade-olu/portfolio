@@ -332,6 +332,7 @@ export function createBallWorld(stage: BallStage) {
     step,
     respawn,
     netHitAt: () => net.at,
+    isOffSpot: () => !scored && Math.abs(ball.position.x - stage.kickOffX) > 1,
     isStill: () => !held && ball.isSleeping && squash === 0 && net.push === 0,
   };
 }

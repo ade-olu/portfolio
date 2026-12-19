@@ -17,6 +17,7 @@ export function useBallGame(
   const { stage, ball, pattern } = elements;
   // What a click or drag does right now
   const action = ref<"pop" | "kick" | "throw">();
+  const canReset = ref(false);
   const netBulge = shallowRef(stillNet);
   const isPhone = ref(false);
   // This visit only, shown for a moment after a goal
@@ -39,6 +40,8 @@ export function useBallGame(
   let pressedAt: PointerEvent | undefined;
   let isDragging = false;
   let justThrew = false;
+  // Fading out on its way to another spot
+  let isLeaving = false;
   let frame = 0;
   let lastTime = 0;
   let unplayedMs = 0;
@@ -53,6 +56,8 @@ export function useBallGame(
     stop();
     endGoal();
     isDragging = false;
+    isLeaving = false;
+    canReset.value = false;
     netBulge.value = stillNet;
     isPhone.value = !matchMedia("(min-width: 48rem)").matches;
     // Measured without its moves, so this is always the kick-off spot
@@ -102,8 +107,12 @@ export function useBallGame(
     const isStill = world.isStill();
     draw(isStill ? 1 : unplayedMs / frameMs);
     updateAction();
-    if (isStill) stop();
-    else frame = requestAnimationFrame(play);
+    if (!isStill) {
+      frame = requestAnimationFrame(play);
+      return;
+    }
+    stop();
+    canReset.value = !isLeaving && world.isOffSpot();
   }
 
   function celebrate() {
@@ -121,24 +130,43 @@ export function useBallGame(
     showGoal.value = false;
   }
 
-  // Fades out of the net, then drops onto the kick-off spot
-  async function respawn() {
-    const scoredIn = world;
+  // Fades the ball out, moves it, then fades it back in
+  async function moveUnseen(move: () => void, fadeIn: Keyframe[]) {
+    const leaving = world;
+    isLeaving = true;
+    updateAction();
     await ball.value?.animate({ opacity: 0 }, 200).finished;
     // A resize already put a new ball on the spot
-    if (!world || world !== scoredIn || !ball.value) return;
-    world.respawn();
+    if (!world || world !== leaving || !ball.value) return;
+    isLeaving = false;
+    move();
     lastPose = world.pose();
     draw(1);
     updateAction();
-    ball.value.animate(
-      { transform: ["translateY(-1.5rem)", "none"], opacity: [0, 1, 1] },
-      { duration: 300, easing: "ease-in" },
+    ball.value.animate(fadeIn, { duration: 300, easing: "ease-in" });
+  }
+
+  // Back to the kick-off spot, dropping the last bit
+  function respawn() {
+    canReset.value = false;
+    return moveUnseen(
+      () => world?.respawn(),
+      [
+        { opacity: 0, transform: "translateY(-1.5rem)" },
+        { opacity: 1, offset: 0.5 },
+        { opacity: 1, transform: "none" },
+      ],
     );
+  }
+
+  function resetBall() {
+    ball.value?.focus({ preventScroll: true });
+    void respawn();
   }
 
   function start() {
     if (!world || frame || paused.value) return;
+    canReset.value = false;
     lastPose = world.pose();
     frame = requestAnimationFrame(play);
   }
@@ -158,7 +186,8 @@ export function useBallGame(
     };
   }
 
-  const zoneAt = (point: Point) => world?.kickZone(point);
+  const zoneAt = (point: Point) =>
+    isLeaving ? undefined : world?.kickZone(point);
 
   // The ball can roll away from a still cursor, so this also runs every frame
   function updateAction() {
@@ -277,10 +306,12 @@ export function useBallGame(
 
   return {
     action,
+    canReset: readonly(canReset),
     netBulge,
     isPhone,
     tally: readonly(tally),
     showGoal: readonly(showGoal),
+    resetBall,
     onClick,
     onPointerDown,
     onPointerMove,

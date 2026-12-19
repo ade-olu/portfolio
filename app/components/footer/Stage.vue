@@ -10,10 +10,12 @@ const pattern = useTemplateRef("pattern");
 const { counts, addKick, addGoal } = useKicks(stage);
 const {
   action,
+  canReset,
   netBulge,
   isPhone,
   tally,
   showGoal,
+  resetBall,
   onClick,
   onPointerDown,
   onPointerMove,
@@ -90,6 +92,23 @@ const tallyLine = computed(() => `You’re ${tally.goals} for ${tally.kicks}.`);
         />
       </button>
     </div>
+
+    <!-- Only once the ball has stopped somewhere else -->
+    <Transition
+      enter-active-class="transition-opacity duration-200"
+      enter-from-class="opacity-0"
+      leave-active-class="transition-opacity duration-200"
+      leave-to-class="opacity-0"
+    >
+      <UiPillButton
+        v-if="canReset"
+        class="absolute top-24 right-0"
+        @click.stop="resetBall"
+        @pointermove.stop="onPointerLeave"
+      >
+        Reset ball
+      </UiPillButton>
+    </Transition>
 
     <img
       :src="goalFrame"
