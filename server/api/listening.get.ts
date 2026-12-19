@@ -1,12 +1,9 @@
 import type { Listening } from "#shared/types/listening";
 
-// Shared by every visitor for 30s; null when nothing comes back
-export default defineCachedEventHandler(
-  async (): Promise<Listening | null> => {
-    const { listenbrainzUser } = useRuntimeConfig();
-    if (!listenbrainzUser) return null;
-
-    const listen = await latestListen(listenbrainzUser).catch(() => undefined);
+// Shared by every visitor for 30s; a failed lookup throws, so it isn't kept
+const currentListening = defineCachedFunction(
+  async (user: string): Promise<Listening | null> => {
+    const listen = await latestListen(user);
     if (!listen) return null;
 
     const [cover, previewId] = await Promise.all([
@@ -30,5 +27,17 @@ export default defineCachedEventHandler(
     };
   },
   // No stale answers: after a quiet hour the old song would show first
-  { name: "listening", maxAge: 30, swr: false },
+  {
+    name: "listening",
+    maxAge: 30,
+    swr: false,
+    getKey: (user: string) => user,
+  },
 );
+
+// null when ListenBrainz can't be reached, so the footer keeps what it shows
+export default defineEventHandler((): Promise<Listening | null> | null => {
+  const { listenbrainzUser } = useRuntimeConfig();
+  if (!listenbrainzUser) return null;
+  return currentListening(listenbrainzUser).catch(() => null);
+});
