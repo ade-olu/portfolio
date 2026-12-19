@@ -111,7 +111,7 @@ const tallyLine = computed(() => `You’re ${tally.goals} for ${tally.kicks}.`);
       </button>
     </div>
 
-    <!-- Only once the ball has stopped somewhere else -->
+    <!-- Only once the ball has stopped somewhere else; under the counter on phones -->
     <Transition
       enter-active-class="transition-opacity duration-200"
       enter-from-class="opacity-0"
@@ -120,7 +120,7 @@ const tallyLine = computed(() => `You’re ${tally.goals} for ${tally.kicks}.`);
     >
       <UiPillButton
         v-if="canReset"
-        class="absolute top-24 right-0"
+        class="absolute top-80 left-0 md:top-24 md:right-0 md:left-auto"
         @click.stop="resetBall"
         @pointermove.stop="onPointerLeave"
       >
