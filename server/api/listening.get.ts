@@ -27,6 +27,7 @@ const currentListening = defineCachedFunction(
       artist: listen.artist,
       cover: cover ?? undefined,
       previewId: previewId ?? undefined,
+      playedAt: listen.playedAt,
     };
   },
   // No stale answers: after a quiet hour the old song would show first

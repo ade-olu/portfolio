@@ -1,4 +1,6 @@
 interface ListenBrainzListen {
+  // In seconds; missing on the song playing now
+  listened_at?: number;
   track_metadata: {
     track_name: string;
     artist_name: string;
@@ -16,6 +18,7 @@ export interface Listen {
   artist: string;
   releaseId?: string;
   album?: string;
+  playedAt?: number;
 }
 
 const api = "https://api.listenbrainz.org/1/user";
@@ -28,7 +31,7 @@ async function firstListen(url: string) {
 }
 
 function toListen(
-  { track_metadata: track }: ListenBrainzListen,
+  { track_metadata: track, listened_at: listenedAt }: ListenBrainzListen,
   playing: boolean,
 ) {
   // MusicBrainz's credit names the main artist better than splitting the text
@@ -39,6 +42,7 @@ function toListen(
     artist: knownArtistName(credited ?? primaryArtist(track.artist_name)),
     releaseId: track.mbid_mapping?.release_mbid,
     album: track.release_name,
+    playedAt: listenedAt && listenedAt * 1000,
   };
 }
 

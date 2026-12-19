@@ -23,12 +23,16 @@ const song = computed(() =>
 );
 
 const match = useMatch(activityRow);
-// Loading until the match check answers (3s at most), then live or idle
+// Loading until the match and music checks answer (3s at most), then live or idle
 const activity = computed(() => {
   const line = match.value;
-  if (!line || !now.value) return { state: "loading" as const };
+  if (!line || !listening.value || !now.value)
+    return { state: "loading" as const };
   if (line.state === "idle")
-    return { state: "idle" as const, idle: idleActivity(now.value) };
+    return {
+      state: "idle" as const,
+      idle: idleActivity(now.value, isMusicOn(listening.value, now.value)),
+    };
   const [home, away] = line.score;
   return {
     state: "match" as const,

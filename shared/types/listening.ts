@@ -6,4 +6,6 @@ export interface Listening {
   cover?: string;
   // For /api/preview/<id>; missing when no 30s preview matched
   previewId?: string;
+  // When the last played song was heard, in ms; missing while one plays
+  playedAt?: number;
 }
