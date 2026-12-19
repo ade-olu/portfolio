@@ -17,6 +17,7 @@ const {
   showGoal,
   resetBall,
   onClick,
+  onKeydown,
   onPointerDown,
   onPointerMove,
   onPointerUp,
@@ -74,8 +75,10 @@ const tallyLine = computed(() => `You’re ${tally.goals} for ${tally.kicks}.`);
         ref="ball"
         type="button"
         aria-label="Kick the ball"
+        aria-keyshortcuts="ArrowLeft ArrowRight"
         class="group relative size-48 origin-bottom touch-manipulation rounded-full"
         :class="{ 'motion-safe:cursor-grab': action && action !== 'throw' }"
+        @keydown="onKeydown"
         @pointerdown="onPointerDown"
       >
         <!-- Only the patches turn, the light stays still -->

@@ -267,6 +267,15 @@ export function useBallGame(
     kickFrom(isKey ? world.ball.position : stagePoint(event));
   }
 
+  // Left and right arrows kick it that way; holding a key kicks once
+  function onKeydown(event: KeyboardEvent) {
+    const side = { ArrowLeft: 1, ArrowRight: -1 }[event.key];
+    if (side || event.repeat) event.preventDefault();
+    if (!side || event.repeat || !world) return;
+    const { x, y } = world.ball.position;
+    kickFrom({ x: x + side * (ballSize / 2 + 10), y: y + 4 });
+  }
+
   async function load() {
     ({ createBallWorld: createWorld } = await import("~/utils/ballWorld"));
     if (!stage.value) return;
@@ -313,6 +322,7 @@ export function useBallGame(
     showGoal: readonly(showGoal),
     resetBall,
     onClick,
+    onKeydown,
     onPointerDown,
     onPointerMove,
     onPointerUp,
