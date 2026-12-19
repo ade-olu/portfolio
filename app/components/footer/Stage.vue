@@ -9,13 +9,15 @@ const ball = useTemplateRef("ball");
 const pattern = useTemplateRef("pattern");
 const { counts, addKick, addGoal } = useKicks(stage);
 const {
-  zone,
+  action,
   netBulge,
   isPhone,
   tally,
   showGoal,
   onClick,
+  onPointerDown,
   onPointerMove,
+  onPointerUp,
   onPointerLeave,
 } = useBallGame({ stage, ball, pattern }, { onKick: addKick, onGoal: addGoal });
 
@@ -23,14 +25,16 @@ const tallyLine = computed(() => `You’re ${tally.goals} for ${tally.kicks}.`);
 </script>
 
 <template>
-  <!-- Click near the ball to kick it, into the goal if you can -->
+  <!-- Click near the ball to kick it or drag it to throw, into the goal if you can -->
   <div
     id="footer-game"
     ref="stage"
     class="relative flex h-[15rem] scroll-mt-[calc(var(--spacing-80)+1px)] flex-col justify-between border-t border-footer pt-24 select-none md:scroll-mt-[calc(var(--spacing-96)+1px)]"
-    :class="{ 'cursor-pointer': zone }"
+    :class="action === 'throw' ? 'cursor-grabbing' : action && 'cursor-pointer'"
     @click="onClick"
     @pointermove="onPointerMove"
+    @pointerup="onPointerUp"
+    @pointercancel="onPointerUp"
     @pointerleave="onPointerLeave"
   >
     <!-- Net sits behind the ball, the frame in front -->
@@ -69,6 +73,8 @@ const tallyLine = computed(() => `You’re ${tally.goals} for ${tally.kicks}.`);
         type="button"
         aria-label="Kick the ball"
         class="group relative size-48 origin-bottom touch-manipulation rounded-full"
+        :class="{ 'motion-safe:cursor-grab': action && action !== 'throw' }"
+        @pointerdown="onPointerDown"
       >
         <!-- Only the patches turn, the light stays still -->
         <span class="wobble block">

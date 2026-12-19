@@ -130,6 +130,9 @@ export function createBallWorld(stage: BallStage) {
   });
 
   let scored = false;
+  // Where the cursor holds the ball while dragging, and how fast it's moving it
+  let held: Point | undefined;
+  let heldSpeed = { x: 0, y: 0 };
   let net: NetBulge = { push: 0, at: 0.5 };
   let netSpeed = 0;
   let framesSinceHit = Infinity;
@@ -181,9 +184,10 @@ export function createBallWorld(stage: BallStage) {
     net = { push: settled ? 0 : push, at: net.at };
   }
 
-  // Back on the kick-off spot after a goal
+  // Back on the kick-off spot
   function respawn() {
     scored = false;
+    held = undefined;
     squash = 0;
     ball.restitution = bounce;
     loosenNet(0);
@@ -240,6 +244,41 @@ export function createBallWorld(stage: BallStage) {
     return true;
   }
 
+  // Starts or moves a drag, only as far as the front post: goals have to be thrown
+  function hold({ x, y }: Point) {
+    if (!held) heldSpeed = { x: 0, y: 0 };
+    held = {
+      x: clamp(x, radius, goalX - radius - goal.tube),
+      y: clamp(y, radius, height - radius),
+    };
+    Sleeping.set(ball, false);
+  }
+
+  function followHand({ x, y }: Point) {
+    const { position } = ball;
+    const move = { x: (x - position.x) / 2, y: (y - position.y) / 2 };
+    heldSpeed = {
+      x: (heldSpeed.x + move.x) / 2,
+      y: (heldSpeed.y + move.y) / 2,
+    };
+    Body.setPosition(ball, { x: position.x + move.x, y: position.y + move.y });
+    Body.setVelocity(ball, { x: 0, y: 0 });
+    Body.setAngularVelocity(ball, 0);
+  }
+
+  // Lets go with the speed of the hand. False when the ball wasn't held
+  function release() {
+    if (!held) return false;
+    held = undefined;
+    const speed = Math.hypot(heldSpeed.x, heldSpeed.y);
+    const slowDown = Math.min(1, (power * 1.15) / Math.max(speed, 1));
+    const velocity = { x: heldSpeed.x * slowDown, y: heldSpeed.y * slowDown };
+    firstLanding = true;
+    Body.setVelocity(ball, velocity);
+    Body.setAngularVelocity(ball, (velocity.x / radius) * 0.25);
+    return true;
+  }
+
   function rollOnFloor() {
     const { x, y } = ball.velocity;
     // Grass slows the roll until it stops
@@ -253,12 +292,15 @@ export function createBallWorld(stage: BallStage) {
   // One 60 Hz frame, in three smaller steps so fast shots can't pass the posts.
   // True on the frame the ball goes in
   function step() {
-    for (let i = 0; i < 3; i++) Engine.update(engine, frameMs / 3);
-    if (onFloor()) rollOnFloor();
-    // Faster spins would make the patches flicker
-    Body.setAngularVelocity(ball, clamp(ball.angularVelocity, -0.3, 0.3));
+    if (held) followHand(held);
+    else {
+      for (let i = 0; i < 3; i++) Engine.update(engine, frameMs / 3);
+      if (onFloor()) rollOnFloor();
+      // Faster spins would make the patches flicker
+      Body.setAngularVelocity(ball, clamp(ball.angularVelocity, -0.3, 0.3));
+    }
     squash = Math.max(0, squash - frameMs / squashMs);
-    const isGoal = !scored && isInGoal();
+    const isGoal = !scored && !held && isInGoal();
     if (isGoal) {
       scored = true;
       ball.restitution = bounceInNet;
@@ -283,9 +325,13 @@ export function createBallWorld(stage: BallStage) {
     pose,
     kick,
     kickZone,
+    isOnBall: ({ x, y }: Point) =>
+      Math.hypot(x - ball.position.x, y - ball.position.y) <= radius,
+    hold,
+    release,
     step,
     respawn,
     netHitAt: () => net.at,
-    isStill: () => ball.isSleeping && squash === 0 && net.push === 0,
+    isStill: () => !held && ball.isSleeping && squash === 0 && net.push === 0,
   };
 }

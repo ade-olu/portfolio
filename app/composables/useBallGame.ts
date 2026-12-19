@@ -1,11 +1,13 @@
 import type { Ref } from "vue";
-import type { createBallWorld } from "~/utils/ballWorld";
+import type { createBallWorld, Point } from "~/utils/ballWorld";
 
 type Target = Readonly<Ref<HTMLElement | null>>;
 
 const ballSize = 48;
 const frameMs = 1000 / 60;
 const goalMessageMs = 1500;
+// Less than this is a click on the ball, more is a drag
+const dragFromPx = 5;
 
 // Runs the footer ball: loads the physics near the footer, then moves the ball after each kick
 export function useBallGame(
@@ -13,14 +15,16 @@ export function useBallGame(
   { onKick, onGoal }: { onKick: () => void; onGoal: () => void },
 ) {
   const { stage, ball, pattern } = elements;
-  const zone = ref<"pop" | "kick">();
+  // What a click or drag does right now
+  const action = ref<"pop" | "kick" | "throw">();
   const netBulge = shallowRef(stillNet);
   const isPhone = ref(false);
   // This visit only, shown for a moment after a goal
   const tally = reactive({ kicks: 0, goals: 0 });
   const showGoal = ref(false);
+  const labels = { pop: "Pop", kick: "Kick", throw: "Throw" };
   const label = useCursorLabel(() => ({
-    text: zone.value === "pop" ? "Pop" : "Kick",
+    text: labels[action.value ?? "kick"],
     surface: "footer",
   }));
   const paused = useOffscreenPause(stage);
@@ -31,6 +35,10 @@ export function useBallGame(
   // Screen pixels per Figma pixel, for browsers with a larger base font
   let scale = 1;
   let pointer: PointerEvent | undefined;
+  // Where the mouse went down on the ball
+  let pressedAt: PointerEvent | undefined;
+  let isDragging = false;
+  let justThrew = false;
   let frame = 0;
   let lastTime = 0;
   let unplayedMs = 0;
@@ -44,6 +52,7 @@ export function useBallGame(
     if (!createWorld || !stage.value || !ball.value) return;
     stop();
     endGoal();
+    isDragging = false;
     netBulge.value = stillNet;
     isPhone.value = !matchMedia("(min-width: 48rem)").matches;
     // Measured without its moves, so this is always the kick-off spot
@@ -92,7 +101,7 @@ export function useBallGame(
     }
     const isStill = world.isStill();
     draw(isStill ? 1 : unplayedMs / frameMs);
-    updateZone();
+    updateAction();
     if (isStill) stop();
     else frame = requestAnimationFrame(play);
   }
@@ -121,7 +130,7 @@ export function useBallGame(
     world.respawn();
     lastPose = world.pose();
     draw(1);
-    updateZone();
+    updateAction();
     ball.value.animate(
       { transform: ["translateY(-1.5rem)", "none"], opacity: [0, 1, 1] },
       { duration: 300, easing: "ease-in" },
@@ -149,34 +158,84 @@ export function useBallGame(
     };
   }
 
+  const zoneAt = (point: Point) => world?.kickZone(point);
+
   // The ball can roll away from a still cursor, so this also runs every frame
-  function updateZone() {
-    zone.value = pointer && world?.kickZone(stagePoint(pointer));
-    if (pointer && zone.value) label.move(pointer);
+  function updateAction() {
+    if (isDragging) action.value = "throw";
+    else action.value = pointer && zoneAt(stagePoint(pointer));
+    if (pointer && action.value) label.move(pointer);
     else label.hide();
+  }
+
+  // Touch keeps tap to kick, so the page still scrolls
+  function onPointerDown(event: PointerEvent) {
+    justThrew = false;
+    pressedAt = undefined;
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    const point = stagePoint(event);
+    if (prefersReducedMotion() || !world?.isOnBall(point) || !zoneAt(point))
+      return;
+    pressedAt = event;
   }
 
   function onPointerMove(event: PointerEvent) {
     if (event.pointerType !== "mouse") return;
     pointer = event;
-    updateZone();
+    if (pressedAt && !isDragging) {
+      const moved = Math.hypot(
+        event.clientX - pressedAt.clientX,
+        event.clientY - pressedAt.clientY,
+      );
+      if (moved > dragFromPx) {
+        isDragging = true;
+        // Keeps the drag going outside the stage
+        stage.value?.setPointerCapture(event.pointerId);
+      }
+    }
+    if (isDragging) {
+      world?.hold(stagePoint(event));
+      start();
+    }
+    updateAction();
+  }
+
+  function onPointerUp() {
+    pressedAt = undefined;
+    if (!isDragging) return;
+    isDragging = false;
+    // The browser still sends a click after this
+    justThrew = true;
+    if (world?.release()) countKick();
+    updateAction();
   }
 
   function onPointerLeave() {
     pointer = undefined;
-    updateZone();
+    updateAction();
   }
 
-  function onClick(event: MouseEvent) {
-    if (!world) return;
-    // Enter and Space click without a position: pop it up
-    const point = event.detail === 0 ? world.ball.position : stagePoint(event);
-    if (!world.kickZone(point)) return;
+  function countKick() {
     tally.kicks++;
     onKick();
+  }
+
+  function kickFrom(point: Point) {
+    if (!world || !zoneAt(point)) return;
+    countKick();
     if (prefersReducedMotion()) return;
     world.kick(point);
     start();
+  }
+
+  function onClick(event: MouseEvent) {
+    if (!world || justThrew) {
+      justThrew = false;
+      return;
+    }
+    // Enter and Space click without a position: pop it up
+    const isKey = event.detail === 0;
+    kickFrom(isKey ? world.ball.position : stagePoint(event));
   }
 
   async function load() {
@@ -217,13 +276,15 @@ export function useBallGame(
   });
 
   return {
-    zone,
+    action,
     netBulge,
     isPhone,
     tally: readonly(tally),
     showGoal: readonly(showGoal),
     onClick,
+    onPointerDown,
     onPointerMove,
+    onPointerUp,
     onPointerLeave,
   };
 }
