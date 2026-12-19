@@ -1,4 +1,5 @@
 import Matter from "matter-js";
+import { goalShapes, type NetBulge } from "./goalShape";
 
 const { Bodies, Body, Composite, Engine, Events, Sleeping } = Matter;
 
@@ -8,6 +9,12 @@ const frameMs = 1000 / 60;
 const gravity = 0.278;
 const highestKick = 190;
 const squashMs = 90;
+const bounce = 0.6;
+const bounceInNet = 0.2;
+// The net gives this much before it stops the ball, then springs back
+const netGive = 9;
+const netSpring = 0.05;
+const netDamping = 0.06;
 
 export interface Point {
   x: number;
@@ -26,14 +33,14 @@ const desktop = {
   zone: 72,
   popHeight: [96, 120],
   popDrift: 1.4,
-  goal: { width: 96, height: 108, post: 6, tube: 3, roof: 40 },
+  goal: goalShapes.desktop,
 } as const;
 
 const phone = {
   zone: 56,
   popHeight: [80, 100],
   popDrift: 0.8,
-  goal: { width: 80, height: 90, post: 4, tube: 2, roof: 34 },
+  goal: goalShapes.phone,
 } as const;
 
 const random = (min: number, max: number) => min + Math.random() * (max - min);
@@ -61,8 +68,26 @@ export function createBallWorld(stage: BallStage) {
     y: backBottom.y - backTop.y,
   };
 
+  const backLength = Math.hypot(backSlope.x, backSlope.y);
+  const outward = { x: backSlope.y / backLength, y: -backSlope.x / backLength };
+  const backMiddle = {
+    x: (backTop.x + backBottom.x) / 2,
+    y: (backTop.y + backBottom.y) / 2,
+  };
+  const back = Bodies.rectangle(
+    backMiddle.x,
+    backMiddle.y,
+    backLength,
+    goal.tube + 1,
+    {
+      ...solid,
+      angle: Math.atan2(backSlope.y, backSlope.x),
+      restitution: 0.2,
+    },
+  );
+
   const ball = Bodies.circle(stage.kickOffX, height - radius, radius, {
-    restitution: 0.6,
+    restitution: bounce,
     friction: 0.03,
     frictionAir: 0.004,
     density: 0.002,
@@ -88,17 +113,7 @@ export function createBallWorld(stage: BallStage) {
       { ...solid, restitution: 0.4 },
     ),
     Bodies.circle(backTop.x, backTop.y, goal.tube + 1, solid),
-    Bodies.rectangle(
-      (backTop.x + backBottom.x) / 2,
-      (backTop.y + backBottom.y) / 2,
-      Math.hypot(backSlope.x, backSlope.y),
-      goal.tube + 1,
-      {
-        ...solid,
-        angle: Math.atan2(backSlope.y, backSlope.x),
-        restitution: 0.2,
-      },
-    ),
+    back,
     ball,
   ]);
 
@@ -114,8 +129,73 @@ export function createBallWorld(stage: BallStage) {
     firstLanding = false;
   });
 
-  // "pop" on the middle of the ball, "kick" around it, nothing farther out
+  let scored = false;
+  let net: NetBulge = { push: 0, at: 0.5 };
+  let netSpeed = 0;
+  let framesSinceHit = Infinity;
+
+  // Past the front post, under the bar and in front of the back net
+  function isInGoal() {
+    const { x, y } = ball.position;
+    const at = (y - barY) / backSlope.y;
+    return (
+      x > goalX + goal.post / 2 + radius / 4 &&
+      y - radius * 0.6 > barY &&
+      x < backTop.x + backSlope.x * at
+    );
+  }
+
+  // From outside the back is a solid tube, from inside it's a net that gives
+  function loosenNet(give: number) {
+    Body.setPosition(back, {
+      x: backMiddle.x + outward.x * give,
+      y: backMiddle.y + outward.y * give,
+    });
+  }
+
+  function catchBall() {
+    const { position, velocity } = ball;
+    // The mesh holds on to a ball that comes back off the net
+    if (velocity.x < 0)
+      Body.setVelocity(ball, { x: velocity.x * 0.92, y: velocity.y });
+    const fromTop = { x: position.x - backTop.x, y: position.y - backTop.y };
+    const gap = -(fromTop.x * outward.x + fromTop.y * outward.y) - radius;
+    const speed = velocity.x * outward.x + velocity.y * outward.y;
+    if (speed < 0.4 || gap > Math.max(2, speed)) return;
+    if (framesSinceHit > 15) {
+      const at =
+        (fromTop.x * backSlope.x + fromTop.y * backSlope.y) / backLength ** 2;
+      net.at = clamp(at, 0.15, 0.85);
+      netSpeed += clamp(speed * 8, 10, 40) * Math.sqrt(netSpring);
+      framesSinceHit = 0;
+    }
+    Body.setVelocity(ball, { x: velocity.x * 0.8, y: velocity.y * 0.9 });
+  }
+
+  function swingNet() {
+    framesSinceHit++;
+    netSpeed -= netSpring * net.push + netDamping * netSpeed;
+    const push = net.push + netSpeed;
+    const settled = Math.abs(push) < 0.05 && Math.abs(netSpeed) < 0.02;
+    if (settled) netSpeed = 0;
+    net = { push: settled ? 0 : push, at: net.at };
+  }
+
+  // Back on the kick-off spot after a goal
+  function respawn() {
+    scored = false;
+    squash = 0;
+    ball.restitution = bounce;
+    loosenNet(0);
+    Body.setPosition(ball, { x: stage.kickOffX, y: height - radius });
+    Body.setVelocity(ball, { x: 0, y: 0 });
+    Body.setAngularVelocity(ball, 0);
+    Sleeping.set(ball, true);
+  }
+
+  // "pop" on the middle of the ball, "kick" around it, nothing farther out or after a goal
   function kickZone({ x, y }: Point) {
+    if (scored) return;
     const dx = x - ball.position.x;
     const distance = Math.hypot(dx, y - ball.position.y);
     if (distance > radius + zone) return;
@@ -170,13 +250,23 @@ export function createBallWorld(stage: BallStage) {
     Body.setAngularVelocity(ball, ball.angularVelocity + skid * 0.08);
   }
 
-  // One 60 Hz frame, in three smaller steps so fast shots can't pass the posts
+  // One 60 Hz frame, in three smaller steps so fast shots can't pass the posts.
+  // True on the frame the ball goes in
   function step() {
     for (let i = 0; i < 3; i++) Engine.update(engine, frameMs / 3);
     if (onFloor()) rollOnFloor();
     // Faster spins would make the patches flicker
     Body.setAngularVelocity(ball, clamp(ball.angularVelocity, -0.3, 0.3));
     squash = Math.max(0, squash - frameMs / squashMs);
+    const isGoal = !scored && isInGoal();
+    if (isGoal) {
+      scored = true;
+      ball.restitution = bounceInNet;
+      loosenNet(netGive);
+    }
+    if (scored) catchBall();
+    swingNet();
+    return isGoal;
   }
 
   // What gets drawn; the squash is 5% at its flattest
@@ -185,6 +275,7 @@ export function createBallWorld(stage: BallStage) {
     y: ball.position.y,
     angle: ball.angle,
     squash: Math.sin(squash * Math.PI) * 0.05,
+    netPush: net.push,
   });
 
   return {
@@ -193,6 +284,8 @@ export function createBallWorld(stage: BallStage) {
     kick,
     kickZone,
     step,
-    isStill: () => ball.isSleeping && squash === 0,
+    respawn,
+    netHitAt: () => net.at,
+    isStill: () => ball.isSleeping && squash === 0 && net.push === 0,
   };
 }

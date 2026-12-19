@@ -5,14 +5,20 @@ type Target = Readonly<Ref<HTMLElement | null>>;
 
 const ballSize = 48;
 const frameMs = 1000 / 60;
+const goalMessageMs = 1500;
 
 // Runs the footer ball: loads the physics near the footer, then moves the ball after each kick
 export function useBallGame(
   elements: { stage: Target; ball: Target; pattern: Target },
-  onKick: () => void,
+  { onKick, onGoal }: { onKick: () => void; onGoal: () => void },
 ) {
   const { stage, ball, pattern } = elements;
   const zone = ref<"pop" | "kick">();
+  const netBulge = shallowRef(stillNet);
+  const isPhone = ref(false);
+  // This visit only, shown for a moment after a goal
+  const tally = reactive({ kicks: 0, goals: 0 });
+  const showGoal = ref(false);
   const label = useCursorLabel(() => ({
     text: zone.value === "pop" ? "Pop" : "Kick",
     surface: "footer",
@@ -30,12 +36,16 @@ export function useBallGame(
   let unplayedMs = 0;
   // The ball before the latest physics step
   let lastPose: ReturnType<ReturnType<typeof createBallWorld>["pose"]>;
+  let goalTimer: ReturnType<typeof setTimeout> | undefined;
   let nearby: IntersectionObserver | undefined;
   let resize: ResizeObserver | undefined;
 
   function buildWorld() {
     if (!createWorld || !stage.value || !ball.value) return;
     stop();
+    endGoal();
+    netBulge.value = stillNet;
+    isPhone.value = !matchMedia("(min-width: 48rem)").matches;
     // Measured without its moves, so this is always the kick-off spot
     ball.value.removeAttribute("style");
     pattern.value?.removeAttribute("style");
@@ -50,7 +60,7 @@ export function useBallGame(
       width: stageBox.width / scale,
       height: stageBox.height / scale,
       kickOffX: kickOff.x,
-      phone: !matchMedia("(min-width: 48rem)").matches,
+      phone: isPhone.value,
     });
   }
 
@@ -66,6 +76,9 @@ export function useBallGame(
     ball.value.style.translate = `${x}px ${y}px`;
     ball.value.style.scale = `${1 + squash} ${1 - squash}`;
     pattern.value.style.rotate = `${between("angle")}rad`;
+    const push = between("netPush");
+    if (push !== netBulge.value.push)
+      netBulge.value = { push, at: world.netHitAt() };
   }
 
   function play(time: number) {
@@ -75,13 +88,44 @@ export function useBallGame(
     lastTime = time;
     for (; unplayedMs >= frameMs; unplayedMs -= frameMs) {
       lastPose = world.pose();
-      world.step();
+      if (world.step()) celebrate();
     }
     const isStill = world.isStill();
     draw(isStill ? 1 : unplayedMs / frameMs);
     updateZone();
     if (isStill) stop();
     else frame = requestAnimationFrame(play);
+  }
+
+  function celebrate() {
+    tally.goals++;
+    showGoal.value = true;
+    onGoal();
+    goalTimer = setTimeout(() => {
+      showGoal.value = false;
+      void respawn();
+    }, goalMessageMs);
+  }
+
+  function endGoal() {
+    clearTimeout(goalTimer);
+    showGoal.value = false;
+  }
+
+  // Fades out of the net, then drops onto the kick-off spot
+  async function respawn() {
+    const scoredIn = world;
+    await ball.value?.animate({ opacity: 0 }, 200).finished;
+    // A resize already put a new ball on the spot
+    if (!world || world !== scoredIn || !ball.value) return;
+    world.respawn();
+    lastPose = world.pose();
+    draw(1);
+    updateZone();
+    ball.value.animate(
+      { transform: ["translateY(-1.5rem)", "none"], opacity: [0, 1, 1] },
+      { duration: 300, easing: "ease-in" },
+    );
   }
 
   function start() {
@@ -128,6 +172,7 @@ export function useBallGame(
     // Enter and Space click without a position: pop it up
     const point = event.detail === 0 ? world.ball.position : stagePoint(event);
     if (!world.kickZone(point)) return;
+    tally.kicks++;
     onKick();
     if (prefersReducedMotion()) return;
     world.kick(point);
@@ -166,9 +211,19 @@ export function useBallGame(
 
   onBeforeUnmount(() => {
     stop();
+    endGoal();
     nearby?.disconnect();
     resize?.disconnect();
   });
 
-  return { zone, onClick, onPointerMove, onPointerLeave };
+  return {
+    zone,
+    netBulge,
+    isPhone,
+    tally: readonly(tally),
+    showGoal: readonly(showGoal),
+    onClick,
+    onPointerMove,
+    onPointerLeave,
+  };
 }
