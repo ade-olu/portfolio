@@ -149,13 +149,15 @@ export function useBallGame(
   // Back to the kick-off spot, dropping the last bit
   function respawn() {
     canReset.value = false;
+    const opacity = [{ opacity: 0 }, { opacity: 1, offset: 0.5 }];
+    const drop = [
+      { opacity: 0, transform: "translateY(-1.5rem)" },
+      { opacity: 1, offset: 0.5 },
+      { opacity: 1, transform: "none" },
+    ];
     return moveUnseen(
       () => world?.respawn(),
-      [
-        { opacity: 0, transform: "translateY(-1.5rem)" },
-        { opacity: 1, offset: 0.5 },
-        { opacity: 1, transform: "none" },
-      ],
+      prefersReducedMotion() ? opacity : drop,
     );
   }
 
@@ -252,9 +254,22 @@ export function useBallGame(
   function kickFrom(point: Point) {
     if (!world || !zoneAt(point)) return;
     countKick();
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion()) return kickUnseen(point);
     world.kick(point);
     start();
+  }
+
+  // Reduced motion: plays the kick without showing it, then shows the ball in the net
+  function kickUnseen(point: Point) {
+    if (!world) return;
+    world.kick(point);
+    let isGoal = false;
+    for (let i = 0; i < 900 && !world.isStill(); i++)
+      isGoal = world.step() || isGoal;
+    if (!isGoal) return world.respawn();
+    celebrate();
+    const inNet = [{ opacity: 0 }, { opacity: 1 }];
+    void moveUnseen(() => {}, inNet);
   }
 
   function onClick(event: MouseEvent) {
