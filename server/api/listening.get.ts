@@ -1,5 +1,8 @@
 import type { Listening } from "#shared/types/listening";
 
+// The footer gives up after 3s
+const answerWithinMs = 2500;
+
 // Shared by every visitor for 30s; a failed lookup throws, so it isn't kept
 const currentListening = defineCachedFunction(
   async (user: string): Promise<Listening | null> => {
@@ -35,9 +38,20 @@ const currentListening = defineCachedFunction(
   },
 );
 
-// null when ListenBrainz can't be reached, so the footer keeps what it shows
-export default defineEventHandler((): Promise<Listening | null> | null => {
+const wait = (ms: number) =>
+  new Promise<null>((resolve) => setTimeout(() => resolve(null), ms));
+
+// The saved song when ListenBrainz is down or slow, null when that fails too
+export default defineEventHandler(async (event): Promise<Listening | null> => {
   const { listenbrainzUser } = useRuntimeConfig();
   if (!listenbrainzUser) return null;
-  return currentListening(listenbrainzUser).catch(() => null);
+
+  const lookup = currentListening(listenbrainzUser).catch(() => null);
+  // A slow lookup still finishes, so its song is ready for the next visitor
+  event.waitUntil(
+    lookup.then((song) => song && saveSong(song)).catch(() => {}),
+  );
+
+  const song = await Promise.race([lookup, wait(answerWithinMs)]);
+  return song ?? savedSong().catch(() => null);
 });
