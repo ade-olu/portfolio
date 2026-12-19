@@ -8,12 +8,16 @@ import netMeshMobile from "~/assets/footer/goal-net-mesh-mobile.svg";
 import netMesh from "~/assets/footer/goal-net-mesh.svg";
 import netMobile from "~/assets/footer/goal-net-mobile.svg";
 import net from "~/assets/footer/goal-net.svg";
+
+const stage = useTemplateRef("stage");
+const { counts } = useKicks(stage);
 </script>
 
 <template>
   <!-- Ball and goal at rest; kicking comes with the physics step -->
   <div
     id="footer-game"
+    ref="stage"
     class="relative flex h-[15rem] scroll-mt-[calc(var(--spacing-80)+1px)] flex-col justify-between border-t border-footer pt-24 md:scroll-mt-[calc(var(--spacing-96)+1px)]"
   >
     <!-- Net sits behind the ball, the frame in front -->
@@ -67,7 +71,10 @@ import net from "~/assets/footer/goal-net.svg";
     <div class="relative">
       <p class="text-label-14-semibold text-on-footer">Take a shot</p>
       <p class="text-label-14-medium text-on-footer-muted">
-        0 goals from 0 kicks. Barça would be proud.
+        <UiRollingNumber :value="counts.goals" />
+        {{ counts.goals === 1 ? "goal" : "goals" }} from
+        <UiRollingNumber :value="counts.kicks" />
+        {{ counts.kicks === 1 ? "kick" : "kicks" }}. Barça would be proud.
       </p>
     </div>
 
