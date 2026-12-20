@@ -108,7 +108,9 @@ const swing = computed(() => ({
                 <circle cx="40" cy="40" r="21.6" fill="var(--neutral-25)" />
                 <circle cx="40" cy="40" r="11.2" fill="var(--orange-500)" />
               </svg>
-              <span class="label text-label-14-semibold">
+              <span
+                class="label text-label-12-semibold min-[33rem]:text-label-14-semibold"
+              >
                 {{ target.label }}
               </span>
             </NuxtLink>
@@ -263,11 +265,12 @@ const swing = computed(() => ({
   text-transform: uppercase;
 }
 
-/* Small phones: tighter labels so they stay between the posts */
-@media (width < 24.5rem) {
+@media (width < 33rem) {
   .target .label {
-    padding-inline: var(--spacing-4);
+    padding-block: var(--spacing-4);
   }
+}
+@media (width < 24.5rem) {
   .disc {
     margin-bottom: var(--spacing-8);
   }
