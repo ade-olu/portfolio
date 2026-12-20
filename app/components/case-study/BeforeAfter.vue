@@ -12,7 +12,7 @@ const sides = computed(() => [
     screen: pair.before,
     tone: "text-tertiary dark:text-secondary",
   },
-  { label: "After", screen: pair.after, tone: "text-accent" },
+  { label: "After", screen: pair.after, tone: "text-accent-on-subtle" },
 ]);
 </script>
 

@@ -53,6 +53,7 @@
   --text-color-inverse: var(--color-text-inverse);
   --text-color-inverse-muted: var(--color-text-inverse-muted);
   --text-color-accent: var(--color-text-accent);
+  --text-color-accent-on-subtle: var(--color-text-accent-on-subtle);
   --text-color-on-accent: var(--color-text-on-accent);
   --text-color-on-footer: var(--color-text-on-footer);
   --text-color-on-footer-muted: var(--color-text-on-footer-muted);
