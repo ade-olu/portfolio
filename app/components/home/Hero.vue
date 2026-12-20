@@ -20,7 +20,7 @@ const { time } = useMarylandTime();
       </div>
 
       <h1
-        class="text-display-50 text-primary min-[26.25rem]:text-display-64 md:text-display-120 lg:text-display-88 min-[90rem]:text-display-120"
+        class="text-display-50 text-primary xs:whitespace-nowrap min-[26.25rem]:text-display-64 md:text-display-120 lg:text-display-88 min-[90rem]:text-display-120"
       >
         A designer<br />
         fluent in <span class="text-accent">code</span>.
