@@ -1,13 +1,14 @@
 <script setup lang="ts">
-const { enabled, toggle } = useSound();
+const { isOn, toggle } = useSound();
 </script>
 
 <template>
   <UiIconButton
-    :icon="enabled ? 'sound' : 'sound-off'"
+    data-sound-toggle
+    :icon="isOn ? 'sound' : 'sound-off'"
     label="Sounds"
-    :tip="enabled ? 'Turn sounds off' : 'Turn sounds on'"
-    :aria-pressed="enabled"
+    :tip="isOn ? 'Turn sounds off' : 'Turn sounds on'"
+    :aria-pressed="isOn"
     @click="toggle"
   />
 </template>

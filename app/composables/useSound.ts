@@ -1,38 +1,58 @@
 const storageKey = "sound";
+const unlockEvents = ["pointerdown", "click", "keydown"] as const;
 let ctx: AudioContext | undefined;
+// True once the browser lets audio play
+const started = ref(false);
 
-// Browsers block audio until a click, tap or key, so the first one starts it
-function unlock() {
-  if (!ctx) {
-    try {
-      ctx = new AudioContext();
-    } catch {
-      return;
-    }
+function onStateChange() {
+  if (ctx?.state !== "running") return;
+  started.value = true;
+  for (const name of unlockEvents) document.removeEventListener(name, unlock);
+}
+
+// Starts right away where the browser allows it, else waits for unlock
+function createContext() {
+  if (ctx) return;
+  try {
+    ctx = new AudioContext();
+    ctx.addEventListener("statechange", onStateChange);
+  } catch {
+    // No Web Audio, so no sounds
   }
-  ctx.resume().then(
-    () => {
-      document.removeEventListener("pointerdown", unlock);
-      document.removeEventListener("keydown", unlock);
-    },
-    () => {},
-  );
+}
+
+function start() {
+  createContext();
+  ctx?.resume().then(onStateChange, () => {});
+}
+
+// Most browsers block audio until a click, tap or key; a hover doesn't count
+function unlock(e: Event) {
+  // The Sound toggle starts it itself, or its first click would turn sounds off
+  if (e.target instanceof Element && e.target.closest("[data-sound-toggle]"))
+    return;
+  start();
 }
 
 // Navbar Sound toggle + every short sound; off pauses a song too
 export function useSound() {
   const enabled = useState("sound-enabled", () => true);
   const preview = useSongPreview();
+  // Shows as off until the browser lets sounds play
+  const isOn = computed(() => enabled.value && started.value);
 
   onMounted(() => {
     enabled.value = localStorage.getItem(storageKey) !== "off";
-    document.addEventListener("pointerdown", unlock, { passive: true });
-    document.addEventListener("keydown", unlock);
+    if (started.value) return;
+    for (const name of unlockEvents)
+      document.addEventListener(name, unlock, { passive: true });
+    createContext();
   });
 
   function toggle() {
-    enabled.value = !enabled.value;
-    if (!enabled.value) preview.pause();
+    enabled.value = !isOn.value;
+    if (enabled.value) start();
+    else preview.pause();
     localStorage.setItem(storageKey, enabled.value ? "on" : "off");
   }
 
@@ -50,5 +70,5 @@ export function useSound() {
     );
   }
 
-  return { enabled: readonly(enabled), toggle, play };
+  return { isOn, toggle, play };
 }
