@@ -18,7 +18,7 @@ const metaGrid = { 4: "md:grid-cols-4", 5: "md:grid-cols-3 xl:grid-cols-5" };
   >
     <NuxtLink
       :to="`/#${back}`"
-      class="self-start text-label-14-medium text-secondary transition-colors duration-200 hover:text-primary"
+      class="-my-12 self-start py-12 text-label-14-medium text-secondary transition-colors duration-200 hover:text-primary"
     >
       Back to {{ back }}
     </NuxtLink>
