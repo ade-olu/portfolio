@@ -188,7 +188,6 @@
   --orange-400: #ff7a5c;
   --orange-500: #fd5531;
   --orange-600: #e0401e;
-  --orange-700: #c23415;
   --orange-950: #2a1209;
 
   /* Status and tooltip tints */
@@ -255,7 +254,6 @@
   --color-text-inverse: var(--neutral-25);
   --color-text-inverse-muted: var(--neutral-400);
   --color-text-accent: var(--orange-600);
-  --color-text-accent-on-subtle: var(--orange-700);
   --color-text-on-accent: var(--neutral-950);
   --color-text-on-footer: var(--neutral-25);
   --color-text-on-footer-muted: var(--neutral-300);
@@ -289,7 +287,6 @@
   --color-text-inverse: var(--neutral-950);
   --color-text-inverse-muted: var(--neutral-500);
   --color-text-accent: var(--orange-400);
-  --color-text-accent-on-subtle: var(--orange-400);
   --color-text-on-footer: var(--neutral-50);
   --color-text-on-footer-muted: var(--neutral-400);
 
