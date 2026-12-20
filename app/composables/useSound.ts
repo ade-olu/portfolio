@@ -1,6 +1,7 @@
 const storageKey = "sound";
 const unlockEvents = ["pointerdown", "click", "keydown"] as const;
 let ctx: AudioContext | undefined;
+let stopCheer: (() => void) | undefined;
 // True once the browser lets audio play
 const started = ref(false);
 
@@ -52,7 +53,10 @@ export function useSound() {
   function toggle() {
     enabled.value = !isOn.value;
     if (enabled.value) start();
-    else preview.pause();
+    else {
+      preview.pause();
+      stopCheer?.();
+    }
     localStorage.setItem(storageKey, enabled.value ? "on" : "off");
   }
 
@@ -70,5 +74,35 @@ export function useSound() {
     );
   }
 
-  return { isOn, toggle, play };
+  // Gets a crowd cheer ready; the function it returns plays it, under the same rules as play
+  function prepareCheer() {
+    const audio = ctx;
+    if (!audio) return;
+    const ready = import("~/utils/cheer")
+      .then(({ makeCheer }) => makeCheer(audio.sampleRate))
+      .catch(() => undefined);
+    return async () => {
+      const asked = performance.now();
+      const buffer = await ready;
+      // Not ready in time: no cheer is better than a late one
+      if (performance.now() - asked > 300) return;
+      if (!buffer || !enabled.value || audio.state !== "running") return;
+      if (document.hidden || preview.playing.value) return;
+      const cheer = audio.createBufferSource();
+      const volume = audio.createGain();
+      cheer.buffer = buffer;
+      cheer.connect(volume).connect(audio.destination);
+      cheer.start();
+      stopCheer = () => {
+        volume.gain.setTargetAtTime(0, audio.currentTime, 0.04);
+        cheer.stop(audio.currentTime + 0.3);
+      };
+      cheer.onended = () => (stopCheer = undefined);
+    };
+  }
+
+  // Music starting on the next page cuts the cheer short
+  watch(preview.playing, (isPlaying) => isPlaying && stopCheer?.());
+
+  return { isOn, toggle, play, prepareCheer };
 }

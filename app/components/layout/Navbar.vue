@@ -2,13 +2,15 @@
 import { navLinks, resumeUrl, type NavLinkId } from "~/data/links";
 
 const route = useRoute();
+const error = useError();
 const menuOpen = ref(false);
 const { scrolled } = useNavbarScroll();
 
-// Galleries live under Archive, everything else under Work
-const active = computed<NavLinkId>(() =>
-  route.path.startsWith("/designs") ? "archive" : "work",
-);
+// Galleries live under Archive, everything else under Work, error pages under nothing
+const active = computed<NavLinkId | undefined>(() => {
+  if (error.value) return undefined;
+  return route.path.startsWith("/designs") ? "archive" : "work";
+});
 
 watch(
   () => route.fullPath,

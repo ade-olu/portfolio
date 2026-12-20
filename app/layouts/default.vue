@@ -14,6 +14,11 @@ useHead({
   ],
 });
 
+// iOS Safari only applies :active once a touch listener exists
+onMounted(() =>
+  document.addEventListener("touchstart", () => {}, { passive: true }),
+);
+
 // Every screen on a page opens in one lightbox, in page order
 const screensLightbox = useTemplateRef("screensLightbox");
 const screens = provideScreenGallery(screensLightbox);
@@ -41,5 +46,6 @@ function skipToContent() {
     </div>
     <LayoutFooter />
     <UiLightbox ref="screensLightbox" :items="screens.items.value" />
+    <UiCursorLayer />
   </div>
 </template>

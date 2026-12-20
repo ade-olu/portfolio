@@ -2,7 +2,7 @@
 import { navLinks, resumeUrl, socialLinks, type NavLinkId } from "~/data/links";
 
 const open = defineModel<boolean>("open", { required: true });
-const { active } = defineProps<{ active: NavLinkId }>();
+const { active } = defineProps<{ active?: NavLinkId }>();
 
 const sheet = useTemplateRef<HTMLElement>("sheet");
 const drag = ref(0);
