@@ -20,7 +20,7 @@ const screens = useTemplateRef<HTMLElement>("screens");
 const { trapTab, setReturnFocus } = useDialog(dialog, isOpen, closeButton);
 // Phone screens are 2x captures, so they stop zooming at their real phone size
 const zoom = useZoomPan(stage, image, () => (item.value?.phone ? 2 : 1));
-const label = useFollowPointer();
+const label = useFollowPointer(useTemplateRef("zoom-label"));
 
 // The fitted image width, so its corners follow the screen or phone corner rule
 const fitWidth = ref(0);
@@ -252,6 +252,7 @@ defineExpose({ open });
 
         <UiCursorLabel
           v-if="label.pointer.show && !zoom.dragging.value"
+          ref="zoom-label"
           class="pointer-events-none fixed top-0 left-0"
           :style="label.style.value"
           aria-hidden="true"

@@ -11,19 +11,34 @@ let showing = false;
 let hiddenAt = -Infinity;
 
 function place() {
-  if (el.value) el.value.style.translate = `${cur.x + 16}px ${cur.y + 16}px`;
+  if (el.value) el.value.style.translate = `${cur.x}px ${cur.y}px`;
+}
+
+function target() {
+  const { x, y } = cursorLabel;
+  return labelSpot(x, y, width.value + 32, el.value?.offsetHeight ?? 32);
+}
+
+function jump() {
+  Object.assign(cur, target());
+  place();
+}
+
+function glide() {
+  if (raf) return;
+  last = performance.now();
+  raf = requestAnimationFrame(tick);
 }
 
 // Eases toward the pointer, a tenth of the gap per frame like ericsin.com
 function tick(now: number) {
   const k = 1 - Math.pow(0.9, Math.min(now - last, 64) / 16.67);
   last = now;
-  cur.x += (cursorLabel.x - cur.x) * k;
-  cur.y += (cursorLabel.y - cur.y) * k;
+  const spot = target();
+  cur.x += (spot.x - cur.x) * k;
+  cur.y += (spot.y - cur.y) * k;
   place();
-  const far =
-    Math.abs(cursorLabel.x - cur.x) > 0.1 ||
-    Math.abs(cursorLabel.y - cur.y) > 0.1;
+  const far = Math.abs(spot.x - cur.x) > 0.1 || Math.abs(spot.y - cur.y) > 0.1;
   raf = far && cursorLabel.show ? requestAnimationFrame(tick) : 0;
 }
 
@@ -41,18 +56,20 @@ watch(
     showing = true;
     if (fresh || prefersReducedMotion()) {
       snap.value = true;
-      cur.x = cursorLabel.x;
-      cur.y = cursorLabel.y;
-      place();
+      jump();
       return;
     }
     snap.value = false;
-    if (!raf) {
-      last = now;
-      raf = requestAnimationFrame(tick);
-    }
+    glide();
   },
 );
+
+// A new label can be wide enough to need the other side
+watch(width, () => {
+  if (!showing) return;
+  if (snap.value) jump();
+  else glide();
+});
 
 const ro = import.meta.client
   ? new ResizeObserver(([entry]) => {
