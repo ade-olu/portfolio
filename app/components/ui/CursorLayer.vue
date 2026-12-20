@@ -74,7 +74,7 @@ onBeforeUnmount(() => {
 <template>
   <div
     ref="el"
-    class="layer pointer-events-none fixed top-0 left-0 z-50"
+    class="pointer-events-none fixed top-0 left-0 z-50"
     :class="{ 'is-on': cursorLabel.show && content, 'is-snap': snap }"
     aria-hidden="true"
   >
@@ -98,20 +98,18 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.layer {
+/* Fades on the pill, a faded parent would turn its glass off */
+.pill {
   opacity: 0;
-  transition: opacity 150ms ease-out;
+  transition:
+    opacity 150ms ease-out,
+    width 250ms cubic-bezier(0.215, 0.61, 0.355, 1);
 }
-.layer.is-on {
+.is-on .pill {
   opacity: 1;
 }
-.pill {
-  transition:
-    width 250ms cubic-bezier(0.215, 0.61, 0.355, 1),
-    background-color 200ms ease-out;
-}
 .is-snap .pill {
-  transition: none;
+  transition: opacity 150ms ease-out;
 }
 .text {
   animation: text-in 150ms ease-out;
@@ -124,8 +122,8 @@ onBeforeUnmount(() => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .layer,
-  .pill {
+  .pill,
+  .is-snap .pill {
     transition: none;
   }
   .text {
