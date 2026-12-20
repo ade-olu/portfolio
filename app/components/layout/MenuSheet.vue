@@ -69,7 +69,7 @@ function onPointerUp() {
         aria-modal="true"
         aria-label="Menu"
         tabindex="-1"
-        class="fixed inset-x-0 bottom-0 z-50 rounded-t-24 border border-b-0 border-default bg-surface px-24 pt-8 pb-[calc(var(--spacing-48)+env(safe-area-inset-bottom))] shadow-sheet outline-none md:hidden"
+        class="fit-narrow fixed inset-x-0 bottom-0 z-50 max-h-dvh overflow-y-auto overscroll-contain rounded-t-24 border border-b-0 border-default bg-surface px-24 pt-8 pb-[calc(var(--spacing-48)+env(safe-area-inset-bottom))] shadow-sheet outline-none md:hidden"
         :class="{ 'transition-transform duration-200 ease-out': !drag }"
         :style="drag ? { transform: `translateY(${drag}px)` } : undefined"
         @keydown="onKeydown"
@@ -84,7 +84,9 @@ function onPointerUp() {
           <span class="h-4 w-40 rounded-full bg-(--color-border-strong)" />
         </div>
 
-        <div class="flex items-center justify-between pt-12 pb-24">
+        <div
+          class="flex flex-wrap items-center justify-between gap-8 pt-12 pb-24"
+        >
           <div class="flex gap-8">
             <UiIconButton
               v-for="social in socialLinks"

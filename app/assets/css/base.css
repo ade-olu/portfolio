@@ -116,3 +116,14 @@
     }
   }
 }
+
+/* Phone navbar and menu: with large browser text only the words grow past
+   their size on a 320 screen, so the buttons still fit */
+@media (width < 22.5rem) {
+  .fit-narrow {
+    --spacing-8: min(0.5rem, 2.5vw);
+    --spacing-24: min(1.5rem, 7.5vw);
+    --spacing-48: min(3rem, 15vw);
+    --gutter: min(1rem, 5vw);
+  }
+}

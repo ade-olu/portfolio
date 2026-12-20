@@ -82,10 +82,10 @@ function toTop(event: MouseEvent) {
     </div>
 
     <div
-      class="flex items-center justify-between border-b border-default bg-navbar-blur px-(--gutter) py-16 backdrop-blur-navbar md:hidden"
+      class="fit-narrow flex items-center justify-between border-b border-default bg-navbar-blur px-(--gutter) py-16 backdrop-blur-navbar md:hidden"
     >
       <NuxtLink to="/" aria-label="Home" class="flex" @click="toTop">
-        <BrandLogo :size="48" />
+        <BrandLogo :size="48" class="size-48!" />
       </NuxtLink>
       <div class="flex items-center gap-8">
         <LayoutSoundToggle />
