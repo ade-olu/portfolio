@@ -42,12 +42,23 @@ useSeoMeta({
           <p class="text-body-16 text-balance text-secondary">
             {{ copy.body }}
           </p>
-          <div class="flex flex-col gap-16 md:flex-row">
+          <!-- Phones: one row like Home, stacked if the labels don't fit -->
+          <div class="flex gap-16 max-md:flex-wrap">
             <!-- external reloads the site, so this also works if Home itself failed -->
-            <UiButton to="/" size="large" :external="!isNotFound">
+            <UiButton
+              to="/"
+              size="large"
+              :external="!isNotFound"
+              class="max-md:flex-1 max-md:px-16 max-xs:px-12"
+            >
               Back to Home
             </UiButton>
-            <UiButton to="/#work" variant="secondary" size="large">
+            <UiButton
+              to="/#work"
+              variant="secondary"
+              size="large"
+              class="max-md:flex-1 max-md:px-16 max-xs:px-12"
+            >
               View my work
             </UiButton>
           </div>
