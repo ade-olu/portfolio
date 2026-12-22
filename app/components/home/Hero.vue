@@ -4,10 +4,9 @@ const { time } = useMarylandTime();
 
 <template>
   <section
-    class="page-container grid gap-32 pt-40 pb-64 md:py-120 lg:py-80 xl:grid-cols-[minmax(0,1fr)_31.125rem] xl:gap-0 min-[90rem]:grid-cols-[minmax(41.5rem,1fr)_minmax(0,37.5rem)] min-[90rem]:py-120"
+    class="page-container grid gap-32 pt-40 pb-64 md:py-120 lg:py-80 xl:grid-cols-[minmax(0,1fr)_28rem] xl:gap-0 min-[90rem]:grid-cols-[minmax(0,1fr)_33.75rem] min-[90rem]:py-120"
   >
-    <!-- Hugs the headline; laptops get the 88 size so the buttons stay above the fold -->
-    <div class="flex flex-col gap-32 md:w-fit md:gap-48">
+    <div class="flex flex-col gap-24 md:w-fit md:gap-32 xl:self-center">
       <!-- Phones stack so the time can’t make it jump -->
       <div
         class="flex flex-col items-start gap-16 md:flex-row md:flex-wrap md:items-center"
@@ -19,39 +18,41 @@ const { time } = useMarylandTime();
         </p>
       </div>
 
-      <h1
-        class="text-display-50 text-primary xs:whitespace-nowrap min-[26.25rem]:text-display-64 md:text-display-120 lg:text-display-88 min-[90rem]:text-display-120"
-      >
-        A designer<br />
-        fluent in <span class="text-accent">code</span>.
-      </h1>
-
-      <div class="flex flex-col gap-32">
-        <!-- Headline width on laptops; 576 at 120 so "for people." isn't left alone -->
-        <p
-          class="text-body-16 text-secondary md:w-[36rem] lg:w-0 lg:min-w-full min-[90rem]:w-[36rem] min-[90rem]:min-w-0"
+      <div class="flex flex-col gap-16 md:gap-24">
+        <!-- Smaller on laptops so the buttons stay above the fold -->
+        <h1
+          class="text-display-44 text-primary xs:text-display-48 xs:whitespace-nowrap min-[26.25rem]:text-display-56 md:text-display-72 lg:text-display-64 min-[90rem]:text-display-80"
         >
-          I’m Oluwatobiloba Adegbaju, but you can call me Tobi. I’m a product
-          designer and web developer who also works with data. I love creating
-          intuitive digital experiences for people.
-        </p>
-        <!-- Phones: the two buttons share the row like Figma -->
-        <div class="flex flex-wrap gap-16">
-          <UiButton
-            to="/#work"
-            size="large"
-            class="max-md:flex-1 max-md:px-16 max-xs:px-12"
+          A designer<br />
+          fluent in <span class="text-accent">code</span>.
+        </h1>
+
+        <div class="flex flex-col gap-32 md:gap-40">
+          <p
+            class="text-body-16 text-secondary md:w-[36rem] lg:w-[26rem] min-[90rem]:w-[28rem]"
           >
-            View my work
-          </UiButton>
-          <UiButton
-            to="#contact"
-            variant="secondary"
-            size="large"
-            class="max-md:flex-1 max-md:px-16 max-xs:px-12"
-          >
-            Get in touch
-          </UiButton>
+            I’m Oluwatobiloba Adegbaju, but you can call me Tobi. I’m a product
+            designer and web developer who also works with data. I love creating
+            intuitive digital experiences for people.
+          </p>
+          <!-- Phones: the two buttons share the row like Figma -->
+          <div class="flex flex-wrap gap-16">
+            <UiButton
+              to="/#work"
+              size="large"
+              class="max-md:flex-1 max-md:px-16 max-xs:px-12"
+            >
+              View my work
+            </UiButton>
+            <UiButton
+              to="#contact"
+              variant="secondary"
+              size="large"
+              class="max-md:flex-1 max-md:px-16 max-xs:px-12"
+            >
+              Get in touch
+            </UiButton>
+          </div>
         </div>
       </div>
     </div>

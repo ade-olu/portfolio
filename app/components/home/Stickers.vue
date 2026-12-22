@@ -350,6 +350,18 @@ onBeforeUnmount(() => {
     aspect-ratio: 600 / 768;
   }
 
+  /* Whole heights for 448 and 540 wide */
+  @media (width >= 70rem) {
+    .collage {
+      aspect-ratio: 448 / 572;
+    }
+  }
+  @media (width >= 90rem) {
+    .collage {
+      aspect-ratio: 540 / 692;
+    }
+  }
+
   .sticker {
     --x: var(--dx);
     --y: var(--dy);
