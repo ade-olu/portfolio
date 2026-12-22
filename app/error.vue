@@ -34,7 +34,7 @@ useSeoMeta({
       >
         <div class="flex flex-1 flex-col gap-16">
           <p class="text-label-12-caps text-secondary">{{ copy.eyebrow }}</p>
-          <h1 class="text-heading-48 md:text-display-64">
+          <h1 class="text-display-40 md:text-display-56">
             {{ copy.headline }}
           </h1>
         </div>
