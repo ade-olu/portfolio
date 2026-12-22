@@ -31,7 +31,7 @@ const mockupClass = computed(() => {
 <template>
   <NuxtLink
     :to="project.to"
-    class="group flex flex-col gap-24 transition-[scale] duration-120 ease-out motion-safe:active:scale-98"
+    class="group flex flex-col gap-16 transition-[scale] duration-120 ease-out motion-safe:active:scale-98"
     @pointermove="label.move"
     @pointerleave="label.hide"
   >
@@ -78,11 +78,15 @@ const mockupClass = computed(() => {
     </div>
 
     <div class="flex flex-col gap-16">
-      <div class="flex items-center justify-between gap-16">
-        <h3 class="text-heading-24 text-primary">{{ project.title }}</h3>
-        <span class="text-label-12-caps text-tertiary">{{ project.year }}</span>
+      <div class="flex flex-col gap-8">
+        <div class="flex items-center justify-between gap-16">
+          <h3 class="text-heading-20 text-primary">{{ project.title }}</h3>
+          <span class="text-label-12-caps text-tertiary">{{
+            project.year
+          }}</span>
+        </div>
+        <p class="text-body-16 text-secondary">{{ project.description }}</p>
       </div>
-      <p class="text-body-16 text-secondary">{{ project.description }}</p>
       <p class="text-label-12-caps text-secondary">{{ project.role }}</p>
     </div>
   </NuxtLink>

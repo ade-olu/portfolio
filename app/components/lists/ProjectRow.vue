@@ -78,7 +78,7 @@ const label = useCursorLabel(() => ({ text: row.label, locked: row.locked }));
     <div
       class="flex min-w-0 flex-1 flex-col gap-8 md:flex-row md:items-center md:gap-24"
     >
-      <h3 class="text-heading-24 text-primary md:flex-1">{{ row.title }}</h3>
+      <h3 class="text-heading-20 text-primary md:flex-1">{{ row.title }}</h3>
       <div class="flex justify-between gap-16 text-label-12-caps md:contents">
         <span class="text-secondary md:w-[20rem]">
           <!-- Phones show one part so it stays on one line -->

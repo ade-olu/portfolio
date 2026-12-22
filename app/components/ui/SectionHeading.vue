@@ -7,9 +7,9 @@ const { as = "h2", note } = defineProps<{
 
 <template>
   <div
-    class="flex items-end justify-between gap-16 border-b border-default pb-24"
+    class="flex items-end justify-between gap-16 border-b border-default pb-16"
   >
-    <component :is="as" class="text-heading-32 text-primary">
+    <component :is="as" class="text-heading-24 text-primary md:text-heading-28">
       <slot />
     </component>
     <p

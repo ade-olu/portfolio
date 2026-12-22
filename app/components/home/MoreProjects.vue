@@ -26,7 +26,7 @@ const rows = computed(() =>
 <template>
   <section
     id="archive"
-    class="page-container flex flex-col gap-24 pt-96 md:gap-40 md:pt-160"
+    class="page-container flex flex-col gap-24 pt-80 md:gap-32 md:pt-120"
   >
     <UiSectionHeading v-reveal
       >More projects &amp; explorations</UiSectionHeading

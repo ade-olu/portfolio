@@ -1,11 +1,11 @@
 <template>
   <section
     id="about"
-    class="page-container flex flex-col gap-32 py-96 md:gap-64 md:py-160"
+    class="page-container flex flex-col gap-24 py-80 md:gap-48 md:py-120"
   >
     <UiSectionHeading v-reveal>About</UiSectionHeading>
     <div v-reveal class="grid gap-40 lg:grid-cols-2 lg:gap-32">
-      <p class="text-heading-48 text-primary">
+      <p class="text-heading-32 text-primary md:text-heading-40">
         I sit between design, code and data.
       </p>
       <div class="flex flex-col gap-40">
