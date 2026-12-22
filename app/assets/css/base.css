@@ -123,6 +123,7 @@
   .fit-narrow {
     --spacing-8: min(0.5rem, 2.5vw);
     --spacing-24: min(1.5rem, 7.5vw);
+    --spacing-40: min(2.5rem, 12.5vw);
     --spacing-48: min(3rem, 15vw);
     --gutter: min(1rem, 5vw);
   }

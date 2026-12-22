@@ -82,16 +82,17 @@ function toTop(event: MouseEvent) {
     </div>
 
     <div
-      class="fit-narrow flex items-center justify-between border-b border-default bg-navbar-blur px-(--gutter) py-16 backdrop-blur-navbar lg:hidden"
+      class="fit-narrow flex min-h-[calc(var(--spacing-80)+1px)] items-center justify-between border-b border-default bg-navbar-blur px-(--gutter) backdrop-blur-navbar lg:hidden"
     >
       <NuxtLink to="/" aria-label="Home" class="flex" @click="toTop">
-        <BrandLogo :size="48" class="size-48!" />
+        <BrandLogo :size="48" class="size-40! md:size-48!" />
       </NuxtLink>
       <div class="flex items-center gap-8">
-        <LayoutSoundToggle />
-        <LayoutThemeToggle />
+        <LayoutSoundToggle class="max-md:tap-area max-md:size-40" />
+        <LayoutThemeToggle class="max-md:tap-area max-md:size-40" />
         <UiButton
           variant="secondary"
+          class="max-md:tap-area max-md:h-40 max-md:px-16"
           aria-controls="menu-sheet"
           :aria-expanded="menuOpen"
           @click="menuOpen = !menuOpen"

@@ -259,6 +259,16 @@
   }
 }
 
+/* A 40 button that still takes taps like a 48 one (4 past its 1px border) */
+@utility tap-area {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--spacing-4) - 1px);
+  }
+}
+
 /* Full-width tap rows get a tint while pressed instead of shrinking */
 @utility press-row {
   position: relative;
