@@ -4,8 +4,8 @@ const { row, filter = "all" } = defineProps<{
   filter?: RowFilter | "all";
 }>();
 
-// Phones show one part: the one matching the picked chip, or the first
-const phoneCategory = computed(() => {
+// Phones and tablets show one part: the one matching the picked chip, or the first
+const shortCategory = computed(() => {
   const parts = row.category.split(" / ");
   const match = (part: string) => {
     const name = part.toLowerCase();
@@ -80,10 +80,10 @@ const label = useCursorLabel(() => ({ text: row.label, locked: row.locked }));
     >
       <h3 class="text-heading-20 text-primary md:flex-1">{{ row.title }}</h3>
       <div class="flex justify-between gap-16 text-label-12-caps md:contents">
-        <span class="text-secondary md:w-[20rem]">
-          <!-- Phones show one part so it stays on one line -->
-          <span class="md:hidden">{{ phoneCategory }}</span>
-          <span class="max-md:hidden">{{ row.category }}</span>
+        <span class="text-secondary md:w-[9rem] lg:w-[20rem]">
+          <!-- Phones and tablets show one part so it stays on one line -->
+          <span class="lg:hidden">{{ shortCategory }}</span>
+          <span class="max-lg:hidden">{{ row.category }}</span>
         </span>
         <span class="whitespace-nowrap text-tertiary md:w-80 md:text-right">
           {{ row.year }}
