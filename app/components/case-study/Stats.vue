@@ -10,7 +10,9 @@ defineProps<{ stats: CaseStudyStat[] }>();
       class="flex flex-col-reverse gap-8"
     >
       <dt class="text-label-12-caps text-tertiary">{{ stat.label }}</dt>
-      <dd class="text-heading-32 text-primary">{{ stat.value }}</dd>
+      <dd class="text-heading-24 text-primary md:text-heading-28">
+        {{ stat.value }}
+      </dd>
     </div>
   </dl>
 </template>

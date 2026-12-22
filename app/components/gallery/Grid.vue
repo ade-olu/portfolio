@@ -90,7 +90,7 @@ function open(piece: GalleryPiece, event: MouseEvent) {
 
 <template>
   <!-- Justified rows: one height per row, widths from each tile's shape -->
-  <ul class="page-container flex flex-wrap gap-16 pb-96 md:pb-160">
+  <ul class="page-container flex flex-wrap gap-16 pb-80 md:pb-120">
     <li
       v-for="piece in gallery.pieces"
       :key="piece.src"

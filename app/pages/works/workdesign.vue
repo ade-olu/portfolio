@@ -117,7 +117,7 @@ useSeoMeta({
           search results, so we also recommended a clear search description.
         </p>
         <template #visual>
-          <div class="flex flex-col gap-48">
+          <div class="flex flex-col gap-40">
             <!-- The whiteboard photo is shown whole, centered in its panel -->
             <CaseStudyFeature v-reveal :feature="sketch">
               <template #visual>
@@ -147,7 +147,7 @@ useSeoMeta({
               aspect="aspect-344/256 md:aspect-856/552"
             />
 
-            <div class="grid gap-48 md:grid-cols-3 md:gap-32">
+            <div class="grid gap-40 md:grid-cols-3 md:gap-32">
               <CaseStudyFeature
                 v-for="page in pages"
                 :key="page.title"
@@ -227,7 +227,7 @@ useSeoMeta({
           summaries. Below, the old pages next to our redesign.
         </p>
         <template #visual>
-          <div class="grid gap-48 md:grid-cols-2 md:gap-32">
+          <div class="grid gap-40 md:grid-cols-2 md:gap-32">
             <CaseStudyBeforeAfter
               v-for="pair in beforeAfter"
               :key="pair.caption"

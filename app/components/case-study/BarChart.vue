@@ -10,10 +10,12 @@ const summary = computed(() =>
 
 <template>
   <!-- Survey answers as columns; screen readers get the numbers as text -->
-  <figure class="flex flex-col gap-24 rounded-16 bg-subtle p-24 md:p-32">
+  <figure class="flex flex-col gap-16 rounded-16 bg-subtle p-24 md:p-32">
     <figcaption class="flex flex-col gap-8">
       <span class="text-label-12-caps text-secondary">{{ chart.title }}</span>
-      <span class="text-heading-32 text-primary">{{ chart.value }}</span>
+      <span class="text-heading-24 text-primary md:text-heading-28">{{
+        chart.value
+      }}</span>
     </figcaption>
     <div class="flex flex-col gap-8">
       <p class="sr-only">{{ chart.axis }}. {{ summary }}</p>

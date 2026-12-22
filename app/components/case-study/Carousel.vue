@@ -57,7 +57,7 @@ function onTouchEnd(event: TouchEvent) {
 
 <template>
   <section
-    class="flex flex-col gap-24"
+    class="flex flex-col gap-16"
     aria-roledescription="carousel"
     :aria-label="title"
     tabindex="0"
@@ -91,7 +91,7 @@ function onTouchEnd(event: TouchEvent) {
       class="flex flex-col gap-24 md:flex-row md:items-start md:justify-between md:gap-32"
     >
       <div class="flex max-w-text flex-col gap-8">
-        <h3 class="text-heading-24 text-primary">{{ title }}</h3>
+        <h3 class="text-heading-20 text-primary">{{ title }}</h3>
         <p class="text-body-16 text-secondary">
           {{ caption }}
         </p>

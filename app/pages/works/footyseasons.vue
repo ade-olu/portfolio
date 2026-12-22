@@ -79,14 +79,14 @@ const [lead, ...others] = features;
           link you can share, and switching leagues keeps you on the same page.
         </p>
         <template #visual>
-          <div class="flex flex-col gap-48">
+          <div class="flex flex-col gap-40">
             <CaseStudyFeature
               v-if="lead"
               v-reveal
               :feature="lead"
               color="bg-project-footyseasons"
             />
-            <div class="grid gap-48 md:grid-cols-2 md:gap-x-32">
+            <div class="grid gap-40 md:grid-cols-2 md:gap-x-32">
               <CaseStudyFeature
                 v-for="feature in others"
                 :key="feature.title"

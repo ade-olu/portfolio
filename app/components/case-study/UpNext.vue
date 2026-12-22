@@ -11,7 +11,7 @@ const project = computed(() =>
   <section
     v-if="project"
     aria-label="Up next"
-    class="page-container flex flex-col gap-32 pb-96 md:gap-64 md:pb-160"
+    class="page-container flex flex-col gap-24 pb-80 md:gap-48 md:pb-120"
   >
     <UiSectionHeading v-reveal>Up next</UiSectionHeading>
     <div v-reveal>

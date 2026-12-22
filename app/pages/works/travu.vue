@@ -98,7 +98,7 @@ useSeoMeta({
         </p>
         <p>Each screen has a desktop, tablet and mobile version.</p>
         <template #visual>
-          <div class="flex flex-col gap-48">
+          <div class="flex flex-col gap-40">
             <CaseStudyCarousel
               v-reveal
               title="Booking a flight"

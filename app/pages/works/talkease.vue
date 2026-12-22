@@ -108,7 +108,7 @@ useSeoMeta({
           around it, then built it as a high-fidelity prototype in Figma.
         </p>
         <template #visual>
-          <div class="flex flex-col gap-48">
+          <div class="flex flex-col gap-40">
             <CaseStudyFeature v-reveal :feature="conversationFeature">
               <template #visual>
                 <CaseStudyPhoneRow
@@ -118,7 +118,7 @@ useSeoMeta({
               </template>
             </CaseStudyFeature>
 
-            <div class="grid gap-48 md:grid-cols-3 md:gap-32">
+            <div class="grid gap-40 md:grid-cols-3 md:gap-32">
               <CaseStudyFeature
                 v-for="feature in features"
                 :key="feature.title"
@@ -168,7 +168,7 @@ useSeoMeta({
           targets that were too small.
         </p>
         <template #visual>
-          <div class="grid gap-48 md:grid-cols-2 md:gap-32">
+          <div class="grid gap-40 md:grid-cols-2 md:gap-32">
             <CaseStudyBeforeAfter
               v-for="pair in beforeAfter"
               :key="pair.caption"

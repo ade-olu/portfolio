@@ -18,7 +18,7 @@ const sides = computed(() => [
 
 <template>
   <!-- Old page and redesign side by side (up to 160 wide on phones, 180 from tablet), whole and top-aligned, labels centered -->
-  <figure class="flex flex-col gap-24">
+  <figure class="flex flex-col gap-16">
     <div
       class="flex flex-1 justify-center gap-24 rounded-16 bg-subtle p-24 md:py-48"
     >

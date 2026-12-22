@@ -17,7 +17,7 @@ defineProps<{ risk: CaseStudyRisk; n: number }>();
       </span>
     </div>
     <div class="flex flex-col gap-8">
-      <h3 class="text-heading-24 text-primary">{{ risk.title }}</h3>
+      <h3 class="text-heading-20 text-primary">{{ risk.title }}</h3>
       <p class="text-body-16 text-secondary">{{ risk.description }}</p>
     </div>
     <div class="mt-auto flex flex-wrap gap-8">

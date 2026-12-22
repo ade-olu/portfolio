@@ -9,7 +9,7 @@ const { label = "The design question" } = defineProps<{ label?: string }>();
     <p class="text-label-12-caps text-on-footer-muted dark:text-secondary">
       {{ label }}
     </p>
-    <p class="question text-heading-24 text-on-footer md:text-heading-32">
+    <p class="question text-heading-20 text-on-footer md:text-heading-24">
       <slot />
     </p>
   </div>

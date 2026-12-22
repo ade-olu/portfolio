@@ -13,7 +13,9 @@ const rows = computed(() =>
 </script>
 
 <template>
-  <section class="page-container flex flex-col gap-32 pb-96 md:pb-160">
+  <section
+    class="page-container flex flex-col gap-24 pb-80 md:gap-32 md:pb-120"
+  >
     <UiSectionHeading v-reveal>More galleries</UiSectionHeading>
     <ListsProjectRows :rows="rows" />
   </section>

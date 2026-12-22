@@ -8,11 +8,13 @@ const color = (part: ChartBar) =>
 <template>
   <!-- One bar split by answer, with a legend; the chart sits at the bottom of the panel -->
   <figure
-    class="flex flex-col justify-between gap-24 rounded-16 bg-subtle p-24 md:p-32"
+    class="flex flex-col justify-between gap-16 rounded-16 bg-subtle p-24 md:p-32"
   >
     <figcaption class="flex flex-col gap-8">
       <span class="text-label-12-caps text-secondary">{{ chart.title }}</span>
-      <span class="text-heading-32 text-primary">{{ chart.value }}</span>
+      <span class="text-heading-24 text-primary md:text-heading-28">{{
+        chart.value
+      }}</span>
     </figcaption>
     <div class="flex flex-col gap-16">
       <div class="flex h-24 gap-4 overflow-hidden rounded-4" aria-hidden="true">

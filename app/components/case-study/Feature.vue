@@ -13,7 +13,7 @@ const { feature, color, inset, aspect, phone } = defineProps<{
 
 <template>
   <!-- A screen in its panel (or the #visual slot), caption below -->
-  <figure class="flex flex-col gap-24">
+  <figure class="flex flex-col gap-16">
     <slot name="visual">
       <CaseStudyPhonePanel
         v-if="feature.screen && phone"
@@ -28,7 +28,7 @@ const { feature, color, inset, aspect, phone } = defineProps<{
       />
     </slot>
     <figcaption class="flex max-w-heading flex-col gap-8">
-      <h3 class="text-heading-24 text-primary">{{ feature.title }}</h3>
+      <h3 class="text-heading-20 text-primary">{{ feature.title }}</h3>
       <p class="text-body-16 text-secondary">{{ feature.description }}</p>
     </figcaption>
   </figure>

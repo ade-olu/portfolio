@@ -14,7 +14,7 @@ const metaGrid = { 4: "md:grid-cols-4", 5: "md:grid-cols-3 xl:grid-cols-5" };
 <template>
   <!-- Back link, title, summary, then the meta row (2x2 on phones) or tabs -->
   <header
-    class="page-container flex flex-col gap-32 py-40 md:gap-48 md:pt-96 md:pb-64"
+    class="page-container flex flex-col gap-32 py-40 md:gap-40 md:pt-64 md:pb-56"
   >
     <NuxtLink
       :to="`/#${back}`"
@@ -22,8 +22,8 @@ const metaGrid = { 4: "md:grid-cols-4", 5: "md:grid-cols-3 xl:grid-cols-5" };
     >
       Back to {{ back }}
     </NuxtLink>
-    <div class="flex flex-col gap-24">
-      <h1 class="text-display-50 text-primary md:text-display-88">
+    <div class="flex flex-col gap-12 md:gap-16">
+      <h1 class="text-display-40 text-primary md:text-display-56">
         {{ title }}
       </h1>
       <p class="max-w-heading text-body-16 text-secondary">{{ summary }}</p>
