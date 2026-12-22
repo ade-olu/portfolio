@@ -24,7 +24,7 @@ useSeoMeta({
         <UiMetaItem label="Tools">
           Figma<br />HTML<br />SCSS<br />JavaScript
         </UiMetaItem>
-        <UiMetaItem label="Live site">
+        <UiMetaItem label="Live site" class="max-md:col-span-2">
           <CaseStudyMetaLinks
             :links="[{ label: 'vectstudio.vercel.app', href: links.live }]"
           />
