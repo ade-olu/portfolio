@@ -139,7 +139,7 @@ const badgeClass =
     class="flex items-center gap-12"
     aria-busy="true"
   >
-    <UiSkeleton shape="block" surface="footer" class="max-md:size-40" />
+    <UiSkeleton shape="block" surface="footer" />
     <div class="flex flex-col">
       <span class="flex h-16 items-center">
         <UiSkeleton surface="footer" class="w-80" />
@@ -153,7 +153,7 @@ const badgeClass =
   <div
     v-else
     class="relative flex items-center transition-[gap] duration-400 ease-out motion-reduce:transition-none"
-    :class="spinning ? 'gap-32 md:gap-40' : 'gap-12'"
+    :class="spinning ? 'gap-40' : 'gap-12'"
     @pointerenter="hovered = true"
     @pointerleave="hovered = false"
     @focusin="onFocusIn"
@@ -162,7 +162,7 @@ const badgeClass =
     <component
       :is="canPreview ? 'button' : 'span'"
       :type="canPreview ? 'button' : undefined"
-      class="group relative block size-48 shrink-0 rounded-4 max-md:size-40"
+      class="group relative block size-48 shrink-0 rounded-4"
       :aria-label="
         canPreview ? `Play 30-second preview of ${spokenTrack}` : undefined
       "
@@ -173,17 +173,17 @@ const badgeClass =
     >
       <!-- Disc and ring travel together; a previewable disc peeks out on hover -->
       <span
-        class="absolute top-0 size-full transition-[left] ease-out motion-reduce:transition-none"
+        class="absolute top-0 size-48 transition-[left] ease-out motion-reduce:transition-none"
         :class="[
           discOut
-            ? 'left-24 md:left-[1.875rem]'
+            ? 'left-[1.875rem]'
             : 'left-0 motion-safe:pointer-fine:group-hover:left-8',
           swap === 'out' ? 'duration-200' : 'duration-400',
         ]"
         aria-hidden="true"
       >
         <span
-          class="absolute inset-[0.125rem] overflow-hidden rounded-full border border-footer bg-(--neutral-800)"
+          class="absolute top-[0.125rem] left-[0.125rem] size-[2.75rem] overflow-hidden rounded-full border border-footer bg-(--neutral-800)"
           :class="{ 'motion-safe:animate-vinyl': discOut }"
         >
           <img
@@ -251,7 +251,7 @@ const badgeClass =
       </span>
       <!-- Orange only without a cover, or it shows at the rounded corners -->
       <span
-        class="relative block size-full overflow-hidden rounded-4 shadow-sleeve"
+        class="relative block size-48 overflow-hidden rounded-4 shadow-sleeve"
         :class="{ 'bg-accent': !showCover && !leavingCover }"
       >
         <img
