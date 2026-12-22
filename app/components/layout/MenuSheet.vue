@@ -49,7 +49,7 @@ function onPointerUp() {
     >
       <div
         v-if="open"
-        class="fixed inset-0 z-50 bg-scrim backdrop-blur-scrim md:hidden"
+        class="fixed inset-0 z-50 bg-scrim backdrop-blur-scrim lg:hidden"
         aria-hidden="true"
         @click="close"
       />
@@ -69,7 +69,7 @@ function onPointerUp() {
         aria-modal="true"
         aria-label="Menu"
         tabindex="-1"
-        class="fit-narrow fixed inset-x-0 bottom-0 z-50 max-h-dvh overflow-y-auto overscroll-contain rounded-t-24 border border-b-0 border-default bg-surface px-24 pt-8 pb-[calc(var(--spacing-48)+env(safe-area-inset-bottom))] shadow-sheet outline-none md:hidden"
+        class="fit-narrow fixed inset-x-0 bottom-0 z-50 max-h-dvh overflow-y-auto overscroll-contain rounded-t-24 border border-b-0 border-default bg-surface px-24 pt-8 pb-[calc(var(--spacing-48)+env(safe-area-inset-bottom))] shadow-sheet outline-none md:px-40 lg:hidden"
         :class="{ 'transition-transform duration-200 ease-out': !drag }"
         :style="drag ? { transform: `translateY(${drag}px)` } : undefined"
         @keydown="onKeydown"

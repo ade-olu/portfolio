@@ -47,7 +47,7 @@ const tallyLine = computed(() => `You’re ${tally.goals} for ${tally.kicks}.`);
   <div
     id="footer-game"
     ref="stage"
-    class="relative flex h-[15rem] scroll-mt-[calc(var(--spacing-80)+1px)] flex-col justify-between border-t border-footer pt-24 select-none md:scroll-mt-[calc(var(--spacing-96)+1px)]"
+    class="relative flex h-[15rem] scroll-mt-[calc(var(--spacing-80)+1px)] flex-col justify-between border-t border-footer pt-24 select-none lg:scroll-mt-[calc(var(--spacing-96)+1px)]"
     :class="action === 'throw' ? 'cursor-grabbing' : action && 'cursor-pointer'"
     @click="onClick"
     @pointermove="onPointerMove"

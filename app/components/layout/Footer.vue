@@ -44,10 +44,10 @@ const activity = computed(() => {
 </script>
 
 <template>
-  <!-- Contact lands right under the sticky navbar (81 phones, 97 desktop) -->
+  <!-- Contact lands right under the sticky navbar (81 with the Menu button, 97 desktop) -->
   <footer
     id="contact"
-    class="scroll-mt-[calc(var(--spacing-80)+1px)] bg-footer md:scroll-mt-[calc(var(--spacing-96)+1px)]"
+    class="scroll-mt-[calc(var(--spacing-80)+1px)] bg-footer lg:scroll-mt-[calc(var(--spacing-96)+1px)]"
   >
     <div
       class="page-container flex flex-col gap-56 pt-56 pb-[calc(var(--spacing-32)+env(safe-area-inset-bottom))] md:gap-80 md:pt-80 md:pb-32"

@@ -17,13 +17,13 @@ watch(
   () => (menuOpen.value = false),
 );
 
-// Close the sheet if the window grows past the phone layout
+// Close the sheet if the window grows past the Menu button layout
 let desktop: MediaQueryList | undefined;
 function onBreakpoint() {
   if (desktop?.matches) menuOpen.value = false;
 }
 onMounted(() => {
-  desktop = window.matchMedia("(min-width: 48rem)");
+  desktop = window.matchMedia("(min-width: 64rem)");
   desktop.addEventListener("change", onBreakpoint);
 });
 onBeforeUnmount(() => desktop?.removeEventListener("change", onBreakpoint));
@@ -39,7 +39,7 @@ function toTop(event: MouseEvent) {
 <template>
   <header class="site-navbar sticky top-0 z-40">
     <div
-      class="hidden border-b transition-colors duration-300 ease-out md:block"
+      class="hidden border-b transition-colors duration-300 ease-out lg:block"
       :class="
         scrolled
           ? 'border-default bg-navbar-blur backdrop-blur-navbar'
@@ -82,7 +82,7 @@ function toTop(event: MouseEvent) {
     </div>
 
     <div
-      class="fit-narrow flex items-center justify-between border-b border-default bg-navbar-blur px-(--gutter) py-16 backdrop-blur-navbar md:hidden"
+      class="fit-narrow flex items-center justify-between border-b border-default bg-navbar-blur px-(--gutter) py-16 backdrop-blur-navbar lg:hidden"
     >
       <NuxtLink to="/" aria-label="Home" class="flex" @click="toTop">
         <BrandLogo :size="48" class="size-48!" />
