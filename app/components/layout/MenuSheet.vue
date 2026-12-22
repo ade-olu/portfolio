@@ -94,11 +94,18 @@ function onPointerUp() {
               :icon="social.icon"
               :label="social.label"
               :href="social.href"
+              class="max-md:tap-area max-md:size-40"
               target="_blank"
               rel="noopener"
             />
           </div>
-          <UiButton variant="secondary" @click="close">Close</UiButton>
+          <UiButton
+            variant="secondary"
+            class="max-md:tap-area max-md:h-40 max-md:px-16"
+            @click="close"
+          >
+            Close
+          </UiButton>
         </div>
 
         <nav aria-label="Main">
@@ -107,7 +114,7 @@ function onPointerUp() {
               <NuxtLink
                 :to="link.to"
                 :aria-current="link.id === active ? 'page' : undefined"
-                class="press-row block border-b border-default py-16 text-heading-32 text-primary"
+                class="press-row block border-b border-default py-16 text-heading-28 text-primary"
                 @click="close"
               >
                 {{ link.label }}
