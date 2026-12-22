@@ -4,9 +4,9 @@ const { time } = useMarylandTime();
 
 <template>
   <section
-    class="page-container grid gap-32 pt-40 pb-64 md:py-120 lg:py-80 xl:grid-cols-[minmax(0,1fr)_28rem] xl:gap-0 min-[90rem]:grid-cols-[minmax(0,1fr)_33.75rem] min-[90rem]:py-120"
+    class="page-container grid gap-32 pt-40 pb-64 md:py-120 lg:grid-cols-[minmax(0,1fr)_25rem] lg:gap-0 lg:py-80 min-[70rem]:grid-cols-[minmax(0,1fr)_28rem] min-[90rem]:grid-cols-[minmax(0,1fr)_33.75rem] min-[90rem]:py-120"
   >
-    <div class="flex flex-col gap-24 md:w-fit md:gap-32 xl:self-center">
+    <div class="flex flex-col gap-24 md:w-fit md:gap-32 lg:self-center">
       <!-- Phones stack so the time can’t make it jump -->
       <div
         class="flex flex-col items-start gap-16 md:flex-row md:flex-wrap md:items-center"
@@ -59,7 +59,7 @@ const { time } = useMarylandTime();
 
     <!-- Fills the hero top to bottom like Figma -->
     <HomeStickers
-      class="md:max-w-[37.5rem] xl:-my-80 xl:max-w-none xl:self-center min-[90rem]:-my-120"
+      class="md:max-w-[37.5rem] lg:-my-80 lg:max-w-none lg:self-center min-[90rem]:-my-120"
     />
   </section>
 </template>

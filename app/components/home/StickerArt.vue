@@ -151,7 +151,7 @@ const shineMask = computed(() => {
 }
 
 /* Size=Mobile */
-@media (width < 80rem) {
+@media (width < 64rem) {
   .polaroid-photo {
     top: calc(8 / 160 * 100cqw);
     left: calc(8 / 160 * 100cqw);

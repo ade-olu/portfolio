@@ -240,7 +240,7 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-/* Phone frame below 1280, desktop frame above */
+/* Phone frame below 1024, desktop frame above */
 .collage {
   --W: 392;
   --H: 346;
@@ -343,7 +343,7 @@ onBeforeUnmount(() => {
   }
 }
 
-@media (width >= 80rem) {
+@media (width >= 64rem) {
   .collage {
     --W: 600;
     --H: 768;
