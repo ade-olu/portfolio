@@ -1,4 +1,5 @@
 <script lang="ts">
+import ArrowLeft from "reicon-vue/icons/ArrowLeft";
 import ArrowRight from "reicon-vue/icons/ArrowRight";
 import ArrowRightUp from "reicon-vue/icons/ArrowRightUp";
 import ArrowUp from "reicon-vue/icons/ArrowUp";
@@ -16,6 +17,7 @@ import VolumeUp from "reicon-vue/icons/VolumeUp";
 // Reicon icons, same picks as the Figma icon/* components (size in px)
 const icons = {
   "arrow-up-right": { icon: ArrowRightUp, weight: "Outline", size: 16 },
+  "arrow-left": { icon: ArrowLeft, weight: "Outline", size: 16 },
   "arrow-right": { icon: ArrowRight, weight: "Outline", size: 16 },
   "arrow-up": { icon: ArrowUp, weight: "Outline", size: 16 },
   moon: { icon: Moon3, weight: "Outline", size: 16 },

@@ -18,9 +18,14 @@ const metaGrid = { 4: "md:grid-cols-4", 5: "md:grid-cols-3 xl:grid-cols-5" };
   >
     <NuxtLink
       :to="`/#${back}`"
-      class="-my-12 self-start py-12 text-label-14-medium text-secondary transition-colors duration-200 hover:text-primary"
+      :aria-label="`Back to ${back}`"
+      class="group -my-12 flex items-center gap-8 self-start py-12 text-label-14-medium text-secondary transition-colors duration-200 hover:text-primary"
     >
-      Back to {{ back }}
+      <UiIcon
+        name="arrow-left"
+        class="transition-transform duration-200 ease-out motion-safe:group-hover:-translate-x-4 motion-safe:group-focus-visible:-translate-x-4"
+      />
+      <span class="capitalize">{{ back }}</span>
     </NuxtLink>
     <div class="flex flex-col gap-12 md:gap-16">
       <h1 class="text-display-40 text-primary md:text-display-56">

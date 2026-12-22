@@ -191,6 +191,7 @@ const cssVar = (token: string) => `var(--color-${token})`;
 
 const icons: IconName[] = [
   "arrow-up-right",
+  "arrow-left",
   "arrow-right",
   "arrow-up",
   "moon",
