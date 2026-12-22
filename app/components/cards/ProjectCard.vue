@@ -5,7 +5,10 @@ const { project, wide = false } = defineProps<{
   wide?: boolean;
 }>();
 
-const label = useCursorLabel(() => ({ text: project.label }));
+const label = useCursorLabel(() => ({
+  text: project.label,
+  logo: project.logo,
+}));
 
 const appScreen = computed(
   () => project.screen.kind === "site" && project.screen.appScreen,

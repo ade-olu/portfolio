@@ -16,7 +16,7 @@ function place() {
 
 function target() {
   const { x, y } = cursorLabel;
-  return labelSpot(x, y, width.value + 32, el.value?.offsetHeight ?? 32);
+  return labelSpot(x, y, width.value + 24, el.value?.offsetHeight ?? 32);
 }
 
 function jump() {
@@ -99,15 +99,21 @@ onBeforeUnmount(() => {
       v-if="content"
       :surface="content.surface"
       class="pill overflow-hidden"
-      :style="{ width: `calc(${width}px + var(--spacing-32))` }"
+      :style="{ width: `calc(${width}px + var(--spacing-24))` }"
     >
       <!-- Keyed so a new label fades in while the pill eases to its width -->
       <span
-        :key="content.text"
+        :key="`${content.logo} ${content.text}`"
         :ref="observe"
-        class="text inline-flex items-center gap-8"
+        class="text inline-flex shrink-0 items-center gap-8"
       >
         <UiIcon v-if="content.locked" name="lock" />
+        <img
+          v-if="content.logo"
+          :src="content.logo"
+          alt=""
+          class="size-16 rounded-4"
+        />
         {{ content.text }}
       </span>
     </UiCursorLabel>

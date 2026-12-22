@@ -14,6 +14,8 @@ export interface Project {
   role: string;
   to: string;
   label: "View case study" | "View project";
+  // Small logo in the cursor label
+  logo?: string;
   // Full class names so Tailwind picks them up
   cover: string;
   screen: ProjectScreen;

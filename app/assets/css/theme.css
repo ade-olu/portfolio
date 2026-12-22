@@ -202,6 +202,13 @@
   line-height: 1.25rem;
   letter-spacing: 0;
 }
+@utility text-label-12-medium {
+  font-family: var(--font-family-body);
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0;
+}
 @utility text-label-12-semibold {
   font-family: var(--font-family-body);
   font-weight: 600;

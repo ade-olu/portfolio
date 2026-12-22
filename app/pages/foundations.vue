@@ -169,6 +169,11 @@ const textStyles: { name: string; class: string; sample: string }[] = [
   },
   { name: "label/14-medium", class: "text-label-14-medium", sample: "2 of 5" },
   {
+    name: "label/12-medium",
+    class: "text-label-12-medium",
+    sample: "View case study",
+  },
+  {
     name: "label/12-semibold",
     class: "text-label-12-semibold",
     sample: "FootySeasons",

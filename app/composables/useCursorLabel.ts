@@ -1,6 +1,7 @@
 export interface CursorLabelContent {
   text: string;
   locked?: boolean;
+  logo?: string;
   surface?: "page" | "footer";
 }
 
