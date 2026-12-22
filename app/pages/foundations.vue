@@ -125,20 +125,26 @@ const colorGroups: { title: string; tokens: string[] }[] = [
 ];
 
 const textStyles: { name: string; class: string; sample: string }[] = [
-  { name: "display/120", class: "text-display-120", sample: "A designer" },
   { name: "display/104", class: "text-display-104", sample: "hello@tobi" },
-  { name: "display/88", class: "text-display-88", sample: "FootySeasons" },
+  { name: "display/80", class: "text-display-80", sample: "A designer" },
+  { name: "display/72", class: "text-display-72", sample: "A designer" },
   { name: "display/64", class: "text-display-64", sample: "fluent in code." },
-  { name: "display/50", class: "text-display-50", sample: "Work Design" },
+  { name: "display/56", class: "text-display-56", sample: "FootySeasons" },
+  { name: "display/50", class: "text-display-50", sample: "hello@tobi" },
+  { name: "display/48", class: "text-display-48", sample: "A designer" },
+  { name: "display/44", class: "text-display-44", sample: "A designer" },
+  { name: "display/40", class: "text-display-40", sample: "Work Design" },
   {
-    name: "heading/48",
-    class: "text-heading-48",
+    name: "heading/40",
+    class: "text-heading-40",
     sample: "I design and build products.",
   },
-  { name: "heading/32", class: "text-heading-32", sample: "Selected work" },
+  { name: "heading/32", class: "text-heading-32", sample: "Archive" },
+  { name: "heading/28", class: "text-heading-28", sample: "Selected work" },
+  { name: "heading/24", class: "text-heading-24", sample: "Selected work" },
   {
-    name: "heading/24",
-    class: "text-heading-24",
+    name: "heading/20",
+    class: "text-heading-20",
     sample: "Face-to-face conversation",
   },
   {
@@ -486,7 +492,7 @@ const tooltipColors = [
         <div class="grid gap-32 lg:grid-cols-[18.5rem_minmax(0,1fr)]">
           <CaseStudyContents :sections="demoContents" />
           <div class="flex max-w-visual flex-col gap-120">
-            <section id="demo-research" class="flex flex-col gap-32">
+            <section id="demo-research" class="flex flex-col gap-24 md:gap-32">
               <h3 class="text-heading-32">Research</h3>
               <div class="grid gap-24 md:grid-cols-2 md:gap-32">
                 <CardsCaseStudyCard
@@ -497,11 +503,11 @@ const tooltipColors = [
                 />
               </div>
             </section>
-            <section id="demo-design" class="flex flex-col gap-32">
+            <section id="demo-design" class="flex flex-col gap-24 md:gap-32">
               <h3 class="text-heading-32">Design</h3>
               <UiMediaPlaceholder label="Screens" />
             </section>
-            <section id="demo-testing" class="flex flex-col gap-32">
+            <section id="demo-testing" class="flex flex-col gap-24 md:gap-32">
               <h3 class="text-heading-32">Testing</h3>
               <ul class="grid gap-24 md:grid-cols-3 md:gap-32">
                 <ListsCaseStudyItem
@@ -512,7 +518,7 @@ const tooltipColors = [
                 />
               </ul>
             </section>
-            <section id="demo-takeaways" class="flex flex-col gap-32">
+            <section id="demo-takeaways" class="flex flex-col gap-24 md:gap-32">
               <h3 class="text-heading-32">Takeaways</h3>
               <ul class="grid gap-24 md:grid-cols-3 md:gap-32">
                 <ListsCaseStudyItem
