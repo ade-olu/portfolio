@@ -27,9 +27,10 @@ const color = computed(() => {
     class="group inline-flex text-label-14-semibold transition-colors duration-300 ease-roll"
     :class="color"
   >
-    <UiRollingText :line="24">
+    <span v-if="external" class="flex items-center gap-4">
       <slot />
-      <UiIcon v-if="external" name="arrow-up-right" />
-    </UiRollingText>
+      <UiLeavingArrow />
+    </span>
+    <UiRollingText v-else :line="24"><slot /></UiRollingText>
   </NuxtLink>
 </template>
