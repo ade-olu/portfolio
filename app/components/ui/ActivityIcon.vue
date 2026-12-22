@@ -12,7 +12,7 @@ const paused = useOffscreenPause(icon);
   <!-- --u is 1px of the 3x Figma previews, so keyframes keep their numbers -->
   <div
     ref="icon"
-    class="relative size-48 shrink-0 [--u:calc(3rem/144)]"
+    class="relative size-48 shrink-0 [--u:calc(3rem/144)] max-md:size-40 max-md:[--u:calc(2.5rem/144)]"
     :class="{ paused }"
     aria-hidden="true"
   >

@@ -39,7 +39,7 @@ const activityKey = computed(() => (state === "idle" ? `idle-${idle}` : state));
       class="flex items-center gap-12"
       aria-busy="true"
     >
-      <UiSkeleton shape="block" surface="footer" class="icon" />
+      <UiSkeleton shape="block" surface="footer" class="icon max-md:size-40" />
       <div class="lines flex flex-col">
         <span class="flex h-16 items-center">
           <UiSkeleton surface="footer" class="w-80" />
@@ -54,7 +54,7 @@ const activityKey = computed(() => (state === "idle" ? `idle-${idle}` : state));
       v-else
       :key="activityKey"
       class="flex items-center transition-[gap,padding] duration-400 ease-out motion-reduce:transition-none"
-      :class="discOut ? 'gap-24 pl-16' : 'gap-12'"
+      :class="discOut ? 'gap-24 pl-8 md:pl-16' : 'gap-12'"
     >
       <UiActivityIcon
         :state="state === 'match' ? 'match' : idle"

@@ -3,7 +3,8 @@ import type { createBallWorld, Point } from "~/utils/ballWorld";
 
 type Target = Readonly<Ref<HTMLElement | null>>;
 
-const ballSize = 48;
+// Same as the ball in FooterStage
+const ballSizes = { desktop: 48, phone: 40 };
 const frameMs = 1000 / 60;
 const goalMessageMs = 1500;
 // Less than this is a click on the ball, more is a drag
@@ -40,6 +41,7 @@ export function useBallGame(
   let createWorld: typeof createBallWorld | undefined;
   let world: ReturnType<typeof createBallWorld> | undefined;
   let kickOff = { x: 0, y: 0 };
+  let ballSize = ballSizes.desktop;
   // Screen pixels per Figma pixel, for browsers with a larger base font
   let scale = 1;
   let pointer: PointerEvent | undefined;
@@ -67,6 +69,7 @@ export function useBallGame(
     canReset.value = false;
     netBulge.value = stillNet;
     isPhone.value = !matchMedia("(min-width: 48rem)").matches;
+    ballSize = isPhone.value ? ballSizes.phone : ballSizes.desktop;
     // Measured without its moves, so this is always the kick-off spot
     ball.value.removeAttribute("style");
     pattern.value?.removeAttribute("style");
@@ -80,6 +83,7 @@ export function useBallGame(
     world = createWorld({
       width: stageBox.width / scale,
       height: stageBox.height / scale,
+      radius: ballSize / 2,
       kickOffX: kickOff.x,
       phone: isPhone.value,
     });

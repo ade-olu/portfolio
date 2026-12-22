@@ -4,7 +4,6 @@ import { goalShapes, type NetBulge } from "./goalShape";
 const { Bodies, Body, Composite, Engine, Events, Sleeping } = Matter;
 
 // Sizes in Figma pixels, speeds in pixels per 60 Hz frame
-const radius = 24;
 const frameMs = 1000 / 60;
 const gravity = 0.278;
 const highestKick = 190;
@@ -26,6 +25,8 @@ export interface Point {
 export interface BallStage {
   width: number;
   height: number;
+  // Radius of the ball
+  radius: number;
   // Center of the ball on its kick-off spot
   kickOffX: number;
   phone: boolean;
@@ -39,7 +40,7 @@ const desktop = {
 } as const;
 
 const phone = {
-  zone: 56,
+  zone: 60,
   popHeight: [80, 100],
   popDrift: 0.8,
   goal: goalShapes.phone,
@@ -55,7 +56,7 @@ const fullPower = (runUp: number) =>
 
 // The footer ball, its floor, walls and goal frame
 export function createBallWorld(stage: BallStage) {
-  const { width, height } = stage;
+  const { width, height, radius } = stage;
   const { zone, popHeight, popDrift, goal } = stage.phone ? phone : desktop;
   const goalX = width - goal.width;
   const barY = height - goal.height + 3;

@@ -91,7 +91,7 @@ const tallyLine = computed(() => `You’re ${tally.goals} for ${tally.kicks}.`);
         type="button"
         aria-label="Kick the ball"
         aria-keyshortcuts="ArrowLeft ArrowRight"
-        class="group relative size-48 origin-bottom touch-manipulation rounded-full"
+        class="group relative size-48 origin-bottom touch-manipulation rounded-full max-md:size-40"
         :class="{ 'motion-safe:cursor-grab': action && action !== 'throw' }"
         @keydown="onKeydown"
         @pointerdown="onPointerDown"
@@ -99,13 +99,18 @@ const tallyLine = computed(() => `You’re ${tally.goals} for ${tally.kicks}.`);
         <!-- Only the patches turn, the light stays still -->
         <span class="wobble block">
           <span ref="pattern" class="block">
-            <img :src="ballPattern" alt="" class="size-48" draggable="false" />
+            <img
+              :src="ballPattern"
+              alt=""
+              class="size-48 max-md:size-40"
+              draggable="false"
+            />
           </span>
         </span>
         <img
           :src="ballShading"
           alt=""
-          class="absolute inset-0 size-48"
+          class="absolute inset-0 size-full"
           draggable="false"
         />
       </button>
