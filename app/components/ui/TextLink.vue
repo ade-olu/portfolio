@@ -23,7 +23,7 @@ const color = computed(() => {
   <NuxtLink
     :to="to"
     :target="external ? '_blank' : undefined"
-    :aria-current="active ? 'page' : undefined"
+    :aria-current="active ? 'true' : undefined"
     class="group inline-flex text-label-14-semibold transition-colors duration-300 ease-roll"
     :class="color"
   >

@@ -113,7 +113,7 @@ function onPointerUp() {
             <li v-for="link in navLinks" :key="link.id">
               <NuxtLink
                 :to="link.to"
-                :aria-current="link.id === active ? 'page' : undefined"
+                :aria-current="link.id === active ? 'true' : undefined"
                 class="press-row block border-b border-default py-16 text-heading-28 text-primary"
                 @click="close"
               >

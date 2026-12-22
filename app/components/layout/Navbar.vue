@@ -6,9 +6,12 @@ const error = useError();
 const menuOpen = ref(false);
 const { scrolled } = useNavbarScroll();
 
-// Galleries live under Archive, everything else under Work, error pages under nothing
+const homeSection = useHomeSection();
+
+// Home follows the scroll, galleries live under Archive, everything else under Work
 const active = computed<NavLinkId | undefined>(() => {
   if (error.value) return undefined;
+  if (route.path === "/") return homeSection.value;
   return route.path.startsWith("/designs") ? "archive" : "work";
 });
 

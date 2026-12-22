@@ -1,11 +1,12 @@
 <script setup lang="ts">
 const { sections } = defineProps<{ sections: ContentsSection[] }>();
 
-const active = ref(sections[0]?.id ?? "");
-const visible = new Set<string>();
-// A click scrolls past other sections; don't let them steal the highlight
-let jumping = false;
-let observer: IntersectionObserver | undefined;
+// Sticky offset: the list and each section heading land 120px from the top
+const OFFSET = 120;
+
+const ids = sections.map((s) => s.id);
+const active = ref(ids[0]);
+const { jumpTo } = useActiveSection(ids, active, `-${OFFSET}px 0px -50% 0px`);
 
 // Orange marker that slides to the active link's dash
 const nav = useTemplateRef<HTMLElement>("nav");
@@ -18,27 +19,7 @@ function placeMarker() {
 }
 watch(active, placeMarker);
 
-// Sticky offset: the list and each section heading land 120px from the top
-const OFFSET = 120;
-
 onMounted(() => {
-  observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) visible.add(entry.target.id);
-        else visible.delete(entry.target.id);
-      }
-      if (jumping) return;
-      // First section (in page order) inside the band under the navbar
-      const first = sections.find((s) => visible.has(s.id));
-      if (first) active.value = first.id;
-    },
-    { rootMargin: `-${OFFSET}px 0px -50% 0px` },
-  );
-  for (const s of sections) {
-    const el = document.getElementById(s.id);
-    if (el) observer.observe(el);
-  }
   placeMarker();
   window.addEventListener("resize", placeMarker);
   // Fonts can change the row heights after mount
@@ -47,21 +28,13 @@ onMounted(() => {
   requestAnimationFrame(() => (markerReady.value = true));
 });
 onBeforeUnmount(() => {
-  observer?.disconnect();
   window.removeEventListener("resize", placeMarker);
 });
 
 function jump(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
-  active.value = id;
-  jumping = true;
-  const done = () => {
-    jumping = false;
-    window.removeEventListener("scrollend", done);
-  };
-  window.addEventListener("scrollend", done);
-  setTimeout(done, 1000);
+  jumpTo(id);
   window.scrollTo({
     top: el.getBoundingClientRect().top + window.scrollY - OFFSET,
     behavior: scrollMotion(),
