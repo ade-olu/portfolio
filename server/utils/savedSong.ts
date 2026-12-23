@@ -1,37 +1,33 @@
 import type { Listening } from "#shared/types/listening";
 
-interface SavedSong extends Listening {
-  savedAt?: number;
-}
-
 const key = "last-song";
-// Keeps the time of a song on repeat fresh
-const saveAgainAfterMs = 2 * 60_000;
-// About one song; after that it may have stopped
-const countsAsPlayingMs = 5 * 60_000;
+// Not on every request, but often enough to know when a song was last on
+const saveAgainAfterMs = 20_000;
 let saved = { song: "", at: 0 };
 
-// Skips the write when this server just saved the same song
+// While a song plays, playedAt is when it was last seen on
 export async function saveSong({ playedAt, ...song }: Listening) {
   const now = Date.now();
   const text = JSON.stringify(song);
   if (text === saved.song && now - saved.at < saveAgainAfterMs) return;
 
-  const latest: SavedSong = {
+  const latest: Listening = {
     ...song,
     playedAt: song.state === "playing" ? now : playedAt,
-    savedAt: now,
   };
   await runCommand(["SET", key, JSON.stringify(latest)]);
   saved = { song: text, at: now };
 }
 
-// Still "playing" if it was a few minutes ago
-export async function savedSong(): Promise<Listening | null> {
+// Still "playing" if it was on within the last playingForMs
+export async function savedSong(
+  playingForMs: number,
+): Promise<Listening | null> {
   const text = await runCommand<string | null>(["GET", key]);
   if (!text) return null;
-  const { savedAt = 0, ...song }: SavedSong = JSON.parse(text);
-  const justPlaying =
-    song.state === "playing" && Date.now() - savedAt < countsAsPlayingMs;
-  return { ...song, state: justPlaying ? "playing" : "last-played" };
+  const song: Listening = JSON.parse(text);
+  const justOn = Date.now() - (song.playedAt ?? 0) < playingForMs;
+  return song.state === "playing" && !justOn
+    ? { ...song, state: "last-played" }
+    : song;
 }
