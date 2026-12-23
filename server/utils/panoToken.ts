@@ -16,5 +16,5 @@ export async function requirePanoToken(event: H3Event) {
     ?.replace(/^token\s+/i, "")
     .trim();
   if (!panoToken || !sent || (await hash(sent)) !== (await hash(panoToken)))
-    throw createError({ statusCode: 401 });
+    throw createError({ statusCode: 401, message: "Wrong token" });
 }
