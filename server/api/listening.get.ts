@@ -3,41 +3,33 @@ import type { Listening } from "#shared/types/listening";
 // The footer gives up after 3s
 const answerWithinMs = 2500;
 
-// Shared by every visitor for 30s; a failed lookup throws, so it isn't kept
-const currentListening = defineCachedFunction(
-  async (user: string): Promise<Listening | null> => {
-    const listen = await latestListen(user);
-    if (!listen) return null;
-
-    const [cover, previewId] = await Promise.all([
-      songCover(
-        listen.title,
-        listen.artist,
-        listen.releaseId,
-        listen.album,
-      ).catch(() => null),
-      songPreviewId(listen.title, listen.artist, listen.album).catch(
-        () => null,
-      ),
-    ]);
-
-    return {
-      state: listen.playing ? "playing" : "last-played",
-      title: listen.title,
-      artist: listen.artist,
-      cover: cover ?? undefined,
-      previewId: previewId ?? undefined,
-      playedAt: listen.playedAt,
-    };
-  },
+// Shared by every visitor for 5s; a failed lookup throws, so it isn't kept
+const currentListen = defineCachedFunction(
+  async (user: string) => (await latestListen(user)) ?? null,
   // No stale answers: after a quiet hour the old song would show first
   {
-    name: "listening",
-    maxAge: 30,
+    name: "listen",
+    maxAge: 5,
     swr: false,
     getKey: (user: string) => user,
   },
 );
+
+async function withCover(listen: Listen): Promise<Listening> {
+  const { title, artist, releaseId, album, playing, playedAt } = listen;
+  const [cover, previewId] = await Promise.all([
+    songCover(title, artist, releaseId, album).catch(() => null),
+    songPreviewId(title, artist, album).catch(() => null),
+  ]);
+  return {
+    state: playing ? "playing" : "last-played",
+    title,
+    artist,
+    cover: cover ?? undefined,
+    previewId: previewId ?? undefined,
+    playedAt,
+  };
+}
 
 const wait = (ms: number) =>
   new Promise<null>((resolve) => setTimeout(() => resolve(null), ms));
@@ -47,12 +39,25 @@ export default defineEventHandler(async (event): Promise<Listening | null> => {
   const { listenbrainzUser } = useRuntimeConfig();
   if (!listenbrainzUser) return null;
 
-  const lookup = currentListening(listenbrainzUser).catch(() => null);
-  // A slow lookup still finishes, so its song is ready for the next visitor
+  const outOfTime = wait(answerWithinMs);
+  const lookup = currentListen(listenbrainzUser).catch(() => null);
+  const fullLookup = lookup.then((listen) => listen && withCover(listen));
+  // Slow lookups still finish, so the song and cover are ready for next time
   event.waitUntil(
-    lookup.then((song) => song && saveSong(song)).catch(() => {}),
+    fullLookup.then((song) => song && saveSong(song)).catch(() => {}),
   );
 
-  const song = await Promise.race([lookup, wait(answerWithinMs)]);
-  return song ?? savedSong().catch(() => null);
+  const listen = await Promise.race([lookup, outOfTime]);
+  if (!listen) return savedSong().catch(() => null);
+
+  const song = await Promise.race([fullLookup, outOfTime]);
+  // A slow cover doesn't hold back the song; it comes with the next refresh
+  return (
+    song ?? {
+      state: listen.playing ? "playing" : "last-played",
+      title: listen.title,
+      artist: listen.artist,
+      playedAt: listen.playedAt,
+    }
+  );
 });
