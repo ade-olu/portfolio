@@ -29,7 +29,8 @@ const color = computed(() => {
   >
     <span v-if="external" class="flex items-center gap-4">
       <slot />
-      <UiLeavingArrow />
+      <!-- Orange when motion is off -->
+      <UiLeavingArrow class="motion-reduce:group-hover:text-accent" />
     </span>
     <UiRollingText v-else :line="24"><slot /></UiRollingText>
   </NuxtLink>

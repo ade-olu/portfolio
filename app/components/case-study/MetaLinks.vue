@@ -26,15 +26,12 @@ const split = computed(() =>
       :key="link.href"
       :href="link.href"
       target="_blank"
-      class="transition-colors duration-200 hover:text-secondary"
+      class="group transition-colors duration-200 hover:text-secondary"
     >
       {{ link.head
       }}<span class="whitespace-nowrap"
         >{{ link.tail
-        }}<UiIcon
-          v-if="arrows"
-          name="arrow-up-right"
-          class="ml-4 inline-block align-[-0.125em]"
+        }}<UiLeavingArrow v-if="arrows" class="ml-4 align-[-0.125em]"
       /></span>
     </a>
   </span>

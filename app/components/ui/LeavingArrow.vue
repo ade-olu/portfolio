@@ -1,7 +1,7 @@
 <template>
   <!-- The arrow flies out and a new one follows; the parent needs .group -->
   <span
-    class="relative block size-16 shrink-0 overflow-hidden motion-reduce:group-hover:text-accent"
+    class="relative inline-block size-16 shrink-0 overflow-hidden"
     aria-hidden="true"
   >
     <UiIcon

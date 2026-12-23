@@ -80,10 +80,10 @@ const activity = computed(() => {
             <NuxtLink
               :to="link.href"
               target="_blank"
-              class="press-row flex items-center justify-between border-t border-footer py-16 text-body-16-semibold text-on-footer [--press-tint:var(--color-bg-footer-pressed)]"
+              class="group press-row flex items-center justify-between border-t border-footer py-16 text-body-16-semibold text-on-footer [--press-tint:var(--color-bg-footer-pressed)]"
             >
               {{ link.label }}
-              <UiIcon name="arrow-up-right" />
+              <UiLeavingArrow />
             </NuxtLink>
           </li>
         </ul>
