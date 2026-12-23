@@ -31,7 +31,7 @@ const { icon, darkIcon, label, href, tip, darkTip } = defineProps<{
     <!-- Hidden from screen readers: the label and pressed state already say it -->
     <span
       v-if="tip"
-      class="absolute top-full left-1/2 z-10 mt-12 hidden -translate-x-1/2 md:flex"
+      class="pointer-events-none absolute top-full left-1/2 z-10 mt-12 hidden -translate-x-1/2 md:flex"
       aria-hidden="true"
     >
       <UiTooltip color="subtle">
