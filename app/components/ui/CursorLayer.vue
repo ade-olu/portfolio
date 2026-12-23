@@ -16,7 +16,7 @@ function place() {
 
 function target() {
   const { x, y } = cursorLabel;
-  return labelSpot(x, y, width.value + 24, el.value?.offsetHeight ?? 32);
+  return labelSpot(x, y, width.value + 24, el.value?.offsetHeight ?? 28);
 }
 
 function jump() {
@@ -91,7 +91,7 @@ onBeforeUnmount(() => {
 <template>
   <div
     ref="el"
-    class="pointer-events-none fixed top-0 left-0 z-50"
+    class="pointer-events-none fixed top-0 left-0 z-50 flex"
     :class="{ 'is-on': cursorLabel.show && content, 'is-snap': snap }"
     aria-hidden="true"
   >

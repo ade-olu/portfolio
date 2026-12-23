@@ -38,7 +38,7 @@ onBeforeUnmount(() => observer?.disconnect());
   <!-- The pill only; ui/CursorLayer moves it -->
   <span
     ref="pill"
-    class="glass inline-flex items-center gap-8 rounded-full px-12 py-8 text-label-12-medium whitespace-nowrap"
+    class="glass inline-flex items-center gap-8 rounded-full px-12 py-[0.375rem] text-label-12-medium whitespace-nowrap"
     :class="[
       surface === 'footer' ? 'is-footer' : 'is-page',
       { 'is-bent': map },
