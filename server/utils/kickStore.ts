@@ -34,11 +34,7 @@ return { redis.call("INCRBY", KEYS[1], kicks), redis.call("INCRBY", KEYS[2], goa
 // Tells visitors apart without storing their IP
 async function visitorId(ip: string) {
   const { upstashToken } = useRuntimeConfig();
-  const bytes = new TextEncoder().encode(`${upstashToken}:${ip}`);
-  const hash = await crypto.subtle.digest("SHA-256", bytes);
-  return Array.from(new Uint8Array(hash).slice(0, 16), (byte) =>
-    byte.toString(16).padStart(2, "0"),
-  ).join("");
+  return (await sha256(`${upstashToken}:${ip}`)).slice(0, 32);
 }
 
 export async function addKicks(

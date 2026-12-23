@@ -59,12 +59,5 @@ export default defineEventHandler(async (event): Promise<Listening | null> => {
 
   const song = await Promise.race([fullLookup, outOfTime]);
   // A slow cover doesn't hold back the song; it comes with the next refresh
-  return (
-    song ?? {
-      state: listen.playing ? "playing" : "last-played",
-      title: listen.title,
-      artist: listen.artist,
-      playedAt: listen.playedAt,
-    }
-  );
+  return song ?? withoutCover(listen);
 });

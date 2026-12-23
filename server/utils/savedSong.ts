@@ -23,6 +23,9 @@ const writeSong = (song: SavedSong) =>
 const isSentSongOn = ({ endsAt = 0 }: SavedSong) =>
   Date.now() < endsAt + sentGapMs;
 
+const toListening = ({ endsAt: _, ...song }: SavedSong, on: boolean) =>
+  ({ ...song, state: on ? "playing" : "last-played" }) satisfies Listening;
+
 // A song found on ListenBrainz. While it plays, playedAt is when it was last seen on
 export async function saveSong({ playedAt, ...song }: Listening) {
   const now = Date.now();
@@ -57,18 +60,15 @@ export async function savedSong(
 ): Promise<Listening | null> {
   const found = await readSong();
   if (!found) return null;
-  const { endsAt, ...song } = found;
+  const { endsAt, state, playedAt = 0 } = found;
   const on = endsAt
     ? isSentSongOn(found)
-    : song.state === "playing" &&
-      Date.now() - (song.playedAt ?? 0) < playingForMs;
-  return { ...song, state: on ? "playing" : "last-played" };
+    : state === "playing" && Date.now() - playedAt < playingForMs;
+  return toListening(found, on);
 }
 
 // The song Pano sent, while it's on
 export async function sentSongOn(): Promise<Listening | null> {
   const found = await readSong();
-  if (!found || !isSentSongOn(found)) return null;
-  const { endsAt: _, ...song } = found;
-  return { ...song, state: "playing" };
+  return found && isSentSongOn(found) ? toListening(found, true) : null;
 }
