@@ -70,7 +70,7 @@ export const upNextOnly: Project[] = [
     role: "Design / Development",
     to: "/works/travu",
     label: "View project",
-    logo: "/images/thumbs/travu-mobile.png",
+    logo: "/images/logos/travu.svg",
     cover: "bg-project-travu-blue",
     screen: {
       kind: "site",
