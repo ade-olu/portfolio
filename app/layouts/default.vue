@@ -1,19 +1,4 @@
 <script setup lang="ts">
-import headingFont from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url";
-
-// Headings need it right away
-useHead({
-  link: [
-    {
-      rel: "preload",
-      as: "font",
-      type: "font/woff2",
-      href: headingFont,
-      crossorigin: "anonymous",
-    },
-  ],
-});
-
 // iOS Safari only applies :active once a touch listener exists
 onMounted(() =>
   document.addEventListener("touchstart", () => {}, { passive: true }),

@@ -230,8 +230,7 @@
 
   /* Font stacks */
   --font-family-heading:
-    "Bricolage Grotesque Variable", "Bricolage Fallback", ui-sans-serif,
-    system-ui, sans-serif;
+    "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-family-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-family-handwriting: "Caveat", cursive;
 

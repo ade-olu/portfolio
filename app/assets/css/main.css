@@ -1,15 +1,4 @@
 @import "tailwindcss";
-@import "@fontsource-variable/bricolage-grotesque/opsz.css";
 @import "./theme.css";
 @import "./tokens.css";
 @import "./base.css";
-
-/* Arial Bold sized like Bricolage, so headings don't jump when it loads */
-@font-face {
-  font-family: "Bricolage Fallback";
-  src:
-    local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"),
-    local("Roboto-Bold");
-  font-weight: 200 800;
-  size-adjust: 96%;
-}

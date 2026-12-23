@@ -15,16 +15,16 @@ export default defineNuxtConfig({
     strict: true,
   },
 
-  // Bricolage is imported from fontsource in main.css to keep its optical size axis
   fonts: {
     families: [
       {
         name: "Plus Jakarta Sans",
         provider: "google",
-        weights: [400, 500, 600],
+        weights: [400, 500, 600, 700],
+        // Headings need it right away
+        preload: { weights: [700], subsets: ["latin"] },
       },
       { name: "Caveat", provider: "google", weights: [400] },
-      { name: "Bricolage Grotesque Variable", provider: "none" },
     ],
     defaults: {
       styles: ["normal"],

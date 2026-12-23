@@ -15,7 +15,6 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
-    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "gsap": "^3.15.1",
     "matter-js": "^0.20.0",
     "nuxt": "^4.7.1",
