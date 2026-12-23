@@ -75,7 +75,7 @@ const lines = [
 </template>
 
 <style scoped>
-/* Figma Motion / Working: lines type in 400ms apart, the cursor follows and blinks, 3s loop. Offsets are in the preview's 3x px (--u) */
+/* Figma Motion / Working: lines type in 400ms apart, the cursor follows, 3s loop. Offsets are in the preview's 3x px (--u) */
 @media (prefers-reduced-motion: no-preference) {
   .code-lines {
     animation: retype 3s infinite;
@@ -217,21 +217,23 @@ const lines = [
   }
 }
 
+/* Solid while typing, one blink after the last line, then fades with the code */
 @keyframes cursor-blink {
   0%,
-  16.66%,
-  33.33%,
-  49.99%,
-  66.67%,
-  83.32% {
+  66.66% {
     opacity: 1;
   }
-  16.67%,
-  33.32%,
-  50%,
-  66.66%,
-  83.33%,
-  100% {
+  66.67%,
+  76.66% {
+    opacity: 0;
+  }
+  76.67%,
+  86.67% {
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  95%,
+  99.99% {
     opacity: 0;
   }
 }
