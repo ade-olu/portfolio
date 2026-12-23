@@ -8,7 +8,10 @@ const fallback: Listening = {
   artist: "",
 };
 
+// Also keeps the ListenBrainz connection open, new ones are slow
+const refreshMs = 10_000;
+
 // The footer music line
 export function useListening(target: Readonly<Ref<HTMLElement | null>>) {
-  return useFooterFeed("/api/listening", target, fallback);
+  return useFooterFeed("/api/listening", target, fallback, refreshMs);
 }

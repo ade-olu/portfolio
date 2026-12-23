@@ -2,14 +2,14 @@ import type { Ref } from "vue";
 import type { NitroFetchRequest } from "nitropack";
 
 const fallbackAfterMs = 3000;
-const refreshMs = 60_000;
 
-// A live footer line: loads on mount, refreshes every minute while the footer is in view
+// A live footer line: loads on mount, refreshes while the footer is in view
 export function useFooterFeed<T>(
   url: NitroFetchRequest,
   target: Readonly<Ref<HTMLElement | null>>,
   // Shown when the feed is down or slower than 3s
   fallback: T,
+  refreshMs = 60_000,
 ) {
   const line = ref<T>();
   const paused = useOffscreenPause(target);

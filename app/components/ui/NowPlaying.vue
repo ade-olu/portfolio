@@ -72,12 +72,14 @@ function preload(src?: string) {
 watch(
   () => [track, cover, previewId] as const,
   async ([nextTrack, nextCover, nextPreviewId]) => {
-    // First song, or the cover arrived for the same song: no swap
+    // First song, or the cover arrived for the same song: no swap.
+    // A refresh that comes without the cover keeps the one showing.
     if (!shownTrack.value || nextTrack === shownTrack.value) {
-      if (nextCover !== shownCover.value) coverFailed.value = false;
+      if (nextCover && nextCover !== shownCover.value)
+        coverFailed.value = false;
       shownTrack.value = nextTrack;
-      shownCover.value = nextCover;
-      shownPreviewId.value = nextPreviewId;
+      shownCover.value = nextCover ?? shownCover.value;
+      shownPreviewId.value = nextPreviewId ?? shownPreviewId.value;
       return;
     }
     // Stop the old song's preview
