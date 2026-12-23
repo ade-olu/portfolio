@@ -80,21 +80,21 @@
   font-family: var(--font-family-heading);
   font-weight: 600;
   font-size: 5rem;
-  line-height: 5rem;
+  line-height: 5.25rem;
   letter-spacing: -0.04em;
 }
 @utility text-display-72 {
   font-family: var(--font-family-heading);
   font-weight: 600;
   font-size: 4.5rem;
-  line-height: 4.5rem;
+  line-height: 4.75rem;
   letter-spacing: -0.04em;
 }
 @utility text-display-64 {
   font-family: var(--font-family-heading);
   font-weight: 600;
   font-size: 4rem;
-  line-height: 4rem;
+  line-height: 4.25rem;
   letter-spacing: -0.03em;
 }
 @utility text-display-56 {
