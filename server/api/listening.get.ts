@@ -29,10 +29,13 @@ async function newerSavedSong({ playing, playedAt = 0 }: Listen) {
 const wait = (ms: number) =>
   new Promise<null>((resolve) => setTimeout(() => resolve(null), ms));
 
-// The saved song when ListenBrainz is down or slow, null when that fails too
+// The song Pano sent, else ListenBrainz, else the saved song when that's down or slow
 export default defineEventHandler(async (event): Promise<Listening | null> => {
   const { listenbrainzUser } = useRuntimeConfig();
   if (!listenbrainzUser) return null;
+
+  const sent = await sentSongOn().catch(() => null);
+  if (sent) return sent;
 
   const outOfTime = wait(answerWithinMs);
   const lookup = currentListen(listenbrainzUser).catch((error) => {

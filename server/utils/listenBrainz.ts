@@ -1,4 +1,4 @@
-interface ListenBrainzListen {
+export interface ListenBrainzListen {
   // In seconds; missing on the song playing now
   listened_at?: number;
   track_metadata: {
@@ -33,7 +33,7 @@ async function firstListen(url: string) {
   return found.payload.listens[0];
 }
 
-function toListen(
+export function toListen(
   { track_metadata: track, listened_at: listenedAt }: ListenBrainzListen,
   playing: boolean,
 ) {
