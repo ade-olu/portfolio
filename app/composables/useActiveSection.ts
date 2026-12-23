@@ -3,6 +3,8 @@ export function useActiveSection<Id extends string>(
   ids: readonly Id[],
   active: Ref<Id | undefined>,
   rootMargin: string,
+  // Active while the page is above every section
+  aboveAll?: Id,
 ) {
   const visible = new Set<string>();
   // A jump scrolls past other sections; don't let them steal the highlight
@@ -38,9 +40,8 @@ export function useActiveSection<Id extends string>(
         if (jumping) return;
         const first = ids.find((id) => visible.has(id));
         if (first) active.value = first;
-        // Above every section
         else if ((sections[0]?.getBoundingClientRect().top ?? 0) > 0)
-          active.value = ids[0];
+          active.value = aboveAll;
       },
       { rootMargin },
     );

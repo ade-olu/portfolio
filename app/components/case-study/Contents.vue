@@ -6,7 +6,12 @@ const OFFSET = 120;
 
 const ids = sections.map((s) => s.id);
 const active = ref(ids[0]);
-const { jumpTo } = useActiveSection(ids, active, `-${OFFSET}px 0px -50% 0px`);
+const { jumpTo } = useActiveSection(
+  ids,
+  active,
+  `-${OFFSET}px 0px -50% 0px`,
+  ids[0],
+);
 
 // Orange marker that slides to the active link's dash
 const nav = useTemplateRef<HTMLElement>("nav");
