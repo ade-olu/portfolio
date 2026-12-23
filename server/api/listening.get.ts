@@ -19,22 +19,6 @@ const currentListen = defineCachedFunction(
   },
 );
 
-async function withCover(listen: Listen): Promise<Listening> {
-  const { title, artist, releaseId, album, playing, playedAt } = listen;
-  const [cover, previewId] = await Promise.all([
-    songCover(title, artist, releaseId, album).catch(() => null),
-    songPreviewId(title, artist, album).catch(() => null),
-  ]);
-  return {
-    state: playing ? "playing" : "last-played",
-    title,
-    artist,
-    cover: cover ?? undefined,
-    previewId: previewId ?? undefined,
-    playedAt,
-  };
-}
-
 // ListenBrainz logs songs late, so the one we last saw on can be newer
 async function newerSavedSong({ playing, playedAt = 0 }: Listen) {
   if (playing) return null;
