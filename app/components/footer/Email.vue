@@ -49,13 +49,13 @@ const label = useCursorLabel(() => ({
 <style scoped>
 /* Fits the column: two lines on phones, one line from md up */
 .email {
-  font-size: min(3.125rem, 11.75cqi);
+  font-size: min(3.125rem, 12cqi);
   line-height: 1.08;
 }
 
 @media (min-width: 48rem) {
   .email {
-    font-size: 6.75cqi;
+    font-size: 7cqi;
     line-height: 1;
   }
 }
