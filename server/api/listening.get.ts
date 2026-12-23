@@ -40,7 +40,10 @@ export default defineEventHandler(async (event): Promise<Listening | null> => {
   if (!listenbrainzUser) return null;
 
   const outOfTime = wait(answerWithinMs);
-  const lookup = currentListen(listenbrainzUser).catch(() => null);
+  const lookup = currentListen(listenbrainzUser).catch((error) => {
+    console.warn("ListenBrainz failed:", error?.cause ?? error);
+    return null;
+  });
   const fullLookup = lookup.then((listen) => listen && withCover(listen));
   // Slow lookups still finish, so the song and cover are ready for next time
   event.waitUntil(

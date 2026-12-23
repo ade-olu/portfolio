@@ -27,8 +27,8 @@ const api = "https://api.listenbrainz.org/1/user";
 async function firstListen(url: string) {
   const found = await musicApi<{ payload: { listens: ListenBrainzListen[] } }>(
     url,
-    // Connecting can take over 8s; the footer shows the saved song meanwhile
-    { timeout: 20_000, retry: 0 },
+    // New connections often fail; it blocks anyone who retries too much
+    { timeout: 10_000, retry: 2, retryDelay: 500 },
   );
   return found.payload.listens[0];
 }
@@ -59,11 +59,8 @@ function isStillOn({ track_metadata, listened_at = 0 }: ListenBrainzListen) {
 // The song playing now, else the last one played; public data, no key
 export async function latestListen(user: string): Promise<Listen | undefined> {
   const name = encodeURIComponent(user);
-  // Asked together to save time; the catch is for when it's not needed
-  const lastPlayed = firstListen(`${api}/${name}/listens?count=1`);
-  lastPlayed.catch(() => {});
   const now = await firstListen(`${api}/${name}/playing-now`);
   if (now) return toListen(now, true);
-  const last = await lastPlayed;
+  const last = await firstListen(`${api}/${name}/listens?count=1`);
   return last && toListen(last, isStillOn(last));
 }
