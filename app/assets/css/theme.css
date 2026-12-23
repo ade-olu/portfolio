@@ -101,7 +101,7 @@
   font-family: var(--font-family-heading);
   font-weight: 700;
   font-size: 3.5rem;
-  line-height: 3.75rem;
+  line-height: 4rem;
   letter-spacing: -0.02em;
 }
 @utility text-display-50 {
@@ -115,21 +115,21 @@
   font-family: var(--font-family-heading);
   font-weight: 700;
   font-size: 3rem;
-  line-height: 3.25rem;
+  line-height: 3.5rem;
   letter-spacing: -0.02em;
 }
 @utility text-display-44 {
   font-family: var(--font-family-heading);
   font-weight: 700;
   font-size: 2.75rem;
-  line-height: 3rem;
+  line-height: 3.25rem;
   letter-spacing: -0.02em;
 }
 @utility text-display-40 {
   font-family: var(--font-family-heading);
   font-weight: 700;
   font-size: 2.5rem;
-  line-height: 2.75rem;
+  line-height: 3rem;
   letter-spacing: -0.02em;
 }
 @utility text-heading-40 {
