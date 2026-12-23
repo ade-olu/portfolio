@@ -5,6 +5,7 @@ interface ListenBrainzListen {
     track_name: string;
     artist_name: string;
     release_name?: string;
+    additional_info?: { duration_ms?: number; duration?: number };
     mbid_mapping?: {
       release_mbid?: string;
       artists?: { artist_credit_name: string }[];
@@ -44,8 +45,15 @@ function toListen(
     artist: knownArtistName(credited ?? primaryArtist(track.artist_name)),
     releaseId: track.mbid_mapping?.release_mbid,
     album: track.release_name,
-    playedAt: listenedAt && listenedAt * 1000,
+    playedAt: playing ? undefined : listenedAt && listenedAt * 1000,
   };
+}
+
+// Apps save a song about halfway through, so the last one can still be on.
+// Covers "playing now" running out early, like after a pause.
+function isStillOn({ track_metadata, listened_at = 0 }: ListenBrainzListen) {
+  const { duration_ms, duration = 0 } = track_metadata.additional_info ?? {};
+  return listened_at * 1000 + (duration_ms ?? duration * 1000) > Date.now();
 }
 
 // The song playing now, else the last one played; public data, no key
@@ -57,5 +65,5 @@ export async function latestListen(user: string): Promise<Listen | undefined> {
   const now = await firstListen(`${api}/${name}/playing-now`);
   if (now) return toListen(now, true);
   const last = await lastPlayed;
-  return last && toListen(last, false);
+  return last && toListen(last, isStillOn(last));
 }
