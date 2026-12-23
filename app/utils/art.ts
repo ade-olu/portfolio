@@ -1,4 +1,4 @@
-// Glob of SVG layers keyed by file name, e.g. art["code-line-1"]
+// Glob of SVG layers keyed by file name, e.g. art["sidebar-line-1"]
 export function byName(files: Record<string, string>) {
   return Object.fromEntries(
     Object.entries(files).map(([path, src]) => [

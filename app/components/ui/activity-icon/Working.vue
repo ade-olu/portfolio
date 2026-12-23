@@ -5,11 +5,12 @@ const art = byName(
     import: "default",
   }),
 );
+// In the preview's 3x px, like the keyframes
 const lines = [
-  "27.01% 47.77% 69.86% 29.91%",
-  "35.05% 33.26% 61.83% 35.49%",
-  "43.08% 44.42% 53.79% 35.49%",
-  "51.12% 54.46% 45.76% 29.91%",
+  { x: 43.07, y: 38.89, width: 32.14, opacity: 0.75 },
+  { x: 51.11, y: 50.47, width: 45, opacity: 0.4 },
+  { x: 51.11, y: 62.04, width: 28.93, opacity: 0.55 },
+  { x: 43.07, y: 73.61, width: 22.5, opacity: 0.75 },
 ];
 </script>
 
@@ -38,20 +39,28 @@ const lines = [
         :src="art['sidebar-line-3']"
         inset="37.06% 79.91% 60.71% 12.06%"
       />
-      <div class="code-lines absolute inset-0">
-        <UiActivityIconLayer
-          v-for="(inset, i) in lines"
-          :key="i"
-          :src="art[`code-line-${i + 1}`]"
-          :inset="inset"
-          :class="`code-line code-line-${i + 1}`"
+      <!-- One SVG, or the browser rounds each piece and the cursor sits too high -->
+      <svg viewBox="0 0 144 144" class="absolute inset-0 size-full [--u:1px]">
+        <g class="code-lines" fill="#FAFAF7">
+          <rect
+            v-for="({ opacity, ...line }, i) in lines"
+            :key="i"
+            v-bind="line"
+            height="4.5"
+            rx="2.25"
+            :fill-opacity="opacity"
+            :class="`code-line code-line-${i + 1}`"
+          />
+        </g>
+        <rect
+          x="70.07"
+          y="71.36"
+          width="4.5"
+          height="9"
+          rx="1.29"
+          class="cursor fill-(--color-bg-accent)"
         />
-      </div>
-      <UiActivityIconLayer
-        :src="art.cursor"
-        inset="49.56% 48.21% 44.19% 48.66%"
-        class="cursor"
-      />
+      </svg>
       <UiActivityIconLayer
         :src="art.glare"
         inset="19.87% 41.07% 32.36% 8.26%"
@@ -82,6 +91,7 @@ const lines = [
   }
   /* Longhands: the build minifier turns a shorthand without a name into "none" */
   .code-line {
+    transform-box: fill-box;
     transform-origin: left;
     animation-duration: 3s;
     animation-iteration-count: infinite;
