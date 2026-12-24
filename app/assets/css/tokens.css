@@ -229,9 +229,8 @@
   --gallery-liveaccess-dim: #352e6f;
 
   /* Font stacks */
-  --font-family-heading:
-    "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-family-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-family-heading: "Aspekta", ui-sans-serif, system-ui, sans-serif;
+  --font-family-body: "Aspekta", ui-sans-serif, system-ui, sans-serif;
   --font-family-handwriting: "Caveat", cursive;
 
   /* Semantic colors (light) */

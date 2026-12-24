@@ -71,98 +71,98 @@
 /* Figma text styles, one class each (display/80 -> text-display-80) */
 @utility text-display-104 {
   font-family: var(--font-family-heading);
-  font-weight: 700;
+  font-weight: 650;
   font-size: 6.5rem;
   line-height: 6.5rem;
   letter-spacing: -0.02em;
 }
 @utility text-display-80 {
   font-family: var(--font-family-heading);
-  font-weight: 700;
+  font-weight: 650;
   font-size: 5rem;
   line-height: 5.5rem;
   letter-spacing: -0.03em;
 }
 @utility text-display-72 {
   font-family: var(--font-family-heading);
-  font-weight: 700;
+  font-weight: 650;
   font-size: 4.5rem;
   line-height: 5rem;
   letter-spacing: -0.03em;
 }
 @utility text-display-64 {
   font-family: var(--font-family-heading);
-  font-weight: 700;
+  font-weight: 650;
   font-size: 4rem;
   line-height: 4.5rem;
   letter-spacing: -0.02em;
 }
 @utility text-display-56 {
   font-family: var(--font-family-heading);
-  font-weight: 700;
+  font-weight: 650;
   font-size: 3.5rem;
   line-height: 4rem;
   letter-spacing: -0.02em;
 }
 @utility text-display-50 {
   font-family: var(--font-family-heading);
-  font-weight: 700;
+  font-weight: 650;
   font-size: 3.125rem;
   line-height: 3.375rem;
   letter-spacing: -0.02em;
 }
 @utility text-display-48 {
   font-family: var(--font-family-heading);
-  font-weight: 700;
+  font-weight: 650;
   font-size: 3rem;
   line-height: 3.5rem;
   letter-spacing: -0.02em;
 }
 @utility text-display-44 {
   font-family: var(--font-family-heading);
-  font-weight: 700;
+  font-weight: 650;
   font-size: 2.75rem;
   line-height: 3.25rem;
   letter-spacing: -0.02em;
 }
 @utility text-display-40 {
   font-family: var(--font-family-heading);
-  font-weight: 700;
+  font-weight: 650;
   font-size: 2.5rem;
   line-height: 3rem;
   letter-spacing: -0.02em;
 }
 @utility text-heading-40 {
   font-family: var(--font-family-heading);
-  font-weight: 700;
+  font-weight: 650;
   font-size: 2.5rem;
   line-height: 3rem;
   letter-spacing: -0.01em;
 }
 @utility text-heading-32 {
   font-family: var(--font-family-heading);
-  font-weight: 700;
+  font-weight: 650;
   font-size: 2rem;
   line-height: 2.5rem;
   letter-spacing: -0.005em;
 }
 @utility text-heading-28 {
   font-family: var(--font-family-heading);
-  font-weight: 700;
+  font-weight: 650;
   font-size: 1.75rem;
   line-height: 2.25rem;
   letter-spacing: -0.005em;
 }
 @utility text-heading-24 {
   font-family: var(--font-family-heading);
-  font-weight: 700;
+  font-weight: 650;
   font-size: 1.5rem;
   line-height: 2rem;
   letter-spacing: 0;
 }
 @utility text-heading-20 {
   font-family: var(--font-family-heading);
-  font-weight: 700;
+  font-weight: 650;
   font-size: 1.25rem;
   line-height: 1.75rem;
   letter-spacing: 0;
@@ -221,7 +221,7 @@
   font-weight: 500;
   font-size: 0.75rem;
   line-height: 1rem;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 @utility text-handwriting-32 {

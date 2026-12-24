@@ -261,7 +261,7 @@ const swing = computed(() => ({
   font-size: 0.75rem;
   font-weight: 500;
   line-height: 1rem;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 

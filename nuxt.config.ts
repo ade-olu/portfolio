@@ -16,13 +16,14 @@ export default defineNuxtConfig({
   },
 
   fonts: {
+    local: { dirs: ["app/assets/fonts"] },
     families: [
+      // One variable file, needed right away
       {
-        name: "Plus Jakarta Sans",
-        provider: "google",
-        weights: [400, 500, 600, 700],
-        // Headings need it right away
-        preload: { weights: [700], subsets: ["latin"] },
+        name: "Aspekta",
+        provider: "local",
+        weights: ["100 900"],
+        preload: true,
       },
       { name: "Caveat", provider: "google", weights: [400] },
     ],
