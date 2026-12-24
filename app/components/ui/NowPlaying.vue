@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import groove1 from "~/assets/footer/disc-groove-1.svg";
-import groove2 from "~/assets/footer/disc-groove-2.svg";
-import sheen from "~/assets/footer/disc-sheen.png";
+import disc from "~/assets/footer/disc.webp";
 import spindle from "~/assets/footer/disc-spindle.svg";
 
 const {
@@ -185,24 +183,10 @@ const badgeClass =
         aria-hidden="true"
       >
         <span
-          class="absolute top-[0.125rem] left-[0.125rem] size-[2.75rem] overflow-hidden rounded-full border border-footer bg-(--neutral-800)"
+          class="absolute top-[0.125rem] left-[0.125rem] size-[2.75rem] overflow-hidden rounded-full"
           :class="{ 'motion-safe:animate-vinyl': discOut }"
         >
-          <img
-            :src="groove1"
-            alt=""
-            class="absolute inset-0 m-auto size-[80.95%]"
-          />
-          <img
-            :src="groove2"
-            alt=""
-            class="absolute inset-0 m-auto size-[52.38%]"
-          />
-          <img
-            :src="sheen"
-            alt=""
-            class="absolute inset-0 m-auto size-[104.76%] max-w-none"
-          />
+          <img :src="disc" alt="" class="size-full" />
           <!-- Center label printed with the cover, orange without one -->
           <span
             class="absolute inset-0 m-auto size-[38.1%] overflow-hidden rounded-full"
@@ -230,14 +214,6 @@ const badgeClass =
             previewing && state !== 'playing' ? 'delay-400' : '',
           ]"
         >
-          <circle
-            cx="24"
-            cy="24"
-            r="23"
-            fill="none"
-            stroke-width="2"
-            class="stroke-(--color-border-footer)"
-          />
           <circle
             cx="24"
             cy="24"
