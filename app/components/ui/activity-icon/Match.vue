@@ -1,10 +1,6 @@
 <script setup lang="ts">
-import frame from "~/assets/footer/match-frame.svg";
-import postLeft from "~/assets/footer/match-post-left.svg";
-import postRight from "~/assets/footer/match-post-right.svg";
-import glare from "~/assets/footer/match-screen-glare.svg";
-import screenMask from "~/assets/footer/match-screen-mask.svg";
-import screen from "~/assets/footer/match-screen.svg";
+import board from "~/assets/footer/activity/match/board.svg";
+import glare from "~/assets/footer/activity/match/glare.svg";
 
 const { score } = defineProps<{ score: [number, number] }>();
 
@@ -58,7 +54,7 @@ const lit = [
 ];
 
 // Every digit goes compact once either score reaches 10
-const board = computed(() => {
+const digits = computed(() => {
   const cell = score.some((n) => n >= 10) ? cells.compact : cells.default;
   const [home, away] = score.map((n) => String(n).split("").map(Number)) as [
     number[],
@@ -79,6 +75,13 @@ const board = computed(() => {
   return { cell, teams: [homeDigits, place(away)], dash };
 });
 
+// The bright middle of a lit segment
+function core({ x, y, w, h }: Segment) {
+  const side = Math.min(w, h) * 0.31;
+  const [dx, dy] = w > h ? [side * 1.45, side] : [side, side * 1.45];
+  return { x: x + dx, y: y + dy, width: w - dx * 2, height: h - dy * 2 };
+}
+
 // A new goal flashes that side 3 times
 const flashes = ref([0, 0]);
 watch(
@@ -93,53 +96,60 @@ watch(
 
 <template>
   <div class="absolute inset-0">
-    <UiActivityIconLayer :src="postLeft" inset="69.52% 77.14% 11.43% 19.05%" />
-    <UiActivityIconLayer :src="postRight" inset="69.52% 19.05% 11.43% 77.14%" />
-    <UiActivityIconLayer :src="frame" inset="11.43% 0 29.05% 0" />
-    <UiActivityIconLayer :src="screen" inset="12.86% 1.43% 30.48% 1.43%" />
+    <UiActivityIconLayer :src="board" />
     <svg
       viewBox="0 0 36 22"
       class="score absolute top-[16.19%] left-[9.08%] h-1/2 w-[81.82%] text-(--orange-500)"
     >
       <g
-        v-for="(team, side) in board.teams"
+        v-for="(team, side) in digits.teams"
         :key="`${side}-${flashes[side]}`"
         :class="{ flash: flashes[side] }"
       >
         <g v-for="(d, i) in team" :key="i" :transform="`translate(${d.x} 5)`">
-          <rect
-            v-for="(s, name) in board.cell.segments"
-            :key="name"
-            v-bind="{ x: s.x, y: s.y, width: s.w, height: s.h }"
-            :rx="board.cell.radius"
-            fill="currentColor"
-            :opacity="lit[d.digit]?.includes(name) ? 1 : 0.06"
-          />
+          <template v-for="(s, name) in digits.cell.segments" :key="name">
+            <rect
+              v-bind="{ x: s.x, y: s.y, width: s.w, height: s.h }"
+              :rx="digits.cell.radius"
+              fill="currentColor"
+              :opacity="lit[d.digit]?.includes(name) ? 1 : 0.06"
+            />
+            <rect
+              v-if="lit[d.digit]?.includes(name)"
+              v-bind="core(s)"
+              rx="0.32"
+              class="core"
+            />
+          </template>
         </g>
       </g>
       <rect
-        :x="board.dash"
+        :x="digits.dash"
         y="10.2"
         width="4"
         height="1.6"
         rx="0.64"
         fill="currentColor"
       />
+      <rect
+        v-bind="core({ x: digits.dash, y: 10.2, w: 4, h: 1.6 })"
+        rx="0.32"
+        class="core"
+      />
     </svg>
-    <div
-      class="absolute inset-[12.86%_35.72%_30.48%_1.43%]"
-      :style="{
-        maskImage: cssUrl(screenMask),
-        maskSize: '154.55% 100%',
-        maskRepeat: 'no-repeat',
-      }"
-    >
-      <img :src="glare" alt="" class="size-full" />
-    </div>
+    <UiActivityIconLayer :src="glare" />
   </div>
 </template>
 
 <style scoped>
+.score {
+  filter: drop-shadow(0 0 0.125rem rgb(253 85 49 / 0.45));
+}
+.core {
+  fill: #ff9a7e;
+  opacity: 0.9;
+}
+
 /* Figma Motion / Match, 4s: the digits flicker twice like an LED board; first they power on */
 @media (prefers-reduced-motion: no-preference) {
   .score {

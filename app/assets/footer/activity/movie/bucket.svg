@@ -1,24 +1,47 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="97.5616" height="82.7341" viewBox="0 0 97.5616 82.7341" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="bucket">
-<path id="bucket-body" d="M3.90234 5.46533L19.1219 76.4902C19.9024 80.3926 23.0244 82.7341 26.9269 82.7341H70.6345C74.5369 82.7341 77.6589 80.3926 78.4394 76.4902L93.659 5.46533H3.90234Z" fill="#FAFAF7"/>
-<path id="stripe-1" d="M27.7061 5.46533H42.1452L44.4866 82.7341H31.6085L27.7061 5.46533Z" fill="#FD5531"/>
-<path id="stripe-2" d="M55.4135 5.46533H69.8526L65.9501 82.7341H53.072L55.4135 5.46533Z" fill="#FD5531"/>
-<path id="bucket-shading" d="M3.90234 5.46533L19.1219 76.4902C19.9024 80.3926 23.0244 82.7341 26.9269 82.7341H70.6345C74.5369 82.7341 77.6589 80.3926 78.4394 76.4902L93.659 5.46533H3.90234Z" fill="url(#paint0_linear_0_4)"/>
-<path id="rim" d="M92.0981 0H5.46345C2.44607 0 0 2.44607 0 5.46345C0 8.48082 2.44607 10.9269 5.46345 10.9269H92.0981C95.1155 10.9269 97.5616 8.48082 97.5616 5.46345C97.5616 2.44607 95.1155 0 92.0981 0Z" fill="#FAFAF7"/>
-<path id="rim-shading" d="M92.0981 0H5.46345C2.44607 0 0 2.44607 0 5.46345C0 8.48082 2.44607 10.9269 5.46345 10.9269H92.0981C95.1155 10.9269 97.5616 8.48082 97.5616 5.46345C97.5616 2.44607 95.1155 0 92.0981 0Z" fill="url(#paint1_linear_0_4)"/>
-</g>
-<defs>
-<linearGradient id="paint0_linear_0_4" x1="3.90234" y1="5.46533" x2="93.659" y2="5.46533" gradientUnits="userSpaceOnUse">
-<stop stop-color="#0F1221" stop-opacity="0.32"/>
-<stop offset="0.35" stop-color="#0F1221" stop-opacity="0"/>
-<stop offset="0.6" stop-color="#0F1221" stop-opacity="0.04"/>
-<stop offset="1" stop-color="#0F1221" stop-opacity="0.36"/>
-</linearGradient>
-<linearGradient id="paint1_linear_0_4" x1="0" y1="0" x2="97.5616" y2="0" gradientUnits="userSpaceOnUse">
-<stop stop-color="#0F1221" stop-opacity="0.32"/>
-<stop offset="0.35" stop-color="#0F1221" stop-opacity="0"/>
-<stop offset="0.6" stop-color="#0F1221" stop-opacity="0.04"/>
-<stop offset="1" stop-color="#0F1221" stop-opacity="0.36"/>
-</linearGradient>
-</defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 480 480" fill="none">
+  <defs>
+    <linearGradient id="p1" gradientUnits="userSpaceOnUse" x1="73" y1="0" x2="373" y2="0">
+      <stop offset="0" stop-color="#0F1221" stop-opacity="0.38"/>
+      <stop offset="0.14" stop-color="#0F1221" stop-opacity="0.14"/>
+      <stop offset="0.34" stop-color="#0F1221" stop-opacity="0"/>
+      <stop offset="0.6" stop-color="#0F1221" stop-opacity="0.04"/>
+      <stop offset="0.86" stop-color="#0F1221" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#0F1221" stop-opacity="0.44"/>
+    </linearGradient>
+    <linearGradient id="p2" gradientUnits="userSpaceOnUse" x1="0" y1="240" x2="0" y2="262">
+      <stop offset="0" stop-color="#0F1221" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#0F1221" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="p3">
+      <path d="M 73.5,222 L 124.2,457 C 126.5,468 135,474 147,475.5 C 192,480.5 254,480.5 299,475.5 C 311,474 319.5,468 321.9,457 L 372.7,222 Z"/>
+    </clipPath>
+    <linearGradient id="p4" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="386" y2="0">
+      <stop offset="0" stop-color="#0F1221" stop-opacity="0.38"/>
+      <stop offset="0.16" stop-color="#0F1221" stop-opacity="0.1"/>
+      <stop offset="0.36" stop-color="#0F1221" stop-opacity="0"/>
+      <stop offset="0.62" stop-color="#0F1221" stop-opacity="0.04"/>
+      <stop offset="0.86" stop-color="#0F1221" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#0F1221" stop-opacity="0.42"/>
+    </linearGradient>
+    <linearGradient id="p5" gradientUnits="userSpaceOnUse" x1="0" y1="204" x2="0" y2="246">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.5"/>
+      <stop offset="0.35" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.65" stop-color="#0F1221" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0F1221" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <g id="bucket" clip-path="url(#p3)">
+    <path id="bucket-body" d="M 73.5,222 L 124.2,457 C 126.5,468 135,474 147,475.5 C 192,480.5 254,480.5 299,475.5 C 311,474 319.5,468 321.9,457 L 372.7,222 Z" fill="#FAFAF7"/>
+    <path id="stripe-1" d="M 152.8,222 L 201,222 L 208.8,481 L 165.8,481 Z" fill="#FD5531"/>
+    <path id="stripe-2" d="M 245.2,222 L 293.3,222 L 280.3,481 L 237.4,481 Z" fill="#FD5531"/>
+    <path id="stripe-side-left" d="M 73,222 L 106,222 L 144,481 L 120,481 Z" fill="#FD5531"/>
+    <path id="stripe-side-right" d="M 340,222 L 374,222 L 326,481 L 302,481 Z" fill="#FD5531"/>
+    <path id="bucket-shading" d="M 73.5,222 L 124.2,457 C 126.5,468 135,474 147,475.5 C 192,480.5 254,480.5 299,475.5 C 311,474 319.5,468 321.9,457 L 372.7,222 Z" fill="url(#p1)"/>
+    <path id="rim-shadow" d="M 73,222 L 373,222 L 366,262 L 80,262 Z" fill="url(#p2)"/>
+  </g>
+  <g id="rim">
+    <path id="rim-body" d="M 78.7,204.2 C 130,210 316,210 367.5,204.2 C 378,203.5 385.7,212 385.7,222 C 385.7,232 379,238.5 367.5,240 C 316,247 130,247 78.7,240 C 67,238.5 60.5,232 60.5,222 C 60.5,212 68,203.5 78.7,204.2 Z" fill="#FAFAF7"/>
+    <path id="rim-shading" d="M 78.7,204.2 C 130,210 316,210 367.5,204.2 C 378,203.5 385.7,212 385.7,222 C 385.7,232 379,238.5 367.5,240 C 316,247 130,247 78.7,240 C 67,238.5 60.5,232 60.5,222 C 60.5,212 68,203.5 78.7,204.2 Z" fill="url(#p4)"/>
+    <path id="rim-roll" d="M 78.7,204.2 C 130,210 316,210 367.5,204.2 C 378,203.5 385.7,212 385.7,222 C 385.7,232 379,238.5 367.5,240 C 316,247 130,247 78.7,240 C 67,238.5 60.5,232 60.5,222 C 60.5,212 68,203.5 78.7,204.2 Z" fill="url(#p5)"/>
+  </g>
 </svg>

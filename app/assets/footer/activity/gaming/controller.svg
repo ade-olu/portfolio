@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 480 480" fill="none">
+  <defs>
+    <linearGradient id="p1" gradientUnits="userSpaceOnUse" x1="0" y1="92" x2="0" y2="142">
+      <stop offset="0" stop-color="#C9CCD4"/>
+      <stop offset="1" stop-color="#7C8291"/>
+    </linearGradient>
+    <linearGradient id="p2" gradientUnits="userSpaceOnUse" x1="0" y1="92" x2="0" y2="142">
+      <stop offset="0" stop-color="#C9CCD4"/>
+      <stop offset="1" stop-color="#7C8291"/>
+    </linearGradient>
+    <linearGradient id="p3" gradientUnits="userSpaceOnUse" x1="0" y1="98" x2="0" y2="390">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.5" stop-color="#F5F5F2"/>
+      <stop offset="0.78" stop-color="#E0E1E0"/>
+      <stop offset="1" stop-color="#B4B7BE"/>
+    </linearGradient>
+    <radialGradient id="p4" gradientUnits="userSpaceOnUse" cx="240" cy="190" r="262">
+      <stop offset="0" stop-color="#0F1221" stop-opacity="0"/>
+      <stop offset="0.72" stop-color="#0F1221" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0F1221" stop-opacity="0.24"/>
+    </radialGradient>
+    <clipPath id="p5">
+      <path d="M 121.4,107.1 C 157,95.2 192.5,102.3 240,102.3 C 287.5,102.3 323,95.2 358.6,107.1 C 418,123.7 455.9,178.2 472.5,255.4 C 486.8,320.6 482,374 446.4,387 C 415.6,397.7 389.5,372.8 365.8,339.6 C 351.5,319.4 332.5,311.1 306.4,311.1 L 173.6,311.1 C 147.5,311.1 128.5,319.4 114.2,339.6 C 90.5,372.8 64.4,397.7 33.6,387 C -2,374 -6.8,320.6 7.5,255.4 C 24.1,178.2 62,123.7 121.4,107.1 Z"/>
+    </clipPath>
+    <linearGradient id="p6" gradientUnits="userSpaceOnUse" x1="0" y1="147" x2="0" y2="233">
+      <stop offset="0" stop-color="#B4B6BB"/>
+      <stop offset="0.55" stop-color="#DCDDDC"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="p7" gradientUnits="userSpaceOnUse" x1="0" y1="216" x2="0" y2="302">
+      <stop offset="0" stop-color="#B4B6BB"/>
+      <stop offset="0.55" stop-color="#DCDDDC"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="p8" gradientUnits="userSpaceOnUse" x1="0" y1="223" x2="0" y2="295">
+      <stop offset="0" stop-color="#3A4056"/>
+      <stop offset="0.5" stop-color="#171B2A"/>
+      <stop offset="1" stop-color="#0B0D17"/>
+    </linearGradient>
+    <radialGradient id="p9" gradientUnits="userSpaceOnUse" cx="306.5" cy="271" r="36">
+      <stop offset="0" stop-color="#3A4058"/>
+      <stop offset="0.7" stop-color="#232840"/>
+      <stop offset="1" stop-color="#141827"/>
+    </radialGradient>
+    <linearGradient id="p10" gradientUnits="userSpaceOnUse" x1="0" y1="218" x2="0" y2="300">
+      <stop offset="0" stop-color="#C4C6CA"/>
+      <stop offset="0.55" stop-color="#E2E3E2"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="p11" gradientUnits="userSpaceOnUse" x1="0" y1="223" x2="0" y2="294">
+      <stop offset="0" stop-color="#363C52"/>
+      <stop offset="0.4" stop-color="#171B2A"/>
+      <stop offset="1" stop-color="#0B0D17"/>
+    </linearGradient>
+    <linearGradient id="p12" gradientUnits="userSpaceOnUse" x1="0" y1="126" x2="0" y2="174">
+      <stop offset="0" stop-color="#C0C2C8"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <radialGradient id="p13" gradientUnits="userSpaceOnUse" cx="235" cy="142" r="30">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.55" stop-color="#DDDFE4"/>
+      <stop offset="1" stop-color="#9EA3B0"/>
+    </radialGradient>
+  </defs>
+  <path id="bumper-left" d="M 69.2,140.3 C 92.9,115.4 128.5,102.3 175.9,99.9" fill="none" stroke="url(#p1)" stroke-width="19" stroke-linecap="round"/>
+  <path id="bumper-right" d="M 410.8,140.3 C 387.1,115.4 351.5,102.3 304.1,99.9" fill="none" stroke="url(#p2)" stroke-width="19" stroke-linecap="round"/>
+  <g id="shell" clip-path="url(#p5)">
+    <path id="body" d="M 121.4,107.1 C 157,95.2 192.5,102.3 240,102.3 C 287.5,102.3 323,95.2 358.6,107.1 C 418,123.7 455.9,178.2 472.5,255.4 C 486.8,320.6 482,374 446.4,387 C 415.6,397.7 389.5,372.8 365.8,339.6 C 351.5,319.4 332.5,311.1 306.4,311.1 L 173.6,311.1 C 147.5,311.1 128.5,319.4 114.2,339.6 C 90.5,372.8 64.4,397.7 33.6,387 C -2,374 -6.8,320.6 7.5,255.4 C 24.1,178.2 62,123.7 121.4,107.1 Z" fill="url(#p3)"/>
+    <path id="body-shading" d="M 121.4,107.1 C 157,95.2 192.5,102.3 240,102.3 C 287.5,102.3 323,95.2 358.6,107.1 C 418,123.7 455.9,178.2 472.5,255.4 C 486.8,320.6 482,374 446.4,387 C 415.6,397.7 389.5,372.8 365.8,339.6 C 351.5,319.4 332.5,311.1 306.4,311.1 L 173.6,311.1 C 147.5,311.1 128.5,319.4 114.2,339.6 C 90.5,372.8 64.4,397.7 33.6,387 C -2,374 -6.8,320.6 7.5,255.4 C 24.1,178.2 62,123.7 121.4,107.1 Z" fill="url(#p4)"/>
+  </g>
+  <g id="stick-left">
+    <circle id="well" cx="114.3" cy="190" r="42.7" fill="url(#p6)"/>
+  </g>
+  <g id="stick-right">
+    <circle id="well" cx="306.5" cy="259" r="42.7" fill="url(#p7)"/>
+    <circle id="cap" cx="306.5" cy="259" r="35.6" fill="url(#p8)"/>
+    <circle id="cap-dish" cx="306.5" cy="259" r="24.5" fill="url(#p9)"/>
+    <path id="cap-light" d="M 286.5,246 A 24 24 0 0 1 314.5,236.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g id="d-pad">
+    <circle id="dpad-well" cx="173.6" cy="259" r="40.4" fill="url(#p10)"/>
+    <path id="dpad" d="M 162.9,224.5 L 184.2,224.5 L 184.2,248.2 L 208,248.2 L 208,269.6 L 184.2,269.6 L 184.2,293.3 L 162.9,293.3 L 162.9,269.6 L 139.2,269.6 L 139.2,248.2 L 162.9,248.2 Z" fill="url(#p11)" stroke="#171B2A" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+  <g id="guide-button">
+    <circle id="guide-well" cx="240" cy="150" r="23.7" fill="url(#p12)"/>
+    <circle id="guide-cap" cx="240" cy="150" r="19" fill="url(#p13)"/>
+  </g>
+  <circle id="view-button" cx="202" cy="190" r="8.3" fill="#7C8291"/>
+  <circle id="menu-button" cx="278" cy="190" r="8.3" fill="#7C8291"/>
+  <rect id="share-button" x="231.5" y="206.5" width="17" height="9.5" rx="4.7" fill="#7C8291"/>
+</svg>

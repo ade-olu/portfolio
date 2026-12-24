@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 480 480" fill="none">
+  <defs>
+    <linearGradient id="p1" gradientUnits="userSpaceOnUse" x1="45" y1="0" x2="89" y2="0">
+      <stop offset="0" stop-color="#7C8291"/>
+      <stop offset="0.4" stop-color="#DDE0E6"/>
+      <stop offset="1" stop-color="#666B7B"/>
+    </linearGradient>
+    <linearGradient id="p2" gradientUnits="userSpaceOnUse" x1="0" y1="347" x2="0" y2="370">
+      <stop offset="0" stop-color="#0F1221" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#0F1221" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="p3" gradientUnits="userSpaceOnUse" x1="390" y1="0" x2="434" y2="0">
+      <stop offset="0" stop-color="#7C8291"/>
+      <stop offset="0.4" stop-color="#DDE0E6"/>
+      <stop offset="1" stop-color="#666B7B"/>
+    </linearGradient>
+    <linearGradient id="p4" gradientUnits="userSpaceOnUse" x1="0" y1="347" x2="0" y2="370">
+      <stop offset="0" stop-color="#0F1221" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#0F1221" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="p5" gradientUnits="userSpaceOnUse" x1="0" y1="75" x2="480" y2="351">
+      <stop offset="0" stop-color="#F6F7F9"/>
+      <stop offset="0.35" stop-color="#A4A9B5"/>
+      <stop offset="0.7" stop-color="#8C91A0"/>
+      <stop offset="1" stop-color="#5A6070"/>
+    </linearGradient>
+    <linearGradient id="p6" gradientUnits="userSpaceOnUse" x1="0" y1="82" x2="0" y2="344">
+      <stop offset="0" stop-color="#1B2049"/>
+      <stop offset="0.4" stop-color="#6F3866"/>
+      <stop offset="0.62" stop-color="#D0503F"/>
+      <stop offset="0.78" stop-color="#FF7A52"/>
+      <stop offset="1" stop-color="#FFBE98"/>
+    </linearGradient>
+    <clipPath id="p7">
+      <rect x="7" y="82" width="466" height="262" rx="5"/>
+    </clipPath>
+  </defs>
+  <g id="foot-left">
+    <path id="metal" d="M 64.8,347.3 L 40.3,404.6 L 59.5,404.6 L 97.7,347.3 Z" fill="url(#p1)"/>
+    <path id="contact" d="M 64.8,347.3 L 40.3,404.6 L 59.5,404.6 L 97.7,347.3 Z" fill="url(#p2)"/>
+  </g>
+  <g id="foot-right">
+    <path id="metal" d="M 415.2,347.3 L 439.6,404.6 L 420.5,404.6 L 382.3,347.3 Z" fill="url(#p3)"/>
+    <path id="contact" d="M 415.2,347.3 L 439.6,404.6 L 420.5,404.6 L 382.3,347.3 Z" fill="url(#p4)"/>
+  </g>
+  <rect id="frame" x="0" y="75" width="480" height="276" rx="12" fill="url(#p5)"/>
+  <rect id="bezel" x="4" y="79" width="472" height="268" rx="8" fill="#090B12"/>
+  <g id="screen" clip-path="url(#p7)">
+    <rect id="sky" x="7" y="82" width="466" height="262" rx="0" fill="url(#p6)"/>
+  </g>
+</svg>

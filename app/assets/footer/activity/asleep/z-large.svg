@@ -1,13 +1,13 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="34.9423" height="34.9423" viewBox="0 0 34.9423 34.9423" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="z-large">
-<path id="z-fill" d="M1.58829 1.58829H33.354V9.9268L14.0961 25.0155H33.354V33.354H1.58829V25.0155L20.8463 9.9268H1.58829V1.58829Z" fill="#FD5531" stroke-width="3.17658" stroke-linejoin="round" stroke="#FD5531"/>
-<path id="z-shading" d="M1.58829 1.58829H33.354V9.9268L14.0961 25.0155H33.354V33.354H1.58829V25.0155L20.8463 9.9268H1.58829V1.58829Z" fill="url(#paint0_linear_0_16)"/>
-</g>
-<defs>
-<linearGradient id="paint0_linear_0_16" x1="1.58829" y1="1.58829" x2="33.354" y2="33.354" gradientUnits="userSpaceOnUse">
-<stop stop-color="white" stop-opacity="0.18"/>
-<stop offset="0.5" stop-color="white" stop-opacity="0"/>
-<stop offset="1" stop-color="#0F1221" stop-opacity="0.25"/>
-</linearGradient>
-</defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 480 480" fill="none">
+  <defs>
+    <linearGradient id="p1" gradientUnits="userSpaceOnUse" x1="254.9" y1="86.3" x2="304.9" y2="211.9">
+      <stop offset="0" stop-color="#FF7454"/>
+      <stop offset="0.45" stop-color="#FD5531"/>
+      <stop offset="1" stop-color="#F04A26"/>
+    </linearGradient>
+  </defs>
+  <g id="z-large">
+    <path id="z-depth" d="M 259.4,112.8 L 362.9,90.8 L 368.7,118 L 316.4,180.6 L 379.2,167.2 L 385,194.4 L 281.4,216.4 L 275.6,189.2 L 327.9,126.7 L 265.1,140 Z" fill="#B93A1B" stroke="#B93A1B" stroke-width="10" stroke-linejoin="round"/>
+    <path id="z-face" d="M 254.9,108.3 L 358.4,86.3 L 364.2,113.5 L 311.9,176.1 L 374.7,162.7 L 380.5,189.9 L 276.9,211.9 L 271.1,184.7 L 323.4,122.2 L 260.6,135.5 Z" fill="url(#p1)" stroke="#FD5531" stroke-width="10" stroke-linejoin="round"/>
+  </g>
 </svg>

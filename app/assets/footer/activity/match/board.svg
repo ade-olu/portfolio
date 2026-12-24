@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 480 480" fill="none">
+  <defs>
+    <linearGradient id="p1" gradientUnits="userSpaceOnUse" x1="90" y1="0" x2="110" y2="0">
+      <stop offset="0" stop-color="#5A6070"/>
+      <stop offset="0.35" stop-color="#DDE0E6"/>
+      <stop offset="1" stop-color="#5A6070"/>
+    </linearGradient>
+    <linearGradient id="p2" gradientUnits="userSpaceOnUse" x1="0" y1="338" x2="0" y2="360">
+      <stop offset="0" stop-color="#0F1221" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#0F1221" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="p3" gradientUnits="userSpaceOnUse" x1="369" y1="0" x2="389" y2="0">
+      <stop offset="0" stop-color="#5A6070"/>
+      <stop offset="0.35" stop-color="#DDE0E6"/>
+      <stop offset="1" stop-color="#5A6070"/>
+    </linearGradient>
+    <linearGradient id="p4" gradientUnits="userSpaceOnUse" x1="0" y1="338" x2="0" y2="360">
+      <stop offset="0" stop-color="#0F1221" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#0F1221" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="p5" gradientUnits="userSpaceOnUse" x1="0" y1="55" x2="480" y2="341">
+      <stop offset="0" stop-color="#F6F7F9"/>
+      <stop offset="0.35" stop-color="#A4A9B5"/>
+      <stop offset="0.7" stop-color="#8C91A0"/>
+      <stop offset="1" stop-color="#5A6070"/>
+    </linearGradient>
+    <radialGradient id="p6" gradientUnits="userSpaceOnUse" cx="240" cy="190" r="300">
+      <stop offset="0" stop-color="#1D2236"/>
+      <stop offset="0.6" stop-color="#121522"/>
+      <stop offset="1" stop-color="#0A0C15"/>
+    </radialGradient>
+    <clipPath id="p7">
+      <rect x="7" y="62" width="466" height="272" rx="5"/>
+    </clipPath>
+  </defs>
+  <g id="post-left">
+    <rect id="post" x="90.8" y="338" width="18.4" height="87" rx="0" fill="url(#p1)"/>
+    <rect id="post-shadow" x="90.8" y="338" width="18.4" height="22" rx="0" fill="url(#p2)"/>
+  </g>
+  <g id="post-right">
+    <rect id="post" x="369.8" y="338" width="18.4" height="87" rx="0" fill="url(#p3)"/>
+    <rect id="post-shadow" x="369.8" y="338" width="18.4" height="22" rx="0" fill="url(#p4)"/>
+  </g>
+  <rect id="frame" x="0" y="55" width="480" height="286" rx="13" fill="url(#p5)"/>
+  <rect id="bezel" x="4" y="59" width="472" height="278" rx="9" fill="#090B12"/>
+  <g id="screen" clip-path="url(#p7)">
+    <rect id="panel" x="7" y="62" width="466" height="272" rx="0" fill="url(#p6)"/>
+  </g>
+</svg>

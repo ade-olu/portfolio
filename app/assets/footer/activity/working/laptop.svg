@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 480 480" fill="none">
+  <defs>
+    <linearGradient id="p1" gradientUnits="userSpaceOnUse" x1="26" y1="81" x2="455" y2="349">
+      <stop offset="0" stop-color="#F1F3F5"/>
+      <stop offset="0.3" stop-color="#B9BDC7"/>
+      <stop offset="0.7" stop-color="#878C9A"/>
+      <stop offset="1" stop-color="#666B7B"/>
+    </linearGradient>
+    <radialGradient id="p2" gradientUnits="userSpaceOnUse" cx="270" cy="170" r="300">
+      <stop offset="0" stop-color="#252B46"/>
+      <stop offset="0.6" stop-color="#161A2C"/>
+      <stop offset="1" stop-color="#0D101B"/>
+    </radialGradient>
+    <linearGradient id="p3" gradientUnits="userSpaceOnUse" x1="60" y1="95" x2="230" y2="250">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.13"/>
+      <stop offset="0.8" stop-color="#FFFFFF" stop-opacity="0.025"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.012"/>
+    </linearGradient>
+    <clipPath id="p4">
+      <rect x="40" y="95" width="400" height="229" rx="4"/>
+    </clipPath>
+    <linearGradient id="p5" gradientUnits="userSpaceOnUse" x1="0" y1="349" x2="0" y2="383">
+      <stop offset="0" stop-color="#1B1E2B"/>
+      <stop offset="1" stop-color="#363B4D"/>
+    </linearGradient>
+    <linearGradient id="p6" gradientUnits="userSpaceOnUse" x1="0" y1="382" x2="0" y2="399">
+      <stop offset="0" stop-color="#F6F7F9"/>
+      <stop offset="0.3" stop-color="#CED1D8"/>
+      <stop offset="1" stop-color="#747A89"/>
+    </linearGradient>
+  </defs>
+  <rect id="lid" x="26" y="81" width="429" height="268" rx="15" fill="url(#p1)"/>
+  <rect id="bezel" x="31" y="87" width="418" height="257" rx="10" fill="#090B12"/>
+  <rect id="screen" x="40" y="95" width="400" height="229" rx="4" fill="url(#p2)"/>
+  <g id="screen-content" clip-path="url(#p4)">
+    <rect id="sidebar" x="40" y="95" width="75" height="229" rx="0" fill="#FFFFFF" fill-opacity="0.045"/>
+    <rect id="sidebar-line-1" x="58" y="124" width="38" height="11" rx="5" fill="#FAFAF7" fill-opacity="0.4"/>
+    <rect id="sidebar-line-2" x="58" y="151" width="30" height="11" rx="5" fill="#FAFAF7" fill-opacity="0.26"/>
+    <rect id="sidebar-line-3" x="58" y="178" width="38" height="11" rx="5" fill="#FAFAF7" fill-opacity="0.26"/>
+    <path id="glare" d="M 40,95 L 283,95 L 122,324 L 40,324 Z" fill="url(#p3)"/>
+  </g>
+  <circle id="webcam" cx="240" cy="91" r="2.4" fill="#3A3F52"/>
+  <path id="deck" d="M 32.1,349.3 L 447.9,349.3 L 480,382.5 L 0,382.5 Z" fill="url(#p5)"/>
+  <g id="keyboard">
+    <path id="key-row-1" d="M 52.5,353 L 427.5,353 L 431.3,357 L 48.7,357 Z" fill="#0D0F19" fill-opacity="0.8"/>
+    <path id="key-row-2" d="M 46.3,359.4 L 433.7,359.4 L 437.5,363.4 L 42.5,363.4 Z" fill="#0D0F19" fill-opacity="0.8"/>
+    <path id="key-row-3" d="M 40.1,365.8 L 439.9,365.8 L 443.7,369.8 L 36.3,369.8 Z" fill="#0D0F19" fill-opacity="0.8"/>
+  </g>
+  <path id="front-edge" d="M 0,382.5 L 480,382.5 L 480,390 C 480,395.5 475,399 469,399 L 11,399 C 5,399 0,395.5 0,390 Z" fill="url(#p6)"/>
+  <path id="lid-notch" d="M 203,382.5 L 278,382.5 C 278,387 275,389 271,389 L 210,389 C 206,389 203,387 203,382.5 Z" fill="#6B7080"/>
+</svg>

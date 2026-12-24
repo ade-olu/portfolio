@@ -1,9 +1,0 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="144" height="9.96427" viewBox="0 0 144 9.96427" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path id="deck" d="M9.64285 0H134.357L144 9.96427H0L9.64285 0Z" fill="url(#paint0_linear_0_5)"/>
-<defs>
-<linearGradient id="paint0_linear_0_5" x1="0" y1="0" x2="0" y2="9.96427" gradientUnits="userSpaceOnUse">
-<stop stop-color="#2A2E3D"/>
-<stop offset="1" stop-color="#171A26"/>
-</linearGradient>
-</defs>
-</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 480 480" fill="none">
+  <defs>
+    <radialGradient id="p1" gradientUnits="userSpaceOnUse" cx="362.8" cy="212.3" r="20">
+      <stop offset="0" stop-color="#FF8568"/>
+      <stop offset="0.5" stop-color="#FD5531"/>
+      <stop offset="1" stop-color="#CF3D1A"/>
+    </radialGradient>
+  </defs>
+  <g id="face-buttons">
+    <g id="button-a">
+      <circle id="button-shadow" cx="365.8" cy="219.3" r="15.6" fill="#0F1221" fill-opacity="0.18"/>
+      <circle id="button-fill" cx="365.8" cy="217.3" r="14.8" fill="url(#p1)"/>
+      <circle id="button-highlight" cx="361.3" cy="211.8" r="4" fill="#FFFFFF" fill-opacity="0.55"/>
+    </g>
+  </g>
+</svg>

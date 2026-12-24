@@ -1,3 +1,14 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="45.8761" height="6.13274" viewBox="0 0 45.8761 6.13274" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path id="cloud-right" d="M0 6.13274C3.18584 3.90265 8.60177 2.62832 14.3363 3.58407C17.5221 -1.19469 28.354 -1.19469 31.5398 3.58407C37.2743 2.62832 42.6903 3.90265 45.8761 6.13274H0Z" fill="#FFC7AE" fill-opacity="0.35"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 480 480" fill="none">
+  <defs>
+    <linearGradient id="p1" gradientUnits="userSpaceOnUse" x1="0" y1="99" x2="0" y2="127">
+      <stop offset="0" stop-color="#A85C70"/>
+      <stop offset="1" stop-color="#FFB795"/>
+    </linearGradient>
+    <clipPath id="p2">
+      <rect x="7" y="82" width="466" height="262" rx="5"/>
+    </clipPath>
+  </defs>
+  <g id="screen" clip-path="url(#p2)">
+    <path id="cloud-right" d="M 276.1,126.4 C 286.7,119 304.8,114.7 323.9,117.9 C 334.5,102 370.6,102 381.2,117.9 C 400.4,114.7 418.4,119 429,126.4 Z" fill="url(#p1)" fill-opacity="0.6"/>
+  </g>
 </svg>

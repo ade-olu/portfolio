@@ -1,10 +1,8 @@
 <script setup lang="ts">
-defineProps<{ src?: string; inset: string }>();
+defineProps<{ src?: string }>();
 </script>
 
 <template>
-  <div class="absolute" :style="{ inset }">
-    <img v-if="src" :src="src" alt="" class="size-full" />
-    <slot />
-  </div>
+  <!-- Every layer is drawn on the full icon canvas, so they line up by themselves -->
+  <img :src="src" alt="" class="absolute inset-0 size-full" />
 </template>

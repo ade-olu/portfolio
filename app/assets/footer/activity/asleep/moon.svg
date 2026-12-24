@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 480 480" fill="none">
+  <defs>
+    <radialGradient id="p1" gradientUnits="userSpaceOnUse" cx="60" cy="340" r="340">
+      <stop offset="0" stop-color="#FFFFFC"/>
+      <stop offset="0.5" stop-color="#F4F3EE"/>
+      <stop offset="1" stop-color="#DAD9D6"/>
+    </radialGradient>
+    <radialGradient id="p2" gradientUnits="userSpaceOnUse" cx="56" cy="236" r="56">
+      <stop offset="0" stop-color="#565B70" stop-opacity="0.2"/>
+      <stop offset="0.5" stop-color="#565B70" stop-opacity="0.13999999999999999"/>
+      <stop offset="1" stop-color="#565B70" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p3" gradientUnits="userSpaceOnUse" cx="112" cy="356" r="50">
+      <stop offset="0" stop-color="#565B70" stop-opacity="0.18"/>
+      <stop offset="0.5" stop-color="#565B70" stop-opacity="0.126"/>
+      <stop offset="1" stop-color="#565B70" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p4" gradientUnits="userSpaceOnUse" cx="226" cy="436" r="56">
+      <stop offset="0" stop-color="#565B70" stop-opacity="0.18"/>
+      <stop offset="0.5" stop-color="#565B70" stop-opacity="0.126"/>
+      <stop offset="1" stop-color="#565B70" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p5" gradientUnits="userSpaceOnUse" x1="53.4" y1="327.2" x2="104.6" y2="288.8">
+      <stop offset="0" stop-color="#2C3042" stop-opacity="0.42"/>
+      <stop offset="0.45" stop-color="#2C3042" stop-opacity="0.06"/>
+      <stop offset="0.65" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="p6" gradientUnits="userSpaceOnUse" x1="134.4" y1="414.2" x2="169.6" y2="387.8">
+      <stop offset="0" stop-color="#2C3042" stop-opacity="0.42"/>
+      <stop offset="0.45" stop-color="#2C3042" stop-opacity="0.06"/>
+      <stop offset="0.65" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="p7" gradientUnits="userSpaceOnUse" x1="53.2" y1="218.6" x2="78.8" y2="199.4">
+      <stop offset="0" stop-color="#2C3042" stop-opacity="0.42"/>
+      <stop offset="0.45" stop-color="#2C3042" stop-opacity="0.06"/>
+      <stop offset="0.65" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="p8" gradientUnits="userSpaceOnUse" x1="203.2" y1="446.6" x2="220.8" y2="433.4">
+      <stop offset="0" stop-color="#2C3042" stop-opacity="0.42"/>
+      <stop offset="0.45" stop-color="#2C3042" stop-opacity="0.06"/>
+      <stop offset="0.65" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="p9" gradientUnits="userSpaceOnUse" x1="102.8" y1="267.4" x2="117.2" y2="256.6">
+      <stop offset="0" stop-color="#2C3042" stop-opacity="0.42"/>
+      <stop offset="0.45" stop-color="#2C3042" stop-opacity="0.06"/>
+      <stop offset="0.65" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="p10" gradientUnits="userSpaceOnUse" x1="32.8" y1="367.4" x2="47.2" y2="356.6">
+      <stop offset="0" stop-color="#2C3042" stop-opacity="0.42"/>
+      <stop offset="0.45" stop-color="#2C3042" stop-opacity="0.06"/>
+      <stop offset="0.65" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="p11" gradientUnits="userSpaceOnUse" x1="259.6" y1="432.8" x2="272.4" y2="423.2">
+      <stop offset="0" stop-color="#2C3042" stop-opacity="0.42"/>
+      <stop offset="0.45" stop-color="#2C3042" stop-opacity="0.06"/>
+      <stop offset="0.65" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="p12" gradientUnits="userSpaceOnUse" x1="82.4" y1="156.2" x2="93.6" y2="147.8">
+      <stop offset="0" stop-color="#2C3042" stop-opacity="0.42"/>
+      <stop offset="0.45" stop-color="#2C3042" stop-opacity="0.06"/>
+      <stop offset="0.65" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.7"/>
+    </linearGradient>
+    <radialGradient id="p13" gradientUnits="userSpaceOnUse" cx="198.5" cy="281.5" r="199">
+      <stop offset="0" stop-color="#0F1221" stop-opacity="0"/>
+      <stop offset="0.9" stop-color="#0F1221" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0F1221" stop-opacity="0.14"/>
+    </radialGradient>
+    <clipPath id="p14">
+      <path d="M 370.6,374.1 C 338.8,437.6 272.7,480 198.5,480 C 88.7,480 0,391.3 0,281.5 C 0,196.8 52.9,125.3 128.4,96.2 C 117.8,122.6 112.5,151.8 112.5,182.2 C 112.5,302.6 210.4,400.6 330.9,400.6 C 344.1,400.6 357.4,395.3 370.6,374.1 Z"/>
+    </clipPath>
+  </defs>
+  <g id="moon" clip-path="url(#p14)">
+    <path id="moon-body" d="M 370.6,374.1 C 338.8,437.6 272.7,480 198.5,480 C 88.7,480 0,391.3 0,281.5 C 0,196.8 52.9,125.3 128.4,96.2 C 117.8,122.6 112.5,151.8 112.5,182.2 C 112.5,302.6 210.4,400.6 330.9,400.6 C 344.1,400.6 357.4,395.3 370.6,374.1 Z" fill="url(#p1)"/>
+    <circle id="sea-1" cx="56" cy="236" r="56" fill="url(#p2)"/>
+    <circle id="sea-2" cx="112" cy="356" r="50" fill="url(#p3)"/>
+    <circle id="sea-3" cx="226" cy="436" r="56" fill="url(#p4)"/>
+    <g id="craters">
+      <g id="crater-1">
+        <circle id="floor" cx="79" cy="308" r="32" fill="#9A9CA6" fill-opacity="0.42"/>
+        <circle id="wall" cx="79" cy="308" r="32" fill="url(#p5)"/>
+      </g>
+      <g id="crater-2">
+        <circle id="floor" cx="152" cy="401" r="22" fill="#9A9CA6" fill-opacity="0.42"/>
+        <circle id="wall" cx="152" cy="401" r="22" fill="url(#p6)"/>
+      </g>
+      <g id="crater-3">
+        <circle id="floor" cx="66" cy="209" r="16" fill="#9A9CA6" fill-opacity="0.42"/>
+        <circle id="wall" cx="66" cy="209" r="16" fill="url(#p7)"/>
+      </g>
+      <g id="crater-4">
+        <circle id="floor" cx="212" cy="440" r="11" fill="#9A9CA6" fill-opacity="0.42"/>
+        <circle id="wall" cx="212" cy="440" r="11" fill="url(#p8)"/>
+      </g>
+      <g id="crater-5">
+        <circle id="floor" cx="110" cy="262" r="9" fill="#9A9CA6" fill-opacity="0.42"/>
+        <circle id="wall" cx="110" cy="262" r="9" fill="url(#p9)"/>
+      </g>
+      <g id="crater-6">
+        <circle id="floor" cx="40" cy="362" r="9" fill="#9A9CA6" fill-opacity="0.42"/>
+        <circle id="wall" cx="40" cy="362" r="9" fill="url(#p10)"/>
+      </g>
+      <g id="crater-7">
+        <circle id="floor" cx="266" cy="428" r="8" fill="#9A9CA6" fill-opacity="0.42"/>
+        <circle id="wall" cx="266" cy="428" r="8" fill="url(#p11)"/>
+      </g>
+      <g id="crater-8">
+        <circle id="floor" cx="88" cy="152" r="7" fill="#9A9CA6" fill-opacity="0.42"/>
+        <circle id="wall" cx="88" cy="152" r="7" fill="url(#p12)"/>
+      </g>
+    </g>
+    <path id="limb" d="M 370.6,374.1 C 338.8,437.6 272.7,480 198.5,480 C 88.7,480 0,391.3 0,281.5 C 0,196.8 52.9,125.3 128.4,96.2 C 117.8,122.6 112.5,151.8 112.5,182.2 C 112.5,302.6 210.4,400.6 330.9,400.6 C 344.1,400.6 357.4,395.3 370.6,374.1 Z" fill="url(#p13)"/>
+  </g>
+</svg>

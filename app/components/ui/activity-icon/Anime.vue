@@ -5,66 +5,61 @@ const art = byName(
     import: "default",
   }),
 );
+// x, y on the icon's 480 canvas
 const windows = [
-  "55.09% 76.11% 43.58% 22.57%",
-  "59.96% 74.34% 38.72% 24.34%",
-  "53.32% 53.1% 45.35% 45.57%",
-  "57.3% 45.13% 41.37% 53.54%",
-  "54.21% 20.8% 44.47% 77.87%",
-  "59.07% 8.41% 39.6% 90.26%",
+  [108.3, 264.4],
+  [116.8, 294],
+  [218.8, 254],
+  [257, 275],
+  [373.8, 260.2],
+  [433.3, 283.5],
+  [48, 280],
+  [232, 293],
+  [382, 274],
+  [232, 254],
+  [441, 296],
+  [108.3, 280],
+  [373.8, 288],
+  [56, 294],
+  [245, 266],
+  [218.8, 280],
 ];
 </script>
 
 <template>
   <div class="absolute inset-0">
-    <UiActivityIconLayer
-      :src="art['foot-left']"
-      inset="72.35% 79.65% 15.71% 8.4%"
-    />
-    <UiActivityIconLayer
-      :src="art['foot-right']"
-      inset="72.35% 8.41% 15.71% 79.65%"
-    />
-    <UiActivityIconLayer :src="art.frame" inset="15.71% 0 26.77% 0" />
-    <UiActivityIconLayer :src="art.screen" inset="17.04% 1.33% 28.1% 1.33%" />
+    <UiActivityIconLayer :src="art.tv" />
+    <!-- The screen's edges -->
     <div
-      class="absolute inset-0"
-      :style="maskAt(art['screen-mask']!, [17.04, 1.33, 28.1, 1.33])"
+      class="absolute inset-0 [clip-path:inset(17.08%_1.46%_28.33%_round_1%)]"
     >
       <UiActivityIconLayer
         :src="art['sun-glow']"
-        inset="36.28% 14.6% 23.89% 45.57%"
-        class="sun-glow"
+        class="sun-glow origin-[65.4%_55.8%]"
       />
-      <UiActivityIconLayer :src="art.sun" inset="48.23% 26.55% 35.84% 57.52%" />
-      <UiActivityIconLayer
-        :src="art['cloud-left']"
-        inset="30.15% 61.51% 65.26% 4.87%"
-        class="cloud-left"
-      />
-      <UiActivityIconLayer
-        :src="art['cloud-right']"
-        inset="22.07% 10.62% 73.67% 57.52%"
-        class="cloud-right"
-      />
-      <UiActivityIconLayer
-        :src="art.skyline"
-        inset="46.24% 1.33% 28.1% 1.33%"
-      />
-      <UiActivityIconLayer
-        v-for="(inset, i) in windows"
-        :key="i"
-        :src="art[`window-${i + 1}`]"
-        :inset="inset"
-        :class="`window-${i + 1}`"
-      />
-      <UiActivityIconLayer :src="art.glare" inset="17.04% 36.73% 28.1% 1.33%" />
+      <UiActivityIconLayer :src="art.sun" />
+      <UiActivityIconLayer :src="art['cloud-left']" class="cloud-left" />
+      <UiActivityIconLayer :src="art['cloud-right']" class="cloud-right" />
+      <UiActivityIconLayer :src="art.skyline" />
+      <svg viewBox="0 0 480 480" class="absolute inset-0 size-full">
+        <rect
+          v-for="([x, y], i) in windows"
+          :key="i"
+          :x="x"
+          :y="y"
+          width="6.4"
+          height="6.4"
+          fill="#FFD9B4"
+          :class="`window-${(i % 6) + 1}`"
+        />
+      </svg>
+      <UiActivityIconLayer :src="art.glare" />
     </div>
   </div>
 </template>
 
 <style scoped>
-/* Figma Motion / Anime, 4s: windows switch on one by one, the sun breathes, clouds drift */
+/* Figma Motion / Anime, 4s: windows switch on in turn, the sun breathes, clouds drift */
 @media (prefers-reduced-motion: no-preference) {
   .sun-glow {
     animation: breathe 4s ease-in-out infinite;

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 480 480" fill="none">
+  <defs>
+    <linearGradient id="p1" gradientUnits="userSpaceOnUse" x1="20" y1="64" x2="220" y2="250">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.13"/>
+      <stop offset="0.7" stop-color="#FFFFFF" stop-opacity="0.03"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.012"/>
+    </linearGradient>
+    <clipPath id="p2">
+      <rect x="7" y="62" width="466" height="272" rx="5"/>
+    </clipPath>
+  </defs>
+  <g id="screen" clip-path="url(#p2)">
+    <path id="glare" d="M 7,62 L 306,62 L 122,334 L 7,334 Z" fill="url(#p1)"/>
+  </g>
+</svg>

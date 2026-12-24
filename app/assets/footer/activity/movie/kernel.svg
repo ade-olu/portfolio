@@ -1,13 +1,41 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20.2928" height="20.2928" viewBox="0 0 20.2928 20.2928" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="kernel">
-<path id="kernel-fill" d="M10.1464 20.2928C15.7501 20.2928 20.2928 15.7501 20.2928 10.1464C20.2928 4.5427 15.7501 0 10.1464 0C4.54269 0 0 4.5427 0 10.1464C0 15.7501 4.54269 20.2928 10.1464 20.2928Z" fill="#FFF3DC"/>
-<path id="kernel-shading" d="M10.1464 20.2928C15.7501 20.2928 20.2928 15.7501 20.2928 10.1464C20.2928 4.5427 15.7501 0 10.1464 0C4.54269 0 0 4.5427 0 10.1464C0 15.7501 4.54269 20.2928 10.1464 20.2928Z" fill="url(#paint0_radial_0_19)"/>
-</g>
-<defs>
-<radialGradient id="paint0_radial_0_19" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(7.10248 6.08784) scale(15.2196 15.2196)">
-<stop stop-color="#8A5A1C" stop-opacity="0"/>
-<stop offset="0.5" stop-color="#8A5A1C" stop-opacity="0"/>
-<stop offset="1" stop-color="#8A5A1C" stop-opacity="0.35"/>
-</radialGradient>
-</defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 480 480" fill="none">
+  <defs>
+    <radialGradient id="p1" gradientUnits="userSpaceOnUse" cx="373.1" cy="38.5" r="29.7">
+      <stop offset="0" stop-color="#FFFBF0"/>
+      <stop offset="0.5" stop-color="#FFF1D6"/>
+      <stop offset="0.78" stop-color="#F3DAAB"/>
+      <stop offset="1" stop-color="#D3A15C"/>
+    </radialGradient>
+    <radialGradient id="p2" gradientUnits="userSpaceOnUse" cx="392.8" cy="33.2" r="29.7">
+      <stop offset="0" stop-color="#FFFBF0"/>
+      <stop offset="0.5" stop-color="#FFF1D6"/>
+      <stop offset="0.78" stop-color="#F3DAAB"/>
+      <stop offset="1" stop-color="#D3A15C"/>
+    </radialGradient>
+    <radialGradient id="p3" gradientUnits="userSpaceOnUse" cx="367.3" cy="20.5" r="29.7">
+      <stop offset="0" stop-color="#FFFBF0"/>
+      <stop offset="0.5" stop-color="#FFF1D6"/>
+      <stop offset="0.78" stop-color="#F3DAAB"/>
+      <stop offset="1" stop-color="#D3A15C"/>
+    </radialGradient>
+    <radialGradient id="p4" gradientUnits="userSpaceOnUse" cx="387" cy="15.3" r="29.7">
+      <stop offset="0" stop-color="#FFFBF0"/>
+      <stop offset="0.5" stop-color="#FFF1D6"/>
+      <stop offset="0.78" stop-color="#F3DAAB"/>
+      <stop offset="1" stop-color="#D3A15C"/>
+    </radialGradient>
+    <radialGradient id="p5" gradientUnits="userSpaceOnUse" cx="379.7" cy="26.1" r="24.8">
+      <stop offset="0" stop-color="#FFFBF0"/>
+      <stop offset="0.5" stop-color="#FFF1D6"/>
+      <stop offset="0.78" stop-color="#F3DAAB"/>
+      <stop offset="1" stop-color="#D3A15C"/>
+    </radialGradient>
+  </defs>
+  <g id="kernel">
+    <circle id="lobe-1" cx="379" cy="45.6" r="19.8" fill="url(#p1)"/>
+    <circle id="lobe-2" cx="398.7" cy="40.3" r="19.8" fill="url(#p2)"/>
+    <circle id="lobe-3" cx="373.3" cy="27.7" r="19.8" fill="url(#p3)"/>
+    <circle id="lobe-4" cx="393" cy="22.4" r="19.8" fill="url(#p4)"/>
+    <circle id="lobe-5" cx="384.7" cy="32" r="16.5" fill="url(#p5)"/>
+  </g>
 </svg>

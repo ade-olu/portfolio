@@ -1,90 +1,56 @@
 <script setup lang="ts">
-const art = byName(
-  import.meta.glob("~/assets/footer/activity/working/*.svg", {
-    eager: true,
-    import: "default",
-  }),
-);
-// In the preview's 3x px, like the keyframes
+import laptop from "~/assets/footer/activity/working/laptop.svg";
+
+// On the icon's 480 canvas, like the art
 const lines = [
-  { x: 43.07, y: 38.89, width: 32.14, opacity: 0.75 },
-  { x: 51.11, y: 50.47, width: 45, opacity: 0.4 },
-  { x: 51.11, y: 62.04, width: 28.93, opacity: 0.55 },
-  { x: 43.07, y: 73.61, width: 22.5, opacity: 0.75 },
+  [
+    { x: 144, width: 46, fill: "#FF8A6B" },
+    { x: 198, width: 54, opacity: 0.75 },
+  ],
+  [
+    { x: 170, width: 96, opacity: 0.45 },
+    { x: 274, width: 44, opacity: 0.7 },
+  ],
+  [{ x: 170, width: 70, opacity: 0.6 }],
+  [{ x: 144, width: 75, opacity: 0.78 }],
 ];
 </script>
 
 <template>
   <div class="absolute inset-0">
-    <UiActivityIconLayer :src="art.lid" inset="16.96% 5.36% 27.23% 5.36%" />
-    <UiActivityIconLayer :src="art.bezel" inset="18.08% 6.47% 28.35% 6.47%" />
-    <UiActivityIconLayer :src="art.screen" inset="19.87% 8.26% 32.36% 8.26%" />
-    <div
-      class="absolute inset-0"
-      :style="maskAt(art['screen-mask']!, [19.87, 8.26, 32.36, 8.26])"
-    >
-      <UiActivityIconLayer
-        :src="art.sidebar"
-        inset="19.87% 76.11% 32.36% 8.26%"
-      />
-      <UiActivityIconLayer
-        :src="art['sidebar-line-1']"
-        inset="25.89% 79.91% 71.87% 12.06%"
-      />
-      <UiActivityIconLayer
-        :src="art['sidebar-line-2']"
-        inset="31.48% 81.25% 66.29% 12.06%"
-      />
-      <UiActivityIconLayer
-        :src="art['sidebar-line-3']"
-        inset="37.06% 79.91% 60.71% 12.06%"
-      />
-      <!-- One SVG, or the browser rounds each piece and the cursor sits too high -->
-      <svg viewBox="0 0 144 144" class="absolute inset-0 size-full [--u:1px]">
-        <g class="code-lines" fill="#FAFAF7">
+    <UiActivityIconLayer :src="laptop" />
+    <!-- One SVG, or the browser rounds each piece and the cursor sits too high -->
+    <svg viewBox="0 0 480 480" class="absolute inset-0 size-full">
+      <g class="code-lines" fill="#FAFAF7">
+        <g
+          v-for="(words, i) in lines"
+          :key="i"
+          :class="`code-line code-line-${i + 1}`"
+        >
           <rect
-            v-for="({ opacity, ...line }, i) in lines"
-            :key="i"
-            v-bind="line"
-            height="4.5"
-            rx="2.25"
-            :fill-opacity="opacity"
-            :class="`code-line code-line-${i + 1}`"
+            v-for="word in words"
+            :key="word.x"
+            v-bind="word"
+            :y="130 + i * 37.5"
+            height="15"
+            rx="7"
           />
         </g>
-        <rect
-          x="70.07"
-          y="71.36"
-          width="4.5"
-          height="9"
-          rx="1.29"
-          class="cursor fill-(--color-bg-accent)"
-        />
-      </svg>
-      <UiActivityIconLayer
-        :src="art.glare"
-        inset="19.87% 41.07% 32.36% 8.26%"
+      </g>
+      <rect
+        x="233.5"
+        y="235"
+        width="15"
+        height="30"
+        rx="3"
+        class="cursor fill-(--color-bg-accent)"
       />
-    </div>
-    <UiActivityIconLayer
-      :src="art.webcam"
-      inset="18.42% 49.44% 80.47% 49.44%"
-    />
-    <UiActivityIconLayer :src="art.deck" inset="72.77% 0 20.31% 0" />
-    <UiActivityIconLayer
-      :src="art['deck-sheen']"
-      inset="75.22% 26.34% 22.55% 26.34%"
-    />
-    <UiActivityIconLayer :src="art['front-edge']" inset="79.69% 0 16.96% 0" />
-    <UiActivityIconLayer
-      :src="art['lid-notch']"
-      inset="79.69% 42.19% 18.97% 42.19%"
-    />
+    </svg>
   </div>
 </template>
 
 <style scoped>
-/* Figma Motion / Working: lines type in 400ms apart, the cursor follows, 3s loop. Offsets are in the preview's 3x px (--u) */
+/* Figma Motion / Working: lines type in 400ms apart, the cursor follows, 3s loop. Offsets are on the 480 canvas */
 @media (prefers-reduced-motion: no-preference) {
   .code-lines {
     animation: retype 3s infinite;
@@ -190,31 +156,31 @@ const lines = [
 @keyframes cursor-move {
   0%,
   6.67% {
-    translate: calc(-22.5 * var(--u)) calc(-34.715 * var(--u));
+    translate: -75px -112.5px;
     animation-timing-function: ease-out;
   }
   18.33%,
   19.99% {
-    translate: calc(9.643 * var(--u)) calc(-34.715 * var(--u));
+    translate: 33px -112.5px;
   }
   20% {
-    translate: calc(-14.464 * var(--u)) calc(-23.143 * var(--u));
+    translate: -49px -75px;
     animation-timing-function: ease-out;
   }
   31.67%,
   33.32% {
-    translate: calc(30.536 * var(--u)) calc(-23.143 * var(--u));
+    translate: 99px -75px;
   }
   33.33% {
-    translate: calc(-14.464 * var(--u)) calc(-11.572 * var(--u));
+    translate: -49px -37.5px;
     animation-timing-function: ease-out;
   }
   45%,
   46.66% {
-    translate: calc(14.464 * var(--u)) calc(-11.572 * var(--u));
+    translate: 21px -37.5px;
   }
   46.67% {
-    translate: calc(-22.5 * var(--u)) 0;
+    translate: -75px 0;
     animation-timing-function: ease-out;
   }
   58.33%,
@@ -223,7 +189,7 @@ const lines = [
   }
   98.33%,
   100% {
-    translate: calc(-22.5 * var(--u)) calc(-34.715 * var(--u));
+    translate: -75px -112.5px;
   }
 }
 

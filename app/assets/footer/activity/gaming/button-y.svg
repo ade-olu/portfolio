@@ -1,6 +1,16 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="8.89775" height="8.89775" viewBox="0 0 8.89775 8.89775" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="button-y">
-<path id="button-fill" d="M4.44888 8.89775C6.90592 8.89775 8.89775 6.90592 8.89775 4.44888C8.89775 1.99183 6.90592 0 4.44888 0C1.99183 0 0 1.99183 0 4.44888C0 6.90592 1.99183 8.89775 4.44888 8.89775Z" fill="#0F1221"/>
-<path id="button-highlight" d="M3.02948 4.27185C3.81574 4.27185 4.45311 3.63445 4.45311 2.8482C4.45311 2.06194 3.81574 1.42456 3.02948 1.42456C2.24323 1.42456 1.60583 2.06194 1.60583 2.8482C1.60583 3.63445 2.24323 4.27185 3.02948 4.27185Z" fill="white" fill-opacity="0.25"/>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 480 480" fill="none">
+  <defs>
+    <radialGradient id="p1" gradientUnits="userSpaceOnUse" cx="362.8" cy="155.3" r="20">
+      <stop offset="0" stop-color="#434A62"/>
+      <stop offset="0.5" stop-color="#1A1F30"/>
+      <stop offset="1" stop-color="#0B0D17"/>
+    </radialGradient>
+  </defs>
+  <g id="face-buttons">
+    <g id="button-y">
+      <circle id="button-shadow" cx="365.8" cy="162.3" r="15.6" fill="#0F1221" fill-opacity="0.18"/>
+      <circle id="button-fill" cx="365.8" cy="160.3" r="14.8" fill="url(#p1)"/>
+      <circle id="button-highlight" cx="361.3" cy="154.8" r="4" fill="#FFFFFF" fill-opacity="0.3"/>
+    </g>
+  </g>
 </svg>
