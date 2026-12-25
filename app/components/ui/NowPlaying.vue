@@ -51,7 +51,7 @@ const label = computed(() => {
 // Ring fills clockwise from the top
 const ringOffset = computed(() => 1 - preview.progress.value);
 
-// A cover that fails to load leaves the orange sleeve
+// A cover that fails to load leaves the plain sleeve
 const coverFailed = ref(false);
 const showCover = computed(
   () => Boolean(shownCover.value) && !coverFailed.value,
@@ -227,10 +227,10 @@ const badgeClass =
           />
         </svg>
       </span>
-      <!-- Orange only without a cover, or it shows at the rounded corners -->
+      <!-- Dark only without a cover, or it shows at the rounded corners -->
       <span
         class="relative block size-48 overflow-hidden rounded-4 shadow-sleeve"
-        :class="{ 'bg-accent': !showCover && !leavingCover }"
+        :class="{ 'bg-(--neutral-700)': !showCover && !leavingCover }"
       >
         <img
           v-if="leavingCover"
