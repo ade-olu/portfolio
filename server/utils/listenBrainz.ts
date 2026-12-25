@@ -41,8 +41,10 @@ export function toListen(
   const credited = track.mbid_mapping?.artists?.[0]?.artist_credit_name;
   return {
     playing,
-    title: cleanTitle(track.track_name),
-    artist: knownArtistName(credited ?? primaryArtist(track.artist_name)),
+    ...realSongName({
+      title: cleanTitle(track.track_name),
+      artist: knownArtistName(credited ?? primaryArtist(track.artist_name)),
+    }),
     releaseId: track.mbid_mapping?.release_mbid,
     album: track.release_name,
     playedAt: playing ? undefined : listenedAt && listenedAt * 1000,
