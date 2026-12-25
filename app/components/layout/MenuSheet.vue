@@ -128,7 +128,7 @@ function onPointerUp() {
             :to="resumeUrl"
             size="large"
             icon
-            class="w-full"
+            class="w-full md:w-auto"
             target="_blank"
             rel="noopener"
           >
