@@ -21,10 +21,10 @@ const { time } = useMarylandTime();
       <div class="flex flex-col gap-16 md:gap-24">
         <!-- Smaller on laptops so the buttons stay above the fold -->
         <h1
-          class="text-display-44 text-primary xs:text-display-48 xs:whitespace-nowrap min-[26.25rem]:text-display-56 md:text-display-72 lg:text-display-64 min-[90rem]:text-display-80"
+          class="text-display-40 text-primary xs:text-display-44 xs:whitespace-nowrap min-[23.4375rem]:text-display-48 min-[26.875rem]:text-display-56 md:text-display-72 lg:text-display-64 min-[90rem]:text-display-80"
         >
-          A designer<br />
-          fluent in <span class="text-accent">code</span>.
+          I design and<br />
+          <span class="text-accent">build</span> products.
         </h1>
 
         <div class="flex flex-col gap-32 md:gap-40">
