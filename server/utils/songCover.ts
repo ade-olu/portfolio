@@ -1,4 +1,4 @@
-// Album cover from Deezer, iTunes or the Cover Art Archive; null leaves the orange sleeve.
+// Album cover from Deezer, iTunes or the Cover Art Archive; null leaves the plain sleeve.
 // Kept a day per song, so Deezer is asked once per song, not every 30s.
 // If a request failed and nothing was found it throws, so the next one tries again.
 export const songCover = defineCachedFunction(
