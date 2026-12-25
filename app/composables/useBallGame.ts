@@ -68,7 +68,7 @@ export function useBallGame(
     isLeaving = false;
     canReset.value = false;
     netBulge.value = stillNet;
-    isPhone.value = !matchMedia("(min-width: 48rem)").matches;
+    isPhone.value = !matchMedia("(min-width: 46.5rem)").matches;
     ballSize = isPhone.value ? ballSizes.phone : ballSizes.desktop;
     // Measured without its moves, so this is always the kick-off spot
     ball.value.removeAttribute("style");

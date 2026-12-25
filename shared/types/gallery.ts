@@ -31,7 +31,7 @@ export interface Gallery {
   title: string;
   summary: string;
   pieces: GalleryPiece[];
-  // Pieces per row: desktop from 768px, then phones
+  // Pieces per row: desktop from 744px, then phones
   rows: number[];
   phoneRows: number[];
 }

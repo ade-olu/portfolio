@@ -53,7 +53,7 @@ const label = useCursorLabel(() => ({
   line-height: 1.08;
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 46.5rem) {
   .email {
     font-size: 7.33cqi;
     line-height: 1;

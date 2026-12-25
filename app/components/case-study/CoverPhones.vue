@@ -45,8 +45,8 @@ const positions = ["phone-left", "phone-center", "phone-right"];
   left: calc(50% - 3rem);
 }
 
-/* From 768px: placed like the 1280 Figma cover and scaled with it */
-@media (min-width: 48rem) {
+/* From 744px: placed like the 1280 Figma cover and scaled with it */
+@media (min-width: 46.5rem) {
   .phone-left,
   .phone-right {
     --w: calc(260 / 1280 * 100cqw);

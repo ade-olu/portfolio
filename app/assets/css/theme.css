@@ -16,8 +16,9 @@
   --font-*: initial;
   --container-*: initial;
 
-  /* Tailwind default breakpoints plus xs at 360px */
+  /* Tailwind default breakpoints, plus xs at 360px and md at 744px for the iPad mini */
   --breakpoint-xs: 22.5rem;
+  --breakpoint-md: 46.5rem;
 
   --container-content: 80rem; /* 1280 page content */
   --container-visual: 59.5rem; /* 952 case study visuals */

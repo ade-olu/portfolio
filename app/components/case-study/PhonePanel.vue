@@ -5,7 +5,7 @@ defineProps<{ screen: CaseStudyScreen }>();
 <template>
   <!--
     One phone cut off by the panel bottom. Phones: a 240 phone, 48 from the top (closer to its wide side space than 24), centered in a 440 tall panel.
-    From 768px: 24 in from the top and sides, and the 296/440 shape keeps the crop at any width
+    From 744px: 24 in from the top and sides, and the 296/440 shape keeps the crop at any width
   -->
   <div
     class="flex h-[27.5rem] justify-center overflow-hidden rounded-16 bg-subtle pt-48 md:block md:aspect-296/440 md:h-auto md:px-24 md:pt-24"

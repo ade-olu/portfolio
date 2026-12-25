@@ -5,7 +5,7 @@ const { gallery } = defineProps<{ gallery: Gallery }>();
 
 const lightbox = useTemplateRef("lightbox");
 const label = useCursorLabel(() => ({ text: "View full size" }));
-const onPhone = useMediaQuery("(max-width: 47.99rem)");
+const onPhone = useMediaQuery("(max-width: 46.49rem)");
 
 const phoneOrder = computed(() =>
   gallery.pieces
@@ -172,7 +172,7 @@ function open(piece: GalleryPiece, event: MouseEvent) {
   );
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 46.5rem) {
   .tile {
     order: 0;
     aspect-ratio: var(--aspect);

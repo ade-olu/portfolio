@@ -7,7 +7,7 @@ defineProps<{
 </script>
 
 <template>
-  <!-- Stacked on phones, one row from 768px -->
+  <!-- Stacked on phones, one row from 744px -->
   <div
     v-reveal
     class="flex flex-col gap-24 rounded-16 bg-subtle px-24 py-32 md:flex-row md:items-center md:justify-between md:pr-32 md:pl-40"

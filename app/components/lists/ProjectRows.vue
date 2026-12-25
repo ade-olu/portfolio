@@ -54,7 +54,7 @@ function onFocusOut(e: FocusEvent) {
 }
 
 onMounted(() => {
-  desktop = matchMedia("(min-width: 48rem)");
+  desktop = matchMedia("(min-width: 46.5rem)");
   canHover = matchMedia("(hover: hover)").matches;
   // Keep the pill on its row when the layout changes under it
   observer = new ResizeObserver(() => {
@@ -142,7 +142,7 @@ li.is-enter {
   }
 }
 
-@media (max-width: 47.99rem) {
+@media (max-width: 46.49rem) {
   .rows::before {
     display: none;
   }

@@ -2,7 +2,7 @@
 export interface Thumbnail extends LightboxItem {
   // Shown whole in its panel (journey maps); otherwise cut off by the panel bottom (personas)
   whole?: boolean;
-  // Shown whole on phones only, cut off from 768px
+  // Shown whole on phones only, cut off from 744px
   wholeOnPhones?: boolean;
   // Spans both columns on phones
   wide?: boolean;
@@ -16,7 +16,7 @@ const { flow = "column", columns = 3 } = defineProps<{
   items: Thumbnail[];
   // Phone order: "column" puts each persona beside its map, "row" fills two per row
   flow?: "column" | "row";
-  // Columns from 768px; two for before/after pairs
+  // Columns from 744px; two for before/after pairs
   columns?: 2 | 3;
 }>();
 
@@ -52,7 +52,7 @@ function open(index: number, event: MouseEvent) {
 
 <template>
   <!--
-    Three (or two) per row from 768px; two columns on phones, filled down each
+    Three (or two) per row from 744px; two columns on phones, filled down each
     column (each persona beside its map) or across each row
   -->
   <ul

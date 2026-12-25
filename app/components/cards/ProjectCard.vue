@@ -98,7 +98,7 @@ const mockupClass = computed(() => {
 <style scoped>
 /* Phones: the mockup rises 16px into place as the card scrolls up to the middle */
 @supports (animation-timeline: view()) {
-  @media (max-width: 47.99rem) and (prefers-reduced-motion: no-preference) {
+  @media (max-width: 46.49rem) and (prefers-reduced-motion: no-preference) {
     .cover {
       view-timeline-name: --card-cover;
     }
@@ -141,7 +141,7 @@ const mockupClass = computed(() => {
   left: calc(94 / 312 * 100cqw);
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 46.5rem) {
   .phone-left,
   .phone-right {
     --w: calc(139 / 480 * 100cqw);

@@ -44,7 +44,7 @@ const label = useCursorLabel(() => ({ text: row.label, locked: row.locked }));
       aria-hidden="true"
     >
       <picture v-if="row.thumb.kind === 'image'" class="block size-full">
-        <source media="(min-width: 48rem)" :srcset="row.thumb.desktop" />
+        <source media="(min-width: 46.5rem)" :srcset="row.thumb.desktop" />
         <img
           :src="row.thumb.mobile"
           alt=""
@@ -134,7 +134,7 @@ const label = useCursorLabel(() => ({ text: row.label, locked: row.locked }));
   height: 2.25rem;
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 46.5rem) {
   .thumb {
     width: 4rem;
     height: 2.5rem;
@@ -166,19 +166,19 @@ const label = useCursorLabel(() => ({ text: row.label, locked: row.locked }));
 
 /* The row above drops its divider too, so the pill has no line on top
    (descendant, not child: each row sits in a reveal wrapper) */
-@media (min-width: 48rem) {
+@media (min-width: 46.5rem) {
   li:has(+ li .row:focus-visible) .row {
     border-color: transparent;
   }
 }
-@media (min-width: 48rem) and (hover: hover) {
+@media (min-width: 46.5rem) and (hover: hover) {
   li:has(+ li .row:hover) .row {
     border-color: transparent;
   }
 }
 
 /* Mouse users: the thumbnail slides in on hover */
-@media (min-width: 48rem) and (hover: hover) {
+@media (min-width: 46.5rem) and (hover: hover) {
   .thumb {
     width: 0;
     /* Eats 4px of the row padding so hover never changes the height */
