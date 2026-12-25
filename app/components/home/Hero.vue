@@ -32,8 +32,8 @@ const { time } = useMarylandTime();
             class="text-body-16 text-secondary md:w-[36rem] lg:w-[26rem] min-[90rem]:w-[28rem]"
           >
             I’m Oluwatobiloba Adegbaju, but you can call me Tobi. I’m a product
-            designer and web developer who also works with data. I love creating
-            intuitive digital experiences for people.
+            designer and web developer who also works with data. I take ideas
+            from a blank canvas to websites and apps that feel intuitive.
           </p>
           <!-- Phones: the two buttons share the row like Figma -->
           <div class="flex flex-wrap gap-16">
