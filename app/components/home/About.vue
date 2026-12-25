@@ -6,25 +6,23 @@
     <UiSectionHeading v-reveal>About</UiSectionHeading>
     <div v-reveal class="grid gap-40 lg:grid-cols-2 lg:gap-32">
       <p class="text-heading-32 text-primary md:text-heading-40">
-        I sit between design, code and data.
+        I came to design through code.
       </p>
       <div class="flex flex-col gap-40">
         <div class="prose-flow text-body-16 text-secondary">
           <p>
-            I’m Tobi. I design websites and apps, build them in code and work
-            with the data behind them.
-          </p>
-          <p>
-            It started with code. I had websites I wanted to build but no one to
-            design them, so I learned to do it myself, one pixel at a time.
+            I’m Tobi, a product designer and web developer. Early on, I had
+            websites I wanted to build but no one to design them, so I learned
+            to do it myself, one pixel at a time. Now I do both, often on the
+            same project.
           </p>
           <p>
             Every idea starts as a mix of overthinking, research, inspiration
-            from anywhere and sometimes a quick sketch. Then I’m the one nudging
-            a button 2px until it feels right.
+            from anywhere and sometimes a quick sketch. It usually ends with me
+            nudging a button 2px until it feels right.
           </p>
           <p>
-            There’s usually music on while I work, and if Barça is playing, I’m
+            There’s always music on while I work, and if Barça is playing, I’m
             probably not working.
           </p>
         </div>
