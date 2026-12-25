@@ -34,10 +34,17 @@ export default defineEventHandler(async (event): Promise<Listening | null> => {
   const { listenbrainzUser } = useRuntimeConfig();
   if (!listenbrainzUser) return null;
 
-  const sent = await sentSongOn().catch(() => null);
-  if (sent) return sent;
-
   const outOfTime = wait(answerWithinMs);
+  // Like a slow cover below, one found late comes with the next refresh
+  const withMissingParts = async (song: Listening) => {
+    const complete = completeSong(song).catch(() => song);
+    event.waitUntil(complete);
+    return (await Promise.race([complete, outOfTime])) ?? song;
+  };
+
+  const sent = await sentSongOn().catch(() => null);
+  if (sent) return withMissingParts(sent);
+
   const lookup = currentListen(listenbrainzUser).catch((error) => {
     console.warn("ListenBrainz failed:", error?.cause ?? error);
     return null;
@@ -52,10 +59,13 @@ export default defineEventHandler(async (event): Promise<Listening | null> => {
   );
 
   const listen = await Promise.race([lookup, outOfTime]);
-  if (!listen) return savedSong(playingForMs).catch(() => null);
+  if (!listen) {
+    const song = await savedSong(playingForMs).catch(() => null);
+    return song && withMissingParts(song);
+  }
 
   const newer = await Promise.race([newerSong, outOfTime]);
-  if (newer) return newer;
+  if (newer) return withMissingParts(newer);
 
   const song = await Promise.race([fullLookup, outOfTime]);
   // A slow cover doesn't hold back the song; it comes with the next refresh

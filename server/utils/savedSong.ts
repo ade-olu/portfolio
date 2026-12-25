@@ -54,6 +54,26 @@ export async function saveSentSong(
   await writeSong({ ...song, playedAt: startedAt, endsAt });
 }
 
+// Looks again for a cover or preview that wasn't found when the song was saved
+export async function completeSong(song: Listening): Promise<Listening> {
+  if (song.cover && song.previewId) return song;
+  const { title, artist, state } = song;
+  const found = await withCover({
+    title,
+    artist,
+    playing: state === "playing",
+  });
+  const cover = song.cover ?? found.cover;
+  const previewId = song.previewId ?? found.previewId;
+  if (cover === song.cover && previewId === song.previewId) return song;
+
+  // Another song may have come in since
+  const current = await readSong();
+  if (current?.title === title && current.artist === artist)
+    await writeSong({ ...current, cover, previewId });
+  return { ...song, cover, previewId };
+}
+
 // Still "playing" until it ends, or if it was on within the last playingForMs
 export async function savedSong(
   playingForMs: number,
