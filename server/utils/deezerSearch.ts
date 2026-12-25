@@ -19,7 +19,10 @@ async function searchDeezer(query: string, title: string, artist: string) {
     { query: { q: query, limit: 10 } },
   );
 
-  return (found.data ?? []).filter((track) =>
+  // Deezer's errors, like too many requests, come as a 200 without data
+  if (!found.data) throw new Error("Deezer refused the search");
+
+  return found.data.filter((track) =>
     isSameSong(
       { title, artist },
       { title: track.title, artist: track.artist.name },
