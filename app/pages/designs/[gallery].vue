@@ -15,7 +15,7 @@ const route = useRoute("designs-gallery");
 const gallery = computed(() => galleries[route.params.gallery as GalleryId]);
 
 useSeoMeta({
-  title: () => `${gallery.value.title} - Oluwatobiloba Adegbaju`,
+  title: () => `${gallery.value.title} — Oluwatobiloba Adegbaju`,
   description: () => gallery.value.summary,
 });
 </script>

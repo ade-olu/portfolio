@@ -12,7 +12,7 @@ import {
 
 definePageMeta({ scrollProgress: true });
 useSeoMeta({
-  title: "FootySeasons - Oluwatobiloba Adegbaju",
+  title: "FootySeasons — Oluwatobiloba Adegbaju",
   description: "Football stats for Europe’s top 5 leagues, season by season.",
 });
 

@@ -13,7 +13,7 @@ import {
 definePageMeta({ scrollProgress: true });
 
 useSeoMeta({
-  title: "LivePerson risk assessment - Oluwatobiloba Adegbaju",
+  title: "LivePerson risk assessment — Oluwatobiloba Adegbaju",
   description:
     "What a cyberattack could cost LivePerson, and which fixes would save the most.",
 });

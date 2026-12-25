@@ -61,7 +61,7 @@ export default defineNuxtConfig({
     viewTransition: { enabled: true, types: ["page"] },
     head: {
       htmlAttrs: { lang: "en" },
-      title: "Oluwatobiloba Adegbaju - Product Designer & Web Developer",
+      title: "Oluwatobiloba Adegbaju — Product Designer & Web Developer",
       link: [{ rel: "icon", type: "image/svg+xml", href: "/logo.svg" }],
     },
   },

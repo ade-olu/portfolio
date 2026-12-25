@@ -16,7 +16,7 @@ import {
 definePageMeta({ scrollProgress: true });
 
 useSeoMeta({
-  title: "TalkEase - Oluwatobiloba Adegbaju",
+  title: "TalkEase — Oluwatobiloba Adegbaju",
   description:
     "Translation for face-to-face conversations, with one phone between two people.",
 });

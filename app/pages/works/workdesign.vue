@@ -21,7 +21,7 @@ import {
 definePageMeta({ scrollProgress: true });
 
 useSeoMeta({
-  title: "Work Design - Oluwatobiloba Adegbaju",
+  title: "Work Design — Oluwatobiloba Adegbaju",
   description: "UX research and a redesign for a workplace magazine’s website.",
 });
 </script>

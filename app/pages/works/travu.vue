@@ -12,7 +12,7 @@ import {
 definePageMeta({ scrollProgress: true });
 
 useSeoMeta({
-  title: "Travu - Oluwatobiloba Adegbaju",
+  title: "Travu — Oluwatobiloba Adegbaju",
   description: "Travel planning and booking, all in one place.",
 });
 </script>
