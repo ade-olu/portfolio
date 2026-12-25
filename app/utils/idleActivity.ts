@@ -10,7 +10,7 @@ const marylandParts = new Intl.DateTimeFormat("en-US", {
   day: "numeric",
 });
 
-// Evenings and weekends rotate by day, so a visitor sees the same one all day
+// Evenings, weekends and holidays rotate by day, so a visitor sees the same one all day
 const freeTime: IdleActivity[] = ["movie", "anime", "gaming"];
 
 // Long enough that a pause between songs doesn't change the line
@@ -28,16 +28,18 @@ export function idleActivity(now: Date, musicOn: boolean): IdleActivity {
     marylandParts.formatToParts(now).map(({ type, value }) => [type, value]),
   );
   const hour = Number(parts.hour);
-  const weekday = !["Sat", "Sun"].includes(parts.weekday ?? "");
+  const today = new Date(
+    Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day)),
+  );
+  const weekend = ["Sat", "Sun"].includes(parts.weekday ?? "");
+  const night = hour >= 1 && hour < 8;
 
-  if (hour >= 1 && hour < 8) return musicOn ? "working" : "asleep";
-  if (weekday && hour >= 9 && hour < 17) return "working";
+  if (night && !musicOn) return "asleep";
+  const workTime = night || (!weekend && hour >= 9 && hour < 17);
+  if (workTime && !isHoliday(today)) return "working";
   if (musicOn) return "gaming";
 
   // Midnight to 1 AM still belongs to the evening before
-  const day =
-    Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day)) /
-      86_400_000 -
-    (hour < 1 ? 1 : 0);
+  const day = today.getTime() / 86_400_000 - (hour < 1 ? 1 : 0);
   return freeTime[day % freeTime.length]!;
 }
