@@ -1,4 +1,4 @@
-// Hover and footer ball sounds made with Web Audio, no audio files; times in seconds
+// Hover, toggle and footer ball sounds made with Web Audio, no audio files; times in seconds
 
 // A tone or filtered noise
 type Source = { tone: OscillatorType } | { noise: BiquadFilterType; q: number };
@@ -77,6 +77,37 @@ export const recipes: Record<SoundName, Recipe> = {
         attack: 0.001,
         decay: 0.015,
         peak: 0.08,
+      },
+    ],
+  },
+  // Navbar toggles: two bright clicks, a low note would sound like the ball's kick
+  toggle: {
+    layers: [
+      {
+        noise: "bandpass",
+        hz: 3600,
+        q: 1.8,
+        attack: 0.001,
+        decay: 0.009,
+        peak: 0.26,
+      },
+      { tone: "triangle", hz: 1900, attack: 0.001, decay: 0.02, peak: 0.065 },
+      {
+        noise: "bandpass",
+        hz: 4800,
+        q: 1.8,
+        offset: 0.045,
+        attack: 0.001,
+        decay: 0.008,
+        peak: 0.18,
+      },
+      {
+        tone: "triangle",
+        hz: 2500,
+        offset: 0.045,
+        attack: 0.001,
+        decay: 0.018,
+        peak: 0.045,
       },
     ],
   },

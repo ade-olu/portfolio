@@ -52,8 +52,10 @@ export function useSound() {
 
   function toggle() {
     enabled.value = !isOn.value;
-    if (enabled.value) start();
-    else {
+    if (enabled.value) {
+      start();
+      play("toggle");
+    } else {
       preview.pause();
       stopCheer?.();
     }

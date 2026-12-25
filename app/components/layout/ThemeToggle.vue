@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const colorMode = useColorMode();
+const { play } = useSound();
 
 // The server can't know the mode, so aria-pressed is set once mounted (hydration skips attributes)
 const mounted = ref(false);
@@ -15,6 +16,7 @@ function choose(mode: "light" | "dark") {
 
 // The new mode grows out of the toggle in a circle
 async function toggle(event: MouseEvent) {
+  play("toggle");
   const next = colorMode.value === "dark" ? "light" : "dark";
   if (!document.startViewTransition || prefersReducedMotion()) {
     choose(next);

@@ -10,4 +10,4 @@ export type HoverSound =
 
 export type BallSound = "kick" | "net" | "goal" | "post";
 
-export type SoundName = HoverSound | BallSound;
+export type SoundName = HoverSound | BallSound | "toggle";
