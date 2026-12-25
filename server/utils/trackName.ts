@@ -7,7 +7,13 @@ export function stripFeatures(title: string) {
     .replace(zeroWidthSpaces, "")
     .replace(/\s*[([]\s*(?:feat\.?|ft\.?|featuring|with)\s[^)\]]*[)\]]/gi, "")
     .replace(/\s+-\s+(?:feat\.?|ft\.?|featuring)\s.*$/i, "")
+    .replace(/\s+feat\..*?(?=\s+[([-]|$)/i, "")
     .trim();
+}
+
+// YouTube Music sends "Hacking to the Gate syphonic ver."
+export function fixTypos(title: string) {
+  return title.replace(/\bsyphonic\b/i, "symphonic");
 }
 
 // "Rema & Selena Gomez" → ["Rema", "Selena Gomez"]
@@ -30,6 +36,11 @@ export function matchKey(text: string) {
     .normalize("NFC")
     .toLowerCase()
     .replace(/[^\p{L}\p{M}\p{N}]+/gu, "");
+}
+
+// "TV Size Ver." is the same as "TV Size Version"
+function titleKey(title: string) {
+  return matchKey(title.replace(/\bver\b/gi, "version"));
 }
 
 // Has letters from another alphabet, like Japanese
@@ -60,9 +71,9 @@ export function isSameSong(
   found: { title: string; artist: string },
 ) {
   const names = [wanted.title, ...titleNames(wanted.title).english];
-  const foundTitle = matchKey(stripFeatures(found.title));
+  const foundTitle = titleKey(stripFeatures(found.title));
   return (
-    names.some((name) => matchKey(name) === foundTitle) &&
+    names.some((name) => titleKey(name) === foundTitle) &&
     hasArtist(found.artist, wanted.artist)
   );
 }
