@@ -1,6 +1,10 @@
+// Deezer hides these in some titles
+const zeroWidthSpaces = /[\u200b\u2060\ufeff]/g;
+
 // "Calm Down (with Selena Gomez)" → "Calm Down"
 export function stripFeatures(title: string) {
   return title
+    .replace(zeroWidthSpaces, "")
     .replace(/\s*[([]\s*(?:feat\.?|ft\.?|featuring|with)\s[^)\]]*[)\]]/gi, "")
     .replace(/\s+-\s+(?:feat\.?|ft\.?|featuring)\s.*$/i, "")
     .trim();
