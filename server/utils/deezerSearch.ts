@@ -7,7 +7,7 @@ interface DeezerTrack {
 }
 
 interface DeezerAlbum {
-  record_type?: "album" | "ep" | "single" | "compile";
+  record_type?: Release["type"];
   artist?: { name: string };
   cover_medium?: string;
 }
@@ -52,16 +52,12 @@ export async function findDeezerTrack(
   return track;
 }
 
-// Lower is better: the artist's own album, then an EP, then anything else
-function releaseRank(album: DeezerAlbum | undefined, artist: string) {
-  const own = album?.artist && matchKey(album.artist.name) === matchKey(artist);
-  if (own && album?.record_type === "album") return 0;
-  if (own && album?.record_type === "ep") return 1;
-  return 2;
-}
-
-// Album cover over the single's
-export async function deezerAlbumCover(tracks: DeezerTrack[], artist: string) {
+export async function deezerAlbumCover(
+  title: string,
+  artist: string,
+  album?: string,
+) {
+  const tracks = await findDeezerTracks(title, artist, album);
   const albumIds = [...new Set(tracks.map((track) => track.album.id))].slice(
     0,
     5,
@@ -73,15 +69,10 @@ export async function deezerAlbumCover(tracks: DeezerTrack[], artist: string) {
       ),
     ),
   );
-  // Ties go to Deezer's search order
-  let best: DeezerAlbum | undefined;
-  let bestRank = Infinity;
-  for (const album of albums) {
-    const rank = releaseRank(album, artist);
-    if (album?.cover_medium && rank < bestRank) {
-      best = album;
-      bestRank = rank;
-    }
-  }
-  return best?.cover_medium ?? tracks[0]?.album.cover_medium;
+  const releases = albums.map((found) => ({
+    type: found?.record_type,
+    artist: found?.artist?.name,
+    cover: found?.cover_medium,
+  }));
+  return bestCover(releases, artist) ?? tracks[0]?.album.cover_medium;
 }

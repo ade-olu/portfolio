@@ -23,7 +23,7 @@ export const songPreviewId = defineCachedFunction(
       deezerDown = true;
     });
     if (deezer?.preview) return `deezer-${deezer.id}`;
-    const itunes = await findItunesTrack(title, artist);
+    const [itunes] = await findItunesTracks(title, artist);
     if (itunes?.previewUrl) return `itunes-${itunes.trackId}`;
     // Don't cache "no preview" while Deezer is down
     if (deezerDown) throw new Error("Deezer unreachable");

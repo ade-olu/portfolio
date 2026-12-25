@@ -1,15 +1,20 @@
-// Album cover from Deezer, else the Cover Art Archive; null leaves the orange sleeve.
+// Album cover from Deezer, iTunes or the Cover Art Archive; null leaves the orange sleeve.
 // Kept a day per song, so Deezer is asked once per song, not every 30s.
-// A failed request throws and isn't kept, so the next one tries again.
+// If a request failed and nothing was found it throws, so the next one tries again.
 export const songCover = defineCachedFunction(
   async (title: string, artist: string, releaseId?: string, album?: string) => {
-    const tracks = await findDeezerTracks(title, artist, album);
-    const cover = tracks.length
-      ? await deezerAlbumCover(tracks, artist)
-      : undefined;
+    let failed = false;
+    const onFail = () => {
+      failed = true;
+    };
+
+    const cover =
+      (await deezerAlbumCover(title, artist, album).catch(onFail)) ??
+      (await itunesAlbumCover(title, artist).catch(onFail));
     if (cover) return cover;
     if (releaseId)
       return `https://coverartarchive.org/release/${releaseId}/front-250`;
+    if (failed) throw new Error("Deezer or iTunes unreachable");
     return null;
   },
   {
