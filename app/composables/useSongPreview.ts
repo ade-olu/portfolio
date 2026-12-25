@@ -13,6 +13,8 @@ let fadeFrame = 0;
 let fadeTimer: ReturnType<typeof setTimeout> | undefined;
 // False from the pause click on, even during the fade-out
 let wantsToPlay = false;
+// Where a clip picks up after loading again
+let resumeAt = 0;
 let fadingOutEnd = false;
 let progressFrame = 0;
 
@@ -86,6 +88,11 @@ export function useSongPreview() {
     step();
   }
 
+  function markStopped() {
+    wantsToPlay = false;
+    playing.value = false;
+  }
+
   function getAudio() {
     if (audio) return audio;
     audio = new Audio();
@@ -114,55 +121,39 @@ export function useSongPreview() {
     audio.addEventListener("pause", () => (playing.value = false));
     // Next play starts from the beginning
     audio.addEventListener("ended", () => {
-      wantsToPlay = false;
-      playing.value = false;
+      markStopped();
       audio!.currentTime = 0;
     });
-    // Link expired during a long pause: get a fresh one once
+    audio.addEventListener("loadedmetadata", () => {
+      if (resumeAt) audio!.currentTime = resumeAt;
+    });
+    // The request failed, or the link expired during a long pause:
+    // get a fresh one once, then leave it to the next click
     let retried = false;
     audio.addEventListener("playing", () => (retried = false));
     audio.addEventListener("error", () => {
       const el = audio!;
-      if (retried || !current.value) return (playing.value = false);
+      if (retried || !wantsToPlay) {
+        retried = false;
+        return markStopped();
+      }
       retried = true;
-      const at = el.currentTime;
-      el.src = `/api/preview/${current.value}?retry=${Date.now()}`;
-      el.addEventListener("loadedmetadata", () => (el.currentTime = at), {
-        once: true,
-      });
-      el.play().catch(() => {});
+      load(el, current.value!, el.currentTime);
+      play(el);
     });
     return audio;
   }
 
-  // Fades out, then pauses; the next play resumes from here
-  function pause() {
-    if (!audio || !wantsToPlay) return;
-    const el = audio;
-    wantsToPlay = false;
-    playing.value = false;
-    fadeTo(el, 0, pauseFadeMs, () => {
-      if (!wantsToPlay) el.pause();
-    });
+  // A new address each time, so a failed one isn't reused
+  function load(el: HTMLAudioElement, id: string, from = 0) {
+    resumeAt = from;
+    el.src = `/api/preview/${id}?v=${Date.now()}`;
   }
 
-  // Click to play, again to pause; another song replaces this one
-  function toggle(id: string) {
-    const el = getAudio();
-    if (current.value === id && wantsToPlay) return pause();
-    wantsToPlay = true;
-    fadingOutEnd = false;
-    if (current.value !== id) {
-      el.pause();
-      el.src = `/api/preview/${id}`;
-      current.value = id;
-      progress.value = 0;
-    }
-    connectGain(el);
-    void context?.resume();
+  // Called inside the click so phones allow the audio
+  function play(el: HTMLAudioElement) {
     // Fade in, unless clicked again mid fade-out
     if (el.paused) fadeTo(el, 0, 0);
-    // Called inside the click so phones allow the audio
     el.play().then(
       () => {
         // Skip if paused again before the audio started
@@ -170,14 +161,41 @@ export function useSongPreview() {
         playing.value = true;
         fadeTo(el, volume, fadeInMs);
       },
-      () => {
-        wantsToPlay = false;
-        playing.value = false;
+      (error: DOMException) => {
+        // Failed loads are handled above; this is the browser blocking the sound
+        if (error.name === "NotAllowedError") markStopped();
       },
     );
   }
 
+  // Fades out, then pauses; the next play resumes from here
+  function pause() {
+    if (!audio || !wantsToPlay) return;
+    const el = audio;
+    markStopped();
+    fadeTo(el, 0, pauseFadeMs, () => {
+      if (!wantsToPlay) el.pause();
+    });
+  }
+
   const isPlaying = (id: string) => playing.value && current.value === id;
+
+  // Click to play, again to pause; another song replaces this one
+  function toggle(id: string) {
+    const el = getAudio();
+    if (isPlaying(id)) return pause();
+    wantsToPlay = true;
+    fadingOutEnd = false;
+    if (current.value !== id) {
+      el.pause();
+      load(el, id);
+      current.value = id;
+      progress.value = 0;
+    } else if (el.error) load(el, id, el.currentTime);
+    connectGain(el);
+    void context?.resume();
+    play(el);
+  }
 
   return {
     current: readonly(current),
