@@ -3,10 +3,13 @@ const { time } = useMarylandTime();
 </script>
 
 <template>
+  <!-- Centered on tablets, where text and stickers stack -->
   <section
-    class="page-container grid gap-32 pt-40 pb-64 md:py-120 lg:grid-cols-[minmax(0,1fr)_25rem] lg:gap-0 lg:py-80 min-[70rem]:grid-cols-[minmax(0,1fr)_28rem] min-[90rem]:grid-cols-[minmax(0,1fr)_33.75rem] min-[90rem]:py-120"
+    class="page-container grid gap-32 pt-40 pb-64 md:py-120 md:max-lg:justify-items-center lg:grid-cols-[minmax(0,1fr)_25rem] lg:gap-0 lg:py-80 min-[70rem]:grid-cols-[minmax(0,1fr)_28rem] min-[90rem]:grid-cols-[minmax(0,1fr)_33.75rem] min-[90rem]:py-120"
   >
-    <div class="flex flex-col gap-24 md:w-fit md:gap-32 lg:self-center">
+    <div
+      class="flex flex-col gap-24 md:w-fit md:gap-32 md:max-lg:items-center md:max-lg:text-center lg:self-center"
+    >
       <!-- Phones stack so the time can’t make it jump -->
       <div
         class="flex flex-col items-start gap-16 md:flex-row md:flex-wrap md:items-center"
@@ -36,7 +39,7 @@ const { time } = useMarylandTime();
             from a blank canvas to websites and apps that feel intuitive.
           </p>
           <!-- Phones: the two buttons share the row like Figma -->
-          <div class="flex flex-wrap gap-16">
+          <div class="flex flex-wrap gap-16 md:max-lg:justify-center">
             <UiButton
               to="/#work"
               size="large"
@@ -59,7 +62,7 @@ const { time } = useMarylandTime();
 
     <!-- Fills the hero top to bottom like Figma -->
     <HomeStickers
-      class="md:max-w-[37.5rem] lg:-my-80 lg:max-w-none lg:self-center min-[90rem]:-my-120"
+      class="md:max-w-[37.5rem] md:max-lg:w-full lg:-my-80 lg:max-w-none lg:self-center min-[90rem]:-my-120"
     />
   </section>
 </template>
