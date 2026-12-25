@@ -27,8 +27,9 @@ export function matchKey(text: string) {
   return text
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
+    .normalize("NFC")
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "");
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, "");
 }
 
 // Has letters from another alphabet, like Japanese
