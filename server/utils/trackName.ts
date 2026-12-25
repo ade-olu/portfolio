@@ -10,12 +10,16 @@ export function stripFeatures(title: string) {
     .trim();
 }
 
+// "Rema & Selena Gomez" → ["Rema", "Selena Gomez"]
+function artistNames(artist: string) {
+  return artist
+    .split(/\s*,\s*|\s+&\s+|\s+x\s+|\s+(?:feat\.?|ft\.?|featuring)\s+/i)
+    .map((name) => name.trim());
+}
+
 // "Rema & Selena Gomez" → "Rema"
 export function primaryArtist(artist: string) {
-  const [first] = artist.split(
-    /\s*,\s*|\s+&\s+|\s+x\s+|\s+(?:feat\.?|ft\.?|featuring)\s+/i,
-  );
-  return (first ?? artist).trim();
+  return artistNames(artist)[0] ?? artist;
 }
 
 // Lowercase, no accents or punctuation, for comparing names across services
@@ -27,6 +31,13 @@ export function matchKey(text: string) {
     .replace(/[^a-z0-9]+/g, "");
 }
 
+// "A-Q & M.I Abaga" has "M.I. Abaga", and "Earth, Wind & Fire" has itself
+export function hasArtist(credit: string, artist: string) {
+  return [credit, ...artistNames(credit)].some(
+    (name) => matchKey(name) === matchKey(artist),
+  );
+}
+
 // Same title and artist, ignoring features, case, accents and punctuation
 export function isSameSong(
   wanted: { title: string; artist: string },
@@ -34,7 +45,7 @@ export function isSameSong(
 ) {
   return (
     matchKey(stripFeatures(found.title)) === matchKey(wanted.title) &&
-    matchKey(found.artist) === matchKey(wanted.artist)
+    hasArtist(found.artist, wanted.artist)
   );
 }
 

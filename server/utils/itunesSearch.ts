@@ -5,7 +5,7 @@ interface ItunesTrack {
   previewUrl?: string;
 }
 
-// Like Deezer: title and primary artist must match.
+// Like Deezer: title and artist must match.
 // Throws when iTunes is down, so callers don't cache that as "no match".
 export async function findItunesTrack(title: string, artist: string) {
   const found = await itunesApi<{ results?: ItunesTrack[] }>(
@@ -15,11 +15,10 @@ export async function findItunesTrack(title: string, artist: string) {
     },
   );
 
-  // iTunes lists every artist, so compare the first
   return found.results?.find((track) =>
     isSameSong(
       { title, artist },
-      { title: track.trackName, artist: primaryArtist(track.artistName) },
+      { title: track.trackName, artist: track.artistName },
     ),
   );
 }
