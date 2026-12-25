@@ -13,14 +13,10 @@ interface DeezerAlbum {
 }
 
 async function searchDeezer(query: string, title: string, artist: string) {
-  const found = await musicApi<{ data?: DeezerTrack[] }>(
-    "https://api.deezer.com/search",
+  const found = await deezerApi<{ data: DeezerTrack[] }>("/search", {
     // Plain search: the artist:"" track:"" form misses some songs
-    { query: { q: query, limit: 10 } },
-  );
-
-  // Deezer's errors, like too many requests, come as a 200 without data
-  if (!found.data) throw new Error("Deezer refused the search");
+    query: { q: query, limit: 10 },
+  });
 
   return found.data.filter((track) =>
     isSameSong(
@@ -64,9 +60,7 @@ export async function deezerAlbumCover(
   );
   const albums = await Promise.all(
     albumIds.map((id) =>
-      musicApi<DeezerAlbum>(`https://api.deezer.com/album/${id}`).catch(
-        () => undefined,
-      ),
+      deezerApi<DeezerAlbum>(`/album/${id}`).catch(() => undefined),
     ),
   );
   const releases = albums.map((found) => ({

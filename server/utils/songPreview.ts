@@ -1,9 +1,7 @@
 import type { PreviewTrack } from "#shared/types/song";
 
 async function deezer(id: number) {
-  const track = await musicApi<{ preview?: string }>(
-    `https://api.deezer.com/track/${id}`,
-  );
+  const track = await deezerApi<{ preview?: string }>(`/track/${id}`);
   return track.preview || undefined;
 }
 
