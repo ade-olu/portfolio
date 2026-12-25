@@ -2,7 +2,7 @@
 const zeroWidthSpaces = /[\u200b\u2060\ufeff]/g;
 
 // "Calm Down (with Selena Gomez)" → "Calm Down"
-export function stripFeatures(title: string) {
+function stripFeatures(title: string) {
   return title
     .replace(zeroWidthSpaces, "")
     .replace(/\s*[([]\s*(?:feat\.?|ft\.?|featuring|with)\s[^)\]]*[)\]]/gi, "")
@@ -11,9 +11,38 @@ export function stripFeatures(title: string) {
     .trim();
 }
 
+// "Opening theme to SAKAMOTO DAYS" or "My Hero Academia Opening Theme Song"
+const themeNote =
+  /\b(?:opening|ending) theme to .*$|^.*\b(?:opening|ending) theme(?: song)?$/i;
+
+// "走れSAKAMOTO – Opening theme to SAKAMOTO DAYS" → "走れSAKAMOTO"
+function stripThemeNotes(title: string) {
+  const [name = "", ...rest] = title.split(/\s+[-–—]\s+/);
+  const others = rest.map((part) => part.replace(themeNote, "").trim());
+  return [name, ...others.filter(Boolean)].join(" - ");
+}
+
+// "Make my story（TV size） - Make my story (TV Size)" → "Make my story (TV Size)"
+function dropRepeat(title: string) {
+  const parts = title.split(" - ");
+  const end = parts.length;
+  const key = (from: number, to: number) =>
+    matchKey(parts.slice(from, to).join());
+  for (let first = 0; first < end; first++)
+    for (let second = first + 1; second < end; second++)
+      if (key(first, second) && key(first, second) === key(second, end))
+        return parts.toSpliced(first, second - first).join(" - ");
+  return title;
+}
+
 // YouTube Music sends "Hacking to the Gate syphonic ver."
-export function fixTypos(title: string) {
+function fixTypos(title: string) {
   return title.replace(/\bsyphonic\b/i, "symphonic");
+}
+
+// Just the song's name, without credits, notes or repeats
+export function cleanTitle(title: string) {
+  return fixTypos(dropRepeat(stripThemeNotes(stripFeatures(title))));
 }
 
 // "Rema & Selena Gomez" → ["Rema", "Selena Gomez"]
@@ -71,7 +100,7 @@ export function isSameSong(
   found: { title: string; artist: string },
 ) {
   const names = [wanted.title, ...titleNames(wanted.title).english];
-  const foundTitle = titleKey(stripFeatures(found.title));
+  const foundTitle = titleKey(cleanTitle(found.title));
   return (
     names.some((name) => titleKey(name) === foundTitle) &&
     hasArtist(found.artist, wanted.artist)
