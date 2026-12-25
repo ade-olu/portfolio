@@ -4,20 +4,8 @@ import { email } from "~/data/links";
 const [name, domain] = email.split("@");
 const { copied, copy } = useCopy();
 
-// Mouse users get click to copy, touch keeps the mailto link
-let finePointer: MediaQueryList | undefined;
-onMounted(() => {
-  finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-});
-
-async function onClick(event: MouseEvent) {
-  if (!finePointer?.matches) return;
-  event.preventDefault();
-  if (!(await copy(email))) window.location.href = `mailto:${email}`;
-}
-
 const label = useCursorLabel(() => ({
-  text: copied.value ? "Copied" : "Copy email",
+  text: "Send email",
   surface: "footer",
 }));
 </script>
@@ -30,14 +18,13 @@ const label = useCursorLabel(() => ({
     <a
       :href="`mailto:${email}`"
       class="email text-display-50 whitespace-nowrap text-on-footer transition-[color,text-shadow] duration-180 ease-out motion-reduce:transition-none md:text-display-104 md:pointer-fine:text-on-footer-dim md:pointer-fine:hover:text-on-footer md:pointer-fine:hover:text-shadow-glow md:pointer-fine:focus-visible:text-on-footer md:pointer-fine:focus-visible:text-shadow-glow"
-      @click="onClick"
       @pointermove="label.move"
       @pointerleave="label.hide"
     >
       <span class="block md:inline">{{ name }}</span>
       <span class="block md:inline">@{{ domain }}</span>
     </a>
-    <UiPillButton class="md:hidden" @click="copy(email)">
+    <UiPillButton @click="copy(email)">
       {{ copied ? "Copied" : "Copy email" }}
     </UiPillButton>
     <span class="sr-only" aria-live="polite">
