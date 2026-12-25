@@ -5,12 +5,17 @@ async function deezer(id: number) {
   return track.preview || undefined;
 }
 
-async function itunes(id: number) {
+async function itunesStore(id: number, country?: string) {
   const found = await itunesApi<{ results?: { previewUrl?: string }[] }>(
     "https://itunes.apple.com/lookup",
-    { query: { id } },
+    { query: { id, country } },
   );
   return found.results?.[0]?.previewUrl;
+}
+
+// Some songs are only in the Japanese store
+async function itunes(id: number) {
+  return (await itunesStore(id)) ?? itunesStore(id, "JP");
 }
 
 // Deezer first, iTunes if it fails
