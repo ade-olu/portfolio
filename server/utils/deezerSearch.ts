@@ -33,10 +33,11 @@ export async function findDeezerTracks(
   artist: string,
   album?: string,
 ) {
-  const tracks = await searchDeezer(`${artist} ${title}`, title, artist);
+  const name = titleNames(title).english[0];
+  const tracks = await searchDeezer(`${artist} ${name}`, title, artist);
   if (tracks.length || !album) return tracks;
   // The album name narrows it when the title alone is too common, like "Ruger" by Ruger
-  return searchDeezer(`${artist} ${title} ${album}`, title, artist);
+  return searchDeezer(`${artist} ${name} ${album}`, title, artist);
 }
 
 export async function findDeezerTrack(

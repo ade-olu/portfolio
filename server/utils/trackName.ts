@@ -31,6 +31,21 @@ export function matchKey(text: string) {
     .replace(/[^a-z0-9]+/g, "");
 }
 
+// Has letters from another alphabet, like Japanese
+export function isForeign(text: string) {
+  return /(?!\p{Script=Latin})\p{L}/u.test(text);
+}
+
+// Some titles start with the original name: "けっかおーらい - Kekka Orai", "01 - ZERO ICHI"
+export function titleNames(title: string) {
+  const [first = "", ...rest] = title.split(" - ");
+  if (!rest.length || !(isForeign(first) || /^\d+$/.test(first)))
+    return { original: title, english: [title] };
+  // The English name can come twice, so each ending counts
+  const english = rest.map((_, index) => rest.slice(index).join(" - "));
+  return { original: first, english };
+}
+
 // "A-Q & M.I Abaga" has "M.I. Abaga", and "Earth, Wind & Fire" has itself
 export function hasArtist(credit: string, artist: string) {
   return [credit, ...artistNames(credit)].some(
@@ -43,8 +58,10 @@ export function isSameSong(
   wanted: { title: string; artist: string },
   found: { title: string; artist: string },
 ) {
+  const names = [wanted.title, ...titleNames(wanted.title).english];
+  const foundTitle = matchKey(stripFeatures(found.title));
   return (
-    matchKey(stripFeatures(found.title)) === matchKey(wanted.title) &&
+    names.some((name) => matchKey(name) === foundTitle) &&
     hasArtist(found.artist, wanted.artist)
   );
 }

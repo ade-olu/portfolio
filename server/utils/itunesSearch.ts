@@ -12,10 +12,11 @@ interface ItunesTrack {
 // Like Deezer: title and artist must match.
 // Throws when iTunes is down, so callers don't cache that as "no match".
 export async function findItunesTracks(title: string, artist: string) {
+  const name = titleNames(title).english[0];
   const found = await itunesApi<{ results?: ItunesTrack[] }>(
     "https://itunes.apple.com/search",
     {
-      query: { term: `${artist} ${title}`, entity: "song", limit: 10 },
+      query: { term: `${artist} ${name}`, entity: "song", limit: 10 },
     },
   );
 
