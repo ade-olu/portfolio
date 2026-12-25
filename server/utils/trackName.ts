@@ -1,13 +1,18 @@
 // Deezer hides these in some titles
 const zeroWidthSpaces = /[\u200b\u2060\ufeff]/g;
 
-// "Calm Down (with Selena Gomez)" → "Calm Down"
-function stripFeatures(title: string) {
+// "Calm Down (with Selena Gomez)" → "Calm Down", "Heroes - 2017 Remaster" → "Heroes"
+function stripExtras(title: string) {
   return title
     .replace(zeroWidthSpaces, "")
-    .replace(/\s*[([]\s*(?:feat\.?|ft\.?|featuring|with)\s[^)\]]*[)\]]/gi, "")
+    .replace(
+      /\s*[([]\s*(?:feat\.|ft\.|(?:feat|ft|featuring|with)\s)[^)\]]*[)\]]/gi,
+      "",
+    )
     .replace(/\s+-\s+(?:feat\.?|ft\.?|featuring)\s.*$/i, "")
     .replace(/\s+feat\..*?(?=\s+[([-]|$)/i, "")
+    .replace(/\s+[([](?:\d{4} )?remaster(?:ed)?(?: \d{4})?[)\]]/i, "")
+    .replace(/\s+-\s+(?:\d{4} )?remaster(?:ed)?(?: \d{4})?$/i, "")
     .trim();
 }
 
@@ -42,13 +47,15 @@ function fixTypos(title: string) {
 
 // Just the song's name, without credits, notes or repeats
 export function cleanTitle(title: string) {
-  return fixTypos(dropRepeat(stripThemeNotes(stripFeatures(title))));
+  return fixTypos(dropRepeat(stripThemeNotes(stripExtras(title))));
 }
 
 // "Rema & Selena Gomez" → ["Rema", "Selena Gomez"]
 function artistNames(artist: string) {
   return artist
-    .split(/\s*,\s*|\s+&\s+|\s+x\s+|\s+(?:feat\.?|ft\.?|featuring)\s+/i)
+    .split(
+      /\s*,\s*|\s+&\s+|\s+x\s+|\s+(?:feat\.?|ft\.?|featuring|starring)\s+/i,
+    )
     .map((name) => name.trim());
 }
 
@@ -72,9 +79,9 @@ function titleKey(title: string) {
   return matchKey(title.replace(/\bver\b/gi, "version"));
 }
 
-// Has letters from another alphabet, like Japanese
+// Has letters from another alphabet, or Japan's wide ones like "Ｗ●ＲＫ"
 export function isForeign(text: string) {
-  return /(?!\p{Script=Latin})\p{L}/u.test(text);
+  return /(?!\p{Script=Latin})\p{L}|[Ａ-Ｚａ-ｚ]/u.test(text);
 }
 
 // Some titles start with the original name: "けっかおーらい - Kekka Orai", "01 - ZERO ICHI"
@@ -87,10 +94,10 @@ export function titleNames(title: string) {
   return { original: first, english };
 }
 
-// "A-Q & M.I Abaga" has "M.I. Abaga", and "Earth, Wind & Fire" has itself
+// "A-Q & M.I Abaga" and "Skirt&PUNPEE" have both, and "Earth, Wind & Fire" has itself
 export function hasArtist(credit: string, artist: string) {
-  return [credit, ...artistNames(credit)].some(
-    (name) => matchKey(name) === matchKey(artist),
+  return [credit, ...artistNames(credit), ...credit.split("&")].some(
+    (name) => matchKey(knownArtistName(name)) === matchKey(artist),
   );
 }
 

@@ -2,6 +2,8 @@
 const aliases: Record<string, string> = {
   sdc: "Show Dem Camp",
   itoukanako: "Ito Kanako",
+  幾田りら: "Lilas Ikuta",
+  ꉈꀧꁄꍈꍈꀧꉈꉣꅔꎡꅔꁕꁄ: "MILLENNIUM PARADE",
 };
 
 export function knownArtistName(artist: string) {
