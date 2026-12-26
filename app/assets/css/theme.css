@@ -22,8 +22,8 @@
 
   --container-content: 80rem; /* 1280 page content */
   --container-visual: 59.5rem; /* 952 case study visuals */
-  --container-heading: 45rem; /* 720 case study headings */
-  --container-text: 40rem; /* 640 case study paragraphs */
+  --container-heading: 45rem; /* 720 case study summary */
+  --container-text: 35rem; /* 560 case study headings, paragraphs and captions */
 }
 
 /* Short class names for the semantic colors (bg-page, text-primary, border-default) */

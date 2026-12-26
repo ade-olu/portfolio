@@ -27,7 +27,7 @@ const { feature, color, inset, aspect, phone } = defineProps<{
         :aspect="aspect"
       />
     </slot>
-    <figcaption class="flex max-w-heading flex-col gap-8">
+    <figcaption class="flex max-w-text flex-col gap-8">
       <h3 class="text-heading-20 text-primary">{{ feature.title }}</h3>
       <p class="text-body-16 text-secondary">{{ feature.description }}</p>
     </figcaption>
