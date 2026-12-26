@@ -125,7 +125,6 @@ const shineMask = computed(() => {
   position: relative;
   overflow: hidden;
   height: 100%;
-  border-radius: var(--radius-4);
   background: var(--neutral-0);
   box-shadow: var(--shadow-mockup);
 }
