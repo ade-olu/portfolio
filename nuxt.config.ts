@@ -49,6 +49,8 @@ export default defineNuxtConfig({
     // The Upstash integration on Vercel sets these two
     upstashUrl: "{{KV_REST_API_URL}}",
     upstashToken: "{{KV_REST_API_TOKEN}}",
+    // The address in link previews and the sitemap
+    public: { siteUrl: "https://v3.adeolu.dev" },
   },
 
   // Fills in the {{…}} values above when the server starts

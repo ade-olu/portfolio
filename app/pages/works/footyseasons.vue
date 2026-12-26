@@ -11,9 +11,10 @@ import {
 } from "~/data/footyseasons";
 
 definePageMeta({ scrollProgress: true });
-useSeoMeta({
-  title: "FootySeasons — Oluwatobiloba Adegbaju",
+usePageSeo({
+  title: "FootySeasons",
   description: "Football stats for Europe’s top 5 leagues, season by season.",
+  image: "footyseasons",
 });
 
 const [lead, ...others] = features;

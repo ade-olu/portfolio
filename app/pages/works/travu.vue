@@ -11,9 +11,10 @@ import {
 
 definePageMeta({ scrollProgress: true });
 
-useSeoMeta({
-  title: "Travu — Oluwatobiloba Adegbaju",
+usePageSeo({
+  title: "Travu",
   description: "Travel planning and booking, all in one place.",
+  image: "travu",
 });
 </script>
 

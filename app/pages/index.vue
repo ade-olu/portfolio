@@ -1,8 +1,28 @@
 <script setup lang="ts">
-import { navLinks } from "~/data/links";
+import { navLinks, socialLinks } from "~/data/links";
 
-useSeoMeta({
-  description: "Product designer and web developer based in Maryland, USA.",
+usePageSeo({
+  description:
+    "Product designer and web developer based in Maryland, USA, taking ideas from a blank canvas to websites and apps that feel intuitive.",
+  image: "home",
+});
+
+// Tells search engines whose site this is
+useHead({
+  script: [
+    {
+      type: "application/ld+json",
+      innerHTML: {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: "Oluwatobiloba Adegbaju",
+        alternateName: "Tobi Adegbaju",
+        jobTitle: "Product Designer & Web Developer",
+        url: useRuntimeConfig().public.siteUrl,
+        sameAs: socialLinks.map((link) => link.href),
+      },
+    },
+  ],
 });
 
 // The navbar highlights the section in the middle of the screen

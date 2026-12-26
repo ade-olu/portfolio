@@ -14,10 +14,11 @@ definePageMeta({
 const route = useRoute("designs-gallery");
 const gallery = computed(() => galleries[route.params.gallery as GalleryId]);
 
-useSeoMeta({
-  title: () => `${gallery.value.title} — Oluwatobiloba Adegbaju`,
-  description: () => gallery.value.summary,
-});
+usePageSeo(() => ({
+  title: gallery.value.title,
+  description: gallery.value.summary,
+  image: gallery.value.id,
+}));
 </script>
 
 <template>

@@ -15,10 +15,11 @@ import {
 
 definePageMeta({ scrollProgress: true });
 
-useSeoMeta({
-  title: "TalkEase — Oluwatobiloba Adegbaju",
+usePageSeo({
+  title: "TalkEase",
   description:
     "Translation for face-to-face conversations, with one phone between two people.",
+  image: "talkease",
 });
 </script>
 

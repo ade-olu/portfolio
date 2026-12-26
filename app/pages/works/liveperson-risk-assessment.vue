@@ -12,10 +12,11 @@ import {
 
 definePageMeta({ scrollProgress: true });
 
-useSeoMeta({
-  title: "LivePerson risk assessment — Oluwatobiloba Adegbaju",
+usePageSeo({
+  title: "LivePerson risk assessment",
   description:
     "What a cyberattack could cost LivePerson, and which fixes would save the most.",
+  image: "liveperson-risk-assessment",
 });
 </script>
 

@@ -20,9 +20,10 @@ import {
 
 definePageMeta({ scrollProgress: true });
 
-useSeoMeta({
-  title: "Work Design — Oluwatobiloba Adegbaju",
+usePageSeo({
+  title: "Work Design",
   description: "UX research and a redesign for a workplace magazine’s website.",
+  image: "workdesign",
 });
 </script>
 

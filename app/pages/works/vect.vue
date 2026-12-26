@@ -3,10 +3,11 @@ import { build, cover, designs, links } from "~/data/vect";
 
 definePageMeta({ scrollProgress: true });
 
-useSeoMeta({
-  title: "Vect — Oluwatobiloba Adegbaju",
+usePageSeo({
+  title: "Vect",
   description:
     "Sketching and drawing in the browser, with pencils, brushes and shapes.",
+  image: "vect",
 });
 </script>
 
