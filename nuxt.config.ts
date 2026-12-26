@@ -62,7 +62,10 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: "en" },
       title: "Oluwatobiloba Adegbaju — Product Designer & Web Developer",
-      link: [{ rel: "icon", type: "image/svg+xml", href: "/logo.svg" }],
+      link: [
+        { rel: "icon", type: "image/svg+xml", href: "/logo.svg" },
+        { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      ],
     },
   },
 
