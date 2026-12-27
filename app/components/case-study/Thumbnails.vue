@@ -40,7 +40,7 @@ function imageFit(item: Thumbnail) {
   if (item.whole) return fitted;
   if (item.wholeOnPhones)
     return `${fitted} md:max-h-none md:w-full md:self-start md:rounded-b-none`;
-  return "self-start rounded-t-screen";
+  return "w-full self-start rounded-t-screen";
 }
 
 // Grows the lightbox image out of the thumbnail image, not the whole button
@@ -84,7 +84,7 @@ function open(index: number, event: MouseEvent) {
             alt=""
             loading="lazy"
             decoding="async"
-            class="w-full transition-transform duration-300 ease-out motion-safe:pointer-fine:group-hover:scale-103"
+            class="transition-transform duration-300 ease-out motion-safe:pointer-fine:group-hover:scale-103"
             :class="imageFit(item)"
           />
         </span>
