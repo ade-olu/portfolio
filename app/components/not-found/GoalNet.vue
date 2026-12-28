@@ -5,21 +5,17 @@ const { scene, front, back, columns, rows, hoops, cords } = goal;
 const ground = front.y + front.height;
 
 type Spot = [x: number, y: number];
-const round = (value: number) => Math.round(value * 10) / 10;
-const mix = (from: number, to: number, share: number) =>
-  from + (to - from) * share;
 
 // Nothing at both ends, where the net is tied, then quickly up to full
-const tied = (share: number) =>
-  Math.sin(Math.PI * Math.min(1, Math.max(0, share))) ** 0.35;
+const tied = (share: number) => Math.sin(Math.PI * clamp(share, 0, 1)) ** 0.35;
 
 // Draws a spot toward the hit, as if the ball pushed the net back there
 function pulled([x, y]: Spot, pull: number, reach: number) {
-  if (!hit || !pull) return `${round(x)} ${round(y)}`;
+  if (!hit || !pull) return `${roundToTenth(x)} ${roundToTenth(y)}`;
   const toHitX = back.x + hit.x * back.width - x;
   const toHitY = back.y + hit.y * back.height - y;
   const near = Math.exp(-(toHitX ** 2 + toHitY ** 2) / reach ** 2);
-  return `${round(x + toHitX * pull * near)} ${round(y + toHitY * pull * near)}`;
+  return `${roundToTenth(x + toHitX * pull * near)} ${roundToTenth(y + toHitY * pull * near)}`;
 }
 
 // A line bent by the pull at each point along it

@@ -5,7 +5,6 @@ type Target = Readonly<Ref<HTMLElement | null>>;
 
 // Same as the ball in FooterStage
 const ballSizes = { desktop: 48, phone: 40 };
-const frameMs = 1000 / 60;
 const goalMessageMs = 1500;
 // Less than this is a click on the ball, more is a drag
 const dragFromPx = 5;
@@ -52,8 +51,7 @@ export function useBallGame(
   // Fading out on its way to another spot
   let isLeaving = false;
   let frame = 0;
-  let lastTime = 0;
-  let unplayedMs = 0;
+  const clock = createPhysicsClock();
   // The ball before the latest physics step
   let lastPose: ReturnType<ReturnType<typeof createBallWorld>["pose"]>;
   let goalTimer: ReturnType<typeof setTimeout> | undefined;
@@ -89,35 +87,31 @@ export function useBallGame(
     });
   }
 
-  // Screen frames rarely line up with physics steps, so draw part of the way between two
   function draw(progress: number) {
     if (!world || !ball.value || !pattern.value) return;
-    const pose = world.pose();
-    const between = (key: keyof typeof pose) =>
-      lastPose[key] + (pose[key] - lastPose[key]) * progress;
-    const x = (between("x") - kickOff.x) * scale;
-    const y = (between("y") - kickOff.y) * scale;
-    const squash = between("squash");
+    const pose = blendPoses(lastPose, world.pose(), progress);
+    const { angle, squash, netPush } = pose;
+    const x = (pose.x - kickOff.x) * scale;
+    const y = (pose.y - kickOff.y) * scale;
     ball.value.style.translate = `${x}px ${y}px`;
     ball.value.style.scale = `${1 + squash} ${1 - squash}`;
-    pattern.value.style.rotate = `${between("angle")}rad`;
-    const push = between("netPush");
-    if (push !== netBulge.value.push)
-      netBulge.value = { push, at: world.netHitAt() };
+    pattern.value.style.rotate = `${angle}rad`;
+    if (netPush !== netBulge.value.push)
+      netBulge.value = { push: netPush, at: world.netHitAt() };
+  }
+
+  function step() {
+    if (!world) return;
+    lastPose = world.pose();
+    if (world.step()) celebrate();
+    if (world.frameHit()) onFrameHit(world.frameHit());
   }
 
   function play(time: number) {
     if (!world) return;
-    // A slow frame catches up, a long pause doesn't
-    unplayedMs += Math.min(64, time - (lastTime || time));
-    lastTime = time;
-    for (; unplayedMs >= frameMs; unplayedMs -= frameMs) {
-      lastPose = world.pose();
-      if (world.step()) celebrate();
-      if (world.frameHit()) onFrameHit(world.frameHit());
-    }
+    const progress = clock.advance(time, step);
     const isStill = world.isStill();
-    draw(isStill ? 1 : unplayedMs / frameMs);
+    draw(isStill ? 1 : progress);
     updateAction();
     if (!isStill) {
       frame = requestAnimationFrame(play);
@@ -188,8 +182,7 @@ export function useBallGame(
   function stop() {
     cancelAnimationFrame(frame);
     frame = 0;
-    lastTime = 0;
-    unplayedMs = 0;
+    clock.reset();
   }
 
   function stagePoint({ clientX, clientY }: MouseEvent) {

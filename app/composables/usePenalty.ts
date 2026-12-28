@@ -1,6 +1,5 @@
 import type { Ref } from "vue";
 
-const frameMs = 1000 / 60;
 // Long enough to see the ball come back off the target before the page opens
 const openAfterMs = 1000;
 
@@ -75,38 +74,28 @@ export function usePenalty(
       openTimer = setTimeout(() => navigateTo(to), openAfterMs);
     }
 
-    // Screen frames rarely line up with physics steps, so draw part of the way between two
-    let last = shot.pose();
+    let lastPose = shot.pose();
     function draw(progress: number) {
-      const pose = shot.pose();
-      const between = (key: keyof typeof pose) =>
-        last[key] + (pose[key] - last[key]) * progress;
-      const scale = between("scale");
-      const squash = between("squash");
-      const x = between("x");
-      ball!.style.translate = `${x}px ${between("y")}px`;
+      const pose = blendPoses(lastPose, shot.pose(), progress);
+      const { x, y, ground, scale, height, angle, squash, net, sides } = pose;
+      ball!.style.translate = `${x}px ${y}px`;
       ball!.style.scale = `${scale * (1 + squash)} ${scale * (1 - squash)}`;
-      pattern!.style.rotate = `${between("angle")}rad`;
+      pattern!.style.rotate = `${angle}rad`;
       // The shadow stays on the grass, wider and fainter the higher the ball is
-      const height = between("height");
-      shadow!.style.translate = `${x}px ${between("ground") - box.height * 0.5 * (1 - scale)}px`;
+      shadow!.style.translate = `${x}px ${ground - box.height * 0.5 * (1 - scale)}px`;
       shadow!.style.scale = String(scale * (1 + height * 0.08));
       shadow!.style.opacity = String(0.4 / (1 + height * 0.8));
-      const pull = between("net");
-      if (pull) netHit.value = { ...hitAt, pull, sides: between("sides") };
+      if (net) netHit.value = { ...hitAt, pull: net, sides };
     }
 
-    let lastTime = 0;
-    let unplayedMs = 0;
+    function step() {
+      lastPose = shot.pose();
+      if (shot.step()) onHit();
+    }
+
+    const clock = createPhysicsClock();
     function animate(time: number) {
-      // A slow frame catches up, a long pause doesn't
-      unplayedMs += Math.min(64, time - (lastTime || time));
-      lastTime = time;
-      for (; unplayedMs >= frameMs; unplayedMs -= frameMs) {
-        last = shot.pose();
-        if (shot.step()) onHit();
-      }
-      draw(unplayedMs / frameMs);
+      draw(clock.advance(time, step));
       if (!shot.isStill()) frame = requestAnimationFrame(animate);
     }
 

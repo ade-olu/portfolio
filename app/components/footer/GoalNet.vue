@@ -9,7 +9,7 @@ const slant = Math.atan2(net.bottom - net.top, net.right - roof);
 const outward = { x: Math.sin(slant), y: -Math.cos(slant) };
 
 const heightOnNet = (y: number) =>
-  Math.min(1, Math.max(0, (y - net.top) / (net.bottom - net.top)));
+  clamp((y - net.top) / (net.bottom - net.top), 0, 1);
 const tubeX = (at: number) => roof + (net.right - roof) * at;
 
 // Most where the ball hit, nothing at the bar and the floor
@@ -25,14 +25,13 @@ function sidePush(at: number) {
   const most = bulge.push * 0.2 * Math.sin(Math.PI * at) * nearHit;
   const netWidth = tubeX(at) - net.left;
   return (x: number) => {
-    const across = Math.min(1, Math.max(0, (x - net.left) / netWidth));
+    const across = clamp((x - net.left) / netWidth, 0, 1);
     return most * Math.sin(Math.PI * across);
   };
 }
 
-const round = (value: number) => Math.round(value * 10) / 10;
 const point = (x: number, y: number, push: number) =>
-  `${round(x + outward.x * push)} ${round(y + outward.y * push)}`;
+  `${roundToTenth(x + outward.x * push)} ${roundToTenth(y + outward.y * push)}`;
 
 // Diagonal threads both ways, bent by how far each point is pushed.
 // Runs every frame while the net swings, so each row is worked out once

@@ -4,7 +4,6 @@ import { goalShapes, type NetBulge } from "./goalShape";
 const { Bodies, Body, Composite, Engine, Events, Sleeping } = Matter;
 
 // Sizes in Figma pixels, speeds in pixels per 60 Hz frame
-const frameMs = 1000 / 60;
 const gravity = 0.278;
 const highestKick = 190;
 const squashMs = 90;
@@ -45,10 +44,6 @@ const phone = {
   popDrift: 0.8,
   goal: goalShapes.phone,
 } as const;
-
-const random = (min: number, max: number) => min + Math.random() * (max - min);
-const clamp = (value: number, min: number, max: number) =>
-  Math.max(min, Math.min(max, value));
 
 // Full power suits the run-up: 9 over a phone's 224px, 16 over a desktop's 547px
 const fullPower = (runUp: number) =>
@@ -232,8 +227,8 @@ export function createBallWorld(stage: BallStage) {
     if (kickZone(point) === "pop") {
       const [lowest, highest] = popHeight;
       return {
-        x: random(0, popDrift),
-        y: -Math.sqrt(2 * gravity * random(lowest, highest)),
+        x: randomBetween(0, popDrift),
+        y: -Math.sqrt(2 * gravity * randomBetween(lowest, highest)),
       };
     }
 
@@ -241,9 +236,10 @@ export function createBallWorld(stage: BallStage) {
     const dy = point.y - ball.position.y;
     const middle = radius * 0.35;
     const reach = (Math.hypot(dx, dy) - middle) / (radius + zone - middle);
-    const speed = power * (1 - 0.7 * clamp(reach, 0, 1)) * random(0.95, 1.05);
+    const speed =
+      power * (1 - 0.7 * clamp(reach, 0, 1)) * randomBetween(0.95, 1.05);
     // Low on the ball chips it, high drives it along the floor
-    const degrees = 32 + 22 * clamp(dy / radius, -1, 1) + random(-3, 3);
+    const degrees = 32 + 22 * clamp(dy / radius, -1, 1) + randomBetween(-3, 3);
     const angle = (degrees * Math.PI) / 180;
     return {
       x: (dx < 0 ? 1 : -1) * speed * Math.cos(angle),

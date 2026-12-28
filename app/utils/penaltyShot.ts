@@ -28,9 +28,6 @@ export interface ShotSetup {
   groundY: number;
 }
 
-const mix = (from: number, to: number, progress: number) =>
-  from + (to - from) * progress;
-
 // Depth runs from 0 at the spot to 1 at the target, where the ball looks half as big
 const sizeAt = (depth: number) => 1 / (1 + depth);
 
@@ -117,7 +114,7 @@ export function createPenaltyShot(setup: ShotSetup) {
     squash = Math.max(0, squash - 1 / squashFrames);
     const isHit = !hasHit && fly();
     if (hasHit && !isHit) drop();
-    angle += Math.max(-mostSpin, Math.min(mostSpin, spin));
+    angle += clamp(spin, -mostSpin, mostSpin);
     netSpeed -= netSpring * net + netDamping * netSpeed;
     net += netSpeed;
     sidesSpeed += sidesFollow * (net - sides) - sidesDamping * sidesSpeed;

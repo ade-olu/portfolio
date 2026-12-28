@@ -14,7 +14,6 @@ export function useZoomPan(
   const dragging = ref(false);
   const zoomed = computed(() => scale.value > 1.01);
 
-  // Up to the image's own pixels, and at least 2x so every image can zoom
   // Click and + zoom until the image fills the stage width, capped at its real size; at least 2x
   function clickScale() {
     const img = image.value;
@@ -30,6 +29,7 @@ export function useZoomPan(
     return Math.min(maxScale(), Math.max(2, Math.min(fill, real)));
   }
 
+  // Up to the image's own pixels, and at least 2x so every image can zoom
   function maxScale() {
     const img = image.value;
     if (!img?.naturalWidth || !img.offsetWidth) return 2;
@@ -37,7 +37,7 @@ export function useZoomPan(
   }
 
   // Keeps the image covering the stage, or centered when it is smaller
-  function clamp() {
+  function keepInStage() {
     const img = image.value;
     const box = stage.value?.getBoundingClientRect();
     if (!img || !box) return;
@@ -63,14 +63,14 @@ export function useZoomPan(
     const img = image.value;
     const box = stage.value?.getBoundingClientRect();
     if (!img || !box) return;
-    const target = Math.min(maxScale(), Math.max(1, next));
+    const target = clamp(next, 1, maxScale());
     if (target === 1) return reset();
     const px = clientX - box.left - img.offsetLeft;
     const py = clientY - box.top - img.offsetTop;
     x.value = px - ((px - x.value) / scale.value) * target;
     y.value = py - ((py - y.value) / scale.value) * target;
     scale.value = target;
-    clamp();
+    keepInStage();
   }
 
   function zoomCenter(next: number) {
@@ -87,7 +87,7 @@ export function useZoomPan(
   function panBy(dx: number, dy: number) {
     x.value += dx;
     y.value += dy;
-    clamp();
+    keepInStage();
   }
 
   function smoothly(change: () => void) {
