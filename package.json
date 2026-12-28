@@ -15,7 +15,6 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
-    "gsap": "^3.15.1",
     "matter-js": "^0.20.0",
     "nuxt": "^4.7.1",
     "reicon-vue": "^1.2.0",
