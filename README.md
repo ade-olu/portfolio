@@ -1,8 +1,8 @@
 # Portfolio
 
 The personal site of Oluwatobiloba Adegbaju, a product designer and web
-developer based in Maryland, USA. It holds case studies, design galleries and a
-footer you can play football in.
+developer based in Maryland, USA. It holds projects, case studies, design
+galleries and a footer you can play football in.
 
 **Live:** [tobiadegbaju.com](https://tobiadegbaju.com)
 
@@ -19,8 +19,8 @@ footer you can play football in.
 
 ## Features
 
-- **Case studies:** FootySeasons, Work Design, TalkEase and more, with
-  screenshots that open in a lightbox you can zoom and pan.
+- **Projects and case studies:** FootySeasons, Work Design, TalkEase, Vect and
+  more, with screenshots that open in a lightbox you can zoom and pan.
 - **Galleries:** UI explorations, illustrations and 3D work.
 - **Sticker collage:** Stickers lift on hover, and the vinyl plays a preview of
   a song.
