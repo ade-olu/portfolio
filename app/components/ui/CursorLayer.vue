@@ -4,14 +4,14 @@ const content = computed(() => cursorLabel.source?.());
 const width = ref(0);
 const snap = ref(true);
 
-const cur = { x: 0, y: 0 };
-let raf = 0;
-let last = 0;
+const position = { x: 0, y: 0 };
+let frame = 0;
+let lastTime = 0;
 let showing = false;
 let hiddenAt = -Infinity;
 
 function place() {
-  if (el.value) el.value.style.translate = `${cur.x}px ${cur.y}px`;
+  if (el.value) el.value.style.translate = `${position.x}px ${position.y}px`;
 }
 
 function target() {
@@ -20,26 +20,27 @@ function target() {
 }
 
 function jump() {
-  Object.assign(cur, target());
+  Object.assign(position, target());
   place();
 }
 
 function glide() {
-  if (raf) return;
-  last = performance.now();
-  raf = requestAnimationFrame(tick);
+  if (frame) return;
+  lastTime = performance.now();
+  frame = requestAnimationFrame(tick);
 }
 
 // Eases toward the pointer, a tenth of the gap per frame like ericsin.com
 function tick(now: number) {
-  const k = 1 - Math.pow(0.9, Math.min(now - last, 64) / 16.67);
-  last = now;
+  const ease = 1 - Math.pow(0.9, Math.min(now - lastTime, 64) / 16.67);
+  lastTime = now;
   const spot = target();
-  cur.x += (spot.x - cur.x) * k;
-  cur.y += (spot.y - cur.y) * k;
+  position.x += (spot.x - position.x) * ease;
+  position.y += (spot.y - position.y) * ease;
   place();
-  const far = Math.abs(spot.x - cur.x) > 0.1 || Math.abs(spot.y - cur.y) > 0.1;
-  raf = far && cursorLabel.show ? requestAnimationFrame(tick) : 0;
+  const far =
+    Math.abs(spot.x - position.x) > 0.1 || Math.abs(spot.y - position.y) > 0.1;
+  frame = far && cursorLabel.show ? requestAnimationFrame(tick) : 0;
 }
 
 watch(
@@ -71,20 +72,20 @@ watch(width, () => {
   else glide();
 });
 
-const ro = import.meta.client
+const resize = import.meta.client
   ? new ResizeObserver(([entry]) => {
       if (entry) width.value = (entry.target as HTMLElement).offsetWidth;
     })
   : undefined;
 
 function observe(node: unknown) {
-  ro?.disconnect();
-  if (node instanceof HTMLElement) ro?.observe(node);
+  resize?.disconnect();
+  if (node instanceof HTMLElement) resize?.observe(node);
 }
 
 onBeforeUnmount(() => {
-  cancelAnimationFrame(raf);
-  ro?.disconnect();
+  cancelAnimationFrame(frame);
+  resize?.disconnect();
 });
 </script>
 

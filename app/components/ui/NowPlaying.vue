@@ -117,9 +117,8 @@ function onPointerMove(event: PointerEvent) {
 // A cut-off title scrolls on hover, on focus and while previewing
 const hovered = ref(false);
 const focused = ref(false);
-// Keyboard focus only; a click also focuses the button
 function onFocusIn(event: FocusEvent) {
-  focused.value = (event.target as HTMLElement).matches(":focus-visible");
+  focused.value = isKeyboardFocus(event);
 }
 const scrollTitle = computed(
   () => hovered.value || focused.value || previewing.value,

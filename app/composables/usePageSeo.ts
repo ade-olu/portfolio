@@ -1,3 +1,5 @@
+import { siteName, siteTitle } from "#shared/data/site";
+
 interface PageSeo {
   // Left out on Home, which keeps the site title
   title?: string;
@@ -5,9 +7,6 @@ interface PageSeo {
   // File name in public/images/share
   image: string;
 }
-
-const siteName = "Oluwatobiloba Adegbaju";
-const siteTitle = `${siteName} — Product Designer & Web Developer`;
 
 // Title, description and the link preview shown when a page is shared
 export function usePageSeo(page: MaybeRefOrGetter<PageSeo>) {

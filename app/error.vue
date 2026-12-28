@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { NuxtError } from "#app";
+import { siteName } from "#shared/data/site";
 
 const { error } = defineProps<{ error: NuxtError }>();
 
@@ -20,7 +21,7 @@ const copy = computed(() =>
 
 useSeoMeta({
   title: () =>
-    `${isNotFound.value ? "Page not found" : "Something went wrong"} — Oluwatobiloba Adegbaju`,
+    `${isNotFound.value ? "Page not found" : "Something went wrong"} — ${siteName}`,
 });
 </script>
 

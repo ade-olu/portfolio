@@ -2,24 +2,26 @@
 import { songs } from "#shared/data/songs";
 import { stickers } from "~/data/stickers";
 
-const tips = stickers.filter((s) => s.tip);
+const tips = stickers.filter((sticker) => sticker.tip);
 const { play } = useSound();
 const preview = useSongPreview();
 
 // The vinyl's note names the song while it plays
-const tipLabel = (s: Sticker) =>
-  s.song && preview.isPlaying(s.song) ? songs[s.song].title : s.tip!.label;
+const tipLabel = (sticker: Sticker) =>
+  sticker.song && preview.isPlaying(sticker.song)
+    ? songs[sticker.song].title
+    : sticker.tip!.label;
 
 // What screen readers hear for each sticker
-function stickerLabel(s: Sticker) {
-  if (s.song) {
-    const song = songs[s.song];
-    return preview.isPlaying(s.song)
+function stickerLabel(sticker: Sticker) {
+  if (sticker.song) {
+    const song = songs[sticker.song];
+    return preview.isPlaying(sticker.song)
       ? "Pause the preview"
       : `Play a preview of ${song.title} by ${song.artist}`;
   }
-  if (!s.tip) return undefined;
-  return s.href ? s.tip.label : s.name;
+  if (!sticker.tip) return undefined;
+  return sticker.href ? sticker.tip.label : sticker.name;
 }
 
 // Tab in reading order; z-index keeps the Figma stacking
@@ -31,17 +33,17 @@ const tabOrder = [
   "Ball",
   "Laptop",
 ];
-const rank = (s: Sticker) => {
-  const i = tabOrder.indexOf(s.name);
-  return i < 0 ? tabOrder.length : i;
+const tabRank = (sticker: Sticker) => {
+  const place = tabOrder.indexOf(sticker.name);
+  return place < 0 ? tabOrder.length : place;
 };
-const ordered = [...stickers].sort((a, b) => rank(a) - rank(b));
-const tipId = (s: Sticker) => `sticker-tip-${stickers.indexOf(s)}`;
+const ordered = [...stickers].sort((a, b) => tabRank(a) - tabRank(b));
+const tipId = (sticker: Sticker) => `sticker-tip-${stickers.indexOf(sticker)}`;
 
 // Figma px as CSS vars
-function place(s: Sticker) {
-  const [dx, dy, dw, dh] = s.desktop;
-  const [mx, my, mw, mh] = s.mobile;
+function place(sticker: Sticker) {
+  const [dx, dy, dw, dh] = sticker.desktop;
+  const [mx, my, mw, mh] = sticker.mobile;
   return {
     "--dx": dx,
     "--dy": dy,
@@ -51,20 +53,20 @@ function place(s: Sticker) {
     "--my": my,
     "--mw": mw,
     "--mh": mh,
-    "--tilt": `${s.tilt}deg`,
-    "--z": stickers.indexOf(s),
+    "--tilt": `${sticker.tilt}deg`,
+    "--z": stickers.indexOf(sticker),
   };
 }
 
-function placeTip(s: Sticker) {
-  const tip = s.tip!;
+function placeTip(sticker: Sticker) {
+  const tip = sticker.tip!;
   return {
     "--tdx": tip.desktop[0],
     "--tdy": tip.desktop[1],
     "--tmx": tip.mobile[0],
     "--tmy": tip.mobile[1],
-    "--sdx": s.desktop[0],
-    "--smx": s.mobile[0],
+    "--sdx": sticker.desktop[0],
+    "--smx": sticker.mobile[0],
   };
 }
 
@@ -75,52 +77,52 @@ let tapTimer: ReturnType<typeof setTimeout> | undefined;
 
 // Runs to the end even if the pointer leaves mid-sweep
 const collage = ref<HTMLElement>();
-function shine(s: Sticker) {
+function shine(sticker: Sticker) {
   if (prefersReducedMotion()) return;
-  const el = collage.value?.querySelector<HTMLElement>(
-    `[data-copy="${stickers.indexOf(s)}"] .shine`,
+  const light = collage.value?.querySelector<HTMLElement>(
+    `[data-copy="${stickers.indexOf(sticker)}"] .shine`,
   );
-  if (!el) return;
+  if (!light) return;
   const timing = { duration: 600, easing: "ease-out" };
-  el.animate(
+  light.animate(
     [{ opacity: 0 }, { opacity: 1, offset: 0.25 }, { opacity: 0 }],
     timing,
   );
-  el.animate([{ translate: "-65% 0" }, { translate: "65% 0" }], {
+  light.animate([{ translate: "-65% 0" }, { translate: "65% 0" }], {
     ...timing,
     pseudoElement: "::before",
   });
 }
 
-function show(s: Sticker) {
+function show(sticker: Sticker) {
   clearTimeout(tapTimer);
-  if (active.value !== s.name) {
-    shine(s);
-    if (s.sound) play(s.sound);
+  if (active.value !== sticker.name) {
+    shine(sticker);
+    if (sticker.sound) play(sticker.sound);
   }
-  active.value = s.name;
+  active.value = sticker.name;
 }
 
-function hide(s: Sticker) {
-  if (active.value === s.name) active.value = null;
+function hide(sticker: Sticker) {
+  if (active.value === sticker.name) active.value = null;
 }
 
-function onEnter(e: PointerEvent, s: Sticker) {
-  lastPointer = e.pointerType;
-  if (e.pointerType !== "touch") show(s);
+function onEnter(event: PointerEvent, sticker: Sticker) {
+  lastPointer = event.pointerType;
+  if (event.pointerType !== "touch") show(sticker);
 }
 
-function onLeave(e: PointerEvent, s: Sticker) {
-  if (e.pointerType !== "touch") hide(s);
+function onLeave(event: PointerEvent, sticker: Sticker) {
+  if (event.pointerType !== "touch") hide(sticker);
 }
 
-function onDown(e: PointerEvent) {
-  lastPointer = e.pointerType;
+function onDown(event: PointerEvent) {
+  lastPointer = event.pointerType;
 }
 
-function showForTap(s: Sticker) {
-  show(s);
-  tapTimer = setTimeout(() => hide(s), 2000);
+function showForTap(sticker: Sticker) {
+  show(sticker);
+  tapTimer = setTimeout(() => hide(sticker), 2000);
 }
 
 function hideNow() {
@@ -129,33 +131,33 @@ function hideNow() {
 }
 
 // Keyboard focus only: a tap also focuses, which skipped the 2s timer
-function onFocus(e: FocusEvent, s: Sticker) {
-  if ((e.target as HTMLElement).matches(":focus-visible")) show(s);
+function onFocus(event: FocusEvent, sticker: Sticker) {
+  if (isKeyboardFocus(event)) show(sticker);
 }
 
-function onClick(e: MouseEvent, s: Sticker) {
+function onClick(event: MouseEvent, sticker: Sticker) {
   const isTap = lastPointer === "touch";
-  if (s.song) {
-    const wasPlaying = preview.isPlaying(s.song);
-    preview.toggle(s.song);
+  if (sticker.song) {
+    const wasPlaying = preview.isPlaying(sticker.song);
+    preview.toggle(sticker.song);
     if (isTap) {
       if (wasPlaying) hideNow();
-      else showForTap(s);
+      else showForTap(sticker);
     }
     return;
   }
-  if (s.href) e.preventDefault();
+  if (sticker.href) event.preventDefault();
   // First tap lifts it; a second puts it back, or follows the link
-  if (isTap && active.value !== s.name) return showForTap(s);
-  if (isTap && !s.href) return hideNow();
-  if (s.href) navigateTo({ hash: s.href });
+  if (isTap && active.value !== sticker.name) return showForTap(sticker);
+  if (isTap && !sticker.href) return hideNow();
+  if (sticker.href) navigateTo({ hash: sticker.href });
 }
 
 // On touch, a tap anywhere else puts the sticker back
-function onPageDown(e: PointerEvent) {
-  if (e.pointerType !== "touch" || !active.value) return;
-  const sticker = (e.target as Element).closest(".sticker.base");
-  if (!sticker || !collage.value?.contains(sticker)) hideNow();
+function onPageDown(event: PointerEvent) {
+  if (event.pointerType !== "touch" || !active.value) return;
+  const tapped = (event.target as Element).closest(".sticker.base");
+  if (!tapped || !collage.value?.contains(tapped)) hideNow();
 }
 onMounted(() => document.addEventListener("pointerdown", onPageDown));
 
@@ -163,15 +165,15 @@ onMounted(() => document.addEventListener("pointerdown", onPageDown));
 const tipEls: (HTMLElement | null)[] = [];
 watch([active, preview.playing], async () => {
   await nextTick();
-  const i = tips.findIndex((s) => s.name === active.value);
-  const el = tipEls[i];
-  if (!el) return;
-  el.style.removeProperty("--nudge");
-  const r = el.getBoundingClientRect();
-  const vw = document.documentElement.clientWidth;
+  const tip =
+    tipEls[tips.findIndex((sticker) => sticker.name === active.value)];
+  if (!tip) return;
+  tip.style.removeProperty("--nudge");
+  const { left, right } = tip.getBoundingClientRect();
+  const furthestRight = document.documentElement.clientWidth - 8;
   const nudge =
-    r.left < 8 ? 8 - r.left : r.right > vw - 8 ? vw - 8 - r.right : 0;
-  if (nudge) el.style.setProperty("--nudge", `${nudge}px`);
+    left < 8 ? 8 - left : right > furthestRight ? furthestRight - right : 0;
+  if (nudge) tip.style.setProperty("--nudge", `${nudge}px`);
 });
 
 onBeforeUnmount(() => {
@@ -183,57 +185,62 @@ onBeforeUnmount(() => {
 <template>
   <div ref="collage" class="collage">
     <component
-      :is="s.href ? 'a' : s.song ? 'button' : 'div'"
-      v-for="s in ordered"
-      :key="s.name"
+      :is="sticker.href ? 'a' : sticker.song ? 'button' : 'div'"
+      v-for="sticker in ordered"
+      :key="sticker.name"
       class="sticker base"
-      :class="{ 'is-active': active === s.name, 'is-link': s.href || s.song }"
-      :style="place(s)"
-      :href="s.href"
-      :type="s.song ? 'button' : undefined"
-      :tabindex="s.tip && !s.href && !s.song ? 0 : undefined"
-      :role="s.tip && !s.href && !s.song ? 'img' : undefined"
-      :aria-label="stickerLabel(s)"
-      :aria-pressed="s.song ? preview.isPlaying(s.song) : undefined"
-      :aria-describedby="s.tip && !s.href ? tipId(s) : undefined"
-      @pointerenter="onEnter($event, s)"
-      @pointerleave="onLeave($event, s)"
+      :class="{
+        'is-active': active === sticker.name,
+        'is-link': sticker.href || sticker.song,
+      }"
+      :style="place(sticker)"
+      :href="sticker.href"
+      :type="sticker.song ? 'button' : undefined"
+      :tabindex="sticker.tip && !sticker.href && !sticker.song ? 0 : undefined"
+      :role="sticker.tip && !sticker.href && !sticker.song ? 'img' : undefined"
+      :aria-label="stickerLabel(sticker)"
+      :aria-pressed="sticker.song ? preview.isPlaying(sticker.song) : undefined"
+      :aria-describedby="
+        sticker.tip && !sticker.href ? tipId(sticker) : undefined
+      "
+      @pointerenter="onEnter($event, sticker)"
+      @pointerleave="onLeave($event, sticker)"
       @pointerdown="onDown"
-      @click="onClick($event, s)"
-      @focus="onFocus($event, s)"
-      @blur="hide(s)"
+      @click="onClick($event, sticker)"
+      @focus="onFocus($event, sticker)"
+      @blur="hide(sticker)"
     >
-      <HomeStickerArt :sticker="s" />
+      <HomeStickerArt :sticker="sticker" />
     </component>
 
     <!-- Copies above everything: fade in on hover, fade out as the sticker drops back -->
     <div
-      v-for="s in stickers"
-      :key="s.name"
+      v-for="sticker in stickers"
+      :key="sticker.name"
       class="sticker copy"
-      :class="{ 'is-active': active === s.name }"
-      :style="place(s)"
-      :data-copy="stickers.indexOf(s)"
+      :class="{ 'is-active': active === sticker.name }"
+      :style="place(sticker)"
+      :data-copy="stickers.indexOf(sticker)"
       aria-hidden="true"
     >
-      <HomeStickerArt :sticker="s" copy />
+      <HomeStickerArt :sticker="sticker" copy />
     </div>
 
     <div
-      v-for="(s, i) in tips"
-      :ref="(el) => (tipEls[i] = el as HTMLElement | null)"
-      :key="s.name"
+      v-for="(sticker, index) in tips"
+      :ref="(el) => (tipEls[index] = el as HTMLElement | null)"
+      :key="sticker.name"
       class="tip"
-      :class="s.tip!.pointer"
-      :style="placeTip(s)"
+      :class="sticker.tip!.pointer"
+      :style="placeTip(sticker)"
     >
       <UiTooltip
-        :id="tipId(s)"
-        :color="s.tip!.color"
-        :pointer="s.tip!.pointer"
-        :open="active === s.name"
+        :id="tipId(sticker)"
+        :color="sticker.tip!.color"
+        :pointer="sticker.tip!.pointer"
+        :open="active === sticker.name"
       >
-        {{ tipLabel(s) }}
+        {{ tipLabel(sticker) }}
       </UiTooltip>
     </div>
   </div>

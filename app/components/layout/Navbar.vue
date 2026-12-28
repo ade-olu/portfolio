@@ -21,15 +21,10 @@ watch(
 );
 
 // Close the sheet if the window grows past the Menu button layout
-let desktop: MediaQueryList | undefined;
-function onBreakpoint() {
-  if (desktop?.matches) menuOpen.value = false;
-}
-onMounted(() => {
-  desktop = window.matchMedia("(min-width: 64rem)");
-  desktop.addEventListener("change", onBreakpoint);
+const isDesktop = useMediaQuery("(min-width: 64rem)");
+watch(isDesktop, () => {
+  if (isDesktop.value) menuOpen.value = false;
 });
-onBeforeUnmount(() => desktop?.removeEventListener("change", onBreakpoint));
 
 // Already on / the router does nothing, so scroll up ourselves
 function toTop(event: MouseEvent) {

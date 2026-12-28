@@ -19,6 +19,6 @@ npm run format     # format with Prettier
 ```
 app/        Nuxt app: pages, components, composables, layouts, assets, data
 server/     API routes and server utilities
-shared/     types used by both app and server
+shared/     types and data used by both app and server
 public/     static files served as is
 ```

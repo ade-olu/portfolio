@@ -15,19 +15,19 @@ const pill = reactive({ show: false, snap: true, top: 0, height: 0 });
 const current = ref(-1);
 
 // Only desktop mouse/keyboard gets the sliding pill; phones keep the press tint
-let desktop: MediaQueryList | undefined;
-let canHover = false;
+const isDesktop = useMediaQuery("(min-width: 46.5rem)");
+const canHover = useMediaQuery("(hover: hover)");
 let observer: ResizeObserver | undefined;
 
-function moveTo(i: number) {
-  const li = list.value?.children[i] as HTMLElement | undefined;
-  if (!li || !desktop?.matches) return;
+function moveTo(index: number) {
+  const row = list.value?.children[index] as HTMLElement | undefined;
+  if (!row || !isDesktop.value) return;
   // Coming in from outside: appear on the row, don't slide from the last one
   pill.snap = !pill.show;
-  pill.top = li.offsetTop;
-  pill.height = li.offsetHeight;
+  pill.top = row.offsetTop;
+  pill.height = row.offsetHeight;
   pill.show = true;
-  current.value = i;
+  current.value = index;
 }
 
 function hide() {
@@ -41,25 +41,23 @@ watch(
   () => hide(),
 );
 
-function onEnter(e: PointerEvent, i: number) {
-  if (e.pointerType === "mouse" && canHover) moveTo(i);
+function onEnter(event: PointerEvent, index: number) {
+  if (event.pointerType === "mouse" && canHover.value) moveTo(index);
 }
 
-function onFocusIn(e: FocusEvent, i: number) {
-  if ((e.target as HTMLElement).matches(":focus-visible")) moveTo(i);
+function onFocusIn(event: FocusEvent, index: number) {
+  if (isKeyboardFocus(event)) moveTo(index);
 }
 
-function onFocusOut(e: FocusEvent) {
-  if (!list.value?.contains(e.relatedTarget as Node)) hide();
+function onFocusOut(event: FocusEvent) {
+  if (!list.value?.contains(event.relatedTarget as Node)) hide();
 }
 
 onMounted(() => {
-  desktop = matchMedia("(min-width: 46.5rem)");
-  canHover = matchMedia("(hover: hover)").matches;
   // Keep the pill on its row when the layout changes under it
   observer = new ResizeObserver(() => {
     if (current.value < 0) return;
-    if (!desktop?.matches) return hide();
+    if (!isDesktop.value) return hide();
     pill.show = false;
     moveTo(current.value);
   });

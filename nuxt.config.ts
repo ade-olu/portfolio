@@ -1,4 +1,5 @@
 import tailwindcss from "@tailwindcss/vite";
+import { siteTitle } from "./shared/data/site";
 
 export default defineNuxtConfig({
   compatibilityDate: "2026-12-12",
@@ -63,7 +64,7 @@ export default defineNuxtConfig({
     viewTransition: { enabled: true, types: ["page"] },
     head: {
       htmlAttrs: { lang: "en" },
-      title: "Oluwatobiloba Adegbaju — Product Designer & Web Developer",
+      title: siteTitle,
       link: [
         { rel: "icon", type: "image/svg+xml", href: "/logo.svg" },
         { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },

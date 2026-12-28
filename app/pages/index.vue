@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { jobTitle, siteName } from "#shared/data/site";
 import { navLinks, socialLinks } from "~/data/links";
 
 usePageSeo({
@@ -15,9 +16,9 @@ useHead({
       innerHTML: {
         "@context": "https://schema.org",
         "@type": "Person",
-        name: "Oluwatobiloba Adegbaju",
+        name: siteName,
         alternateName: "Tobi Adegbaju",
-        jobTitle: "Product Designer & Web Developer",
+        jobTitle,
         url: useRuntimeConfig().public.siteUrl,
         sameAs: socialLinks.map((link) => link.href),
       },
