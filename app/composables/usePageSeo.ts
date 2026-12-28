@@ -13,8 +13,10 @@ const siteTitle = `${siteName} — Product Designer & Web Developer`;
 export function usePageSeo(page: MaybeRefOrGetter<PageSeo>) {
   const { siteUrl } = useRuntimeConfig().public;
   const route = useRoute();
-  // Previews need full addresses
-  const url = computed(() => new URL(route.path, siteUrl).href);
+  // Full address, the same with or without a slash at the end
+  const url = computed(
+    () => new URL(route.path.replace(/\/+$/, ""), siteUrl).href,
+  );
   const title = computed(() => {
     const name = toValue(page).title;
     return name ? `${name} — ${siteName}` : siteTitle;
