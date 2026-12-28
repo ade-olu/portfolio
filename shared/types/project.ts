@@ -6,8 +6,17 @@ export type ProjectScreen =
   // A document page, centered and cut off by the bottom like a site
   | { kind: "document"; src: string };
 
+// Also the page's address (/works/…) and its share image
+export type ProjectSlug =
+  | "footyseasons"
+  | "workdesign"
+  | "talkease"
+  | "vect"
+  | "travu"
+  | "liveperson-risk-assessment";
+
 export interface Project {
-  slug: string;
+  slug: ProjectSlug;
   title: string;
   year: string;
   description: string;

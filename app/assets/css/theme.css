@@ -267,6 +267,11 @@
   }
 }
 
+/* Screens grow a little when their button (class="group") is hovered */
+@utility hover-zoom {
+  @apply transition-transform duration-300 ease-out motion-safe:pointer-fine:group-hover:scale-103;
+}
+
 /* A 40 button that still takes taps like a 48 one (4 past its 1px border) */
 @utility tap-area {
   position: relative;

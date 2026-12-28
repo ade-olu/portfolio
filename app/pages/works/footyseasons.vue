@@ -11,21 +11,14 @@ import {
 } from "~/data/footyseasons";
 
 definePageMeta({ scrollProgress: true });
-usePageSeo({
-  title: "FootySeasons",
-  description: "Football stats for Europe’s top 5 leagues, season by season.",
-  image: "footyseasons",
-});
+const project = useProjectPage("footyseasons");
 
 const [lead, ...others] = features;
 </script>
 
 <template>
   <main>
-    <CaseStudyIntro
-      title="FootySeasons"
-      summary="Football stats for Europe’s top 5 leagues, season by season."
-    >
+    <CaseStudyIntro :title="project.title" :summary="project.description">
       <template #meta>
         <UiMetaItem label="Role">Designer<br />Developer</UiMetaItem>
         <UiMetaItem label="Year">2026</UiMetaItem>
@@ -138,15 +131,7 @@ const [lead, ...others] = features;
         heading="What I’d tell myself at the start"
       >
         <template #visual>
-          <ul class="grid gap-24 md:grid-cols-3 md:gap-32">
-            <ListsCaseStudyItem
-              v-for="takeaway in takeaways"
-              :key="takeaway.title"
-              v-reveal="80"
-              :title="takeaway.title"
-              :description="takeaway.description"
-            />
-          </ul>
+          <ListsCaseStudyList :items="takeaways" />
         </template>
       </CaseStudySection>
 

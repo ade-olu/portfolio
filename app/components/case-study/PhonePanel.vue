@@ -12,17 +12,7 @@ defineProps<{ screen: CaseStudyScreen }>();
   >
     <!-- The phone is its own container, so its radius always scales with its width (16 on 240) -->
     <div class="@container h-fit w-[15rem] shrink-0 md:w-full">
-      <CaseStudyScreenButton
-        :screen="screen"
-        phone
-        class="w-full rounded-[calc(100cqw*16/240)]"
-      >
-        <UiPhone
-          :src="screen.src"
-          :alt="screen.alt"
-          class="rounded-[calc(100cqw*16/240)] transition-transform duration-300 ease-out motion-safe:pointer-fine:group-hover:scale-103"
-        />
-      </CaseStudyScreenButton>
+      <CaseStudyPhoneButton :screen="screen" />
     </div>
   </div>
 </template>

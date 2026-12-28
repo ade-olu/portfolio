@@ -30,18 +30,7 @@ const sides = computed(() => [
         <span class="text-label-12-caps" :class="side.tone">{{
           side.label
         }}</span>
-        <CaseStudyScreenButton
-          v-if="phone"
-          :screen="side.screen"
-          phone
-          class="w-full rounded-[calc(100cqw*16/240)]"
-        >
-          <UiPhone
-            :src="side.screen.src"
-            :alt="side.screen.alt"
-            class="rounded-[calc(100cqw*16/240)] transition-transform duration-300 ease-out motion-safe:pointer-fine:group-hover:scale-103"
-          />
-        </CaseStudyScreenButton>
+        <CaseStudyPhoneButton v-if="phone" :screen="side.screen" />
         <CaseStudyScreenButton
           v-else
           :screen="side.screen"
@@ -52,7 +41,7 @@ const sides = computed(() => [
             :alt="side.screen.alt"
             loading="lazy"
             decoding="async"
-            class="w-full rounded-screen shadow-screen transition-transform duration-300 ease-out motion-safe:pointer-fine:group-hover:scale-103"
+            class="w-full hover-zoom rounded-screen shadow-screen"
           />
         </CaseStudyScreenButton>
       </div>

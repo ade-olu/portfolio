@@ -15,20 +15,12 @@ import {
 
 definePageMeta({ scrollProgress: true });
 
-usePageSeo({
-  title: "TalkEase",
-  description:
-    "Translation for face-to-face conversations, with one phone between two people.",
-  image: "talkease",
-});
+const project = useProjectPage("talkease");
 </script>
 
 <template>
   <main>
-    <CaseStudyIntro
-      title="TalkEase"
-      summary="Translation for face-to-face conversations, with one phone between two people."
-    >
+    <CaseStudyIntro :title="project.title" :summary="project.description">
       <template #meta>
         <UiMetaItem label="Role">Designer<br />Researcher</UiMetaItem>
         <UiMetaItem label="Year">2026</UiMetaItem>
@@ -82,15 +74,7 @@ usePageSeo({
           trouble.
         </p>
         <template #visual>
-          <div class="grid gap-24 md:grid-cols-2 md:gap-32">
-            <CardsCaseStudyCard
-              v-for="insight in research"
-              :key="insight.title"
-              v-reveal="80"
-              :title="insight.title"
-              :description="insight.description"
-            />
-          </div>
+          <CardsCaseStudyCards :cards="research" />
           <div v-reveal class="flex flex-col gap-16">
             <p class="text-body-16 text-secondary">
               Personas and the app flow, built from the research.
@@ -147,15 +131,7 @@ usePageSeo({
           surveyed them afterward.
         </p>
         <template #visual>
-          <ul class="grid gap-24 md:grid-cols-3 md:gap-32">
-            <ListsCaseStudyItem
-              v-for="point in feedback"
-              :key="point.title"
-              v-reveal="80"
-              :title="point.title"
-              :description="point.description"
-            />
-          </ul>
+          <ListsCaseStudyList :items="feedback" />
         </template>
       </CaseStudySection>
 
@@ -186,15 +162,7 @@ usePageSeo({
         heading="What I’d tell myself at the start"
       >
         <template #visual>
-          <ul class="grid gap-24 md:grid-cols-3 md:gap-32">
-            <ListsCaseStudyItem
-              v-for="takeaway in takeaways"
-              :key="takeaway.title"
-              v-reveal="80"
-              :title="takeaway.title"
-              :description="takeaway.description"
-            />
-          </ul>
+          <ListsCaseStudyList :items="takeaways" />
         </template>
       </CaseStudySection>
     </CaseStudyBody>

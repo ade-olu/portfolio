@@ -20,19 +20,12 @@ import {
 
 definePageMeta({ scrollProgress: true });
 
-usePageSeo({
-  title: "Work Design",
-  description: "UX research and a redesign for a workplace magazine’s website.",
-  image: "workdesign",
-});
+const project = useProjectPage("workdesign");
 </script>
 
 <template>
   <main>
-    <CaseStudyIntro
-      title="Work Design"
-      summary="UX research and a redesign for a workplace magazine’s website."
-    >
+    <CaseStudyIntro :title="project.title" :summary="project.description">
       <template #meta>
         <UiMetaItem label="Role">Lead Designer<br />UX Researcher</UiMetaItem>
         <UiMetaItem label="Year">2026</UiMetaItem>
@@ -89,15 +82,7 @@ usePageSeo({
             <CaseStudyBarChart :chart="understood" />
             <CaseStudySplitBar :chart="subscribe" />
           </div>
-          <div class="grid gap-24 md:grid-cols-2 md:gap-32">
-            <CardsCaseStudyCard
-              v-for="insight in insights"
-              :key="insight.title"
-              v-reveal="80"
-              :title="insight.title"
-              :description="insight.description"
-            />
-          </div>
+          <CardsCaseStudyCards :cards="insights" />
           <div v-reveal class="flex flex-col gap-16">
             <p class="text-body-16 text-secondary">
               Personas and journey maps, built from the survey.
@@ -134,7 +119,7 @@ usePageSeo({
                       :alt="sketch.screen.alt"
                       loading="lazy"
                       decoding="async"
-                      class="aspect-1810/2564 w-full rounded-screen shadow-screen transition-transform duration-300 ease-out motion-safe:pointer-fine:group-hover:scale-103"
+                      class="aspect-1810/2564 w-full hover-zoom rounded-screen shadow-screen"
                     />
                   </CaseStudyScreenButton>
                 </div>
@@ -207,15 +192,7 @@ usePageSeo({
           Work Design every two weeks to review progress.
         </p>
         <template #visual>
-          <ul class="grid gap-24 md:grid-cols-3 md:gap-32">
-            <ListsCaseStudyItem
-              v-for="point in teamwork"
-              :key="point.title"
-              v-reveal="80"
-              :title="point.title"
-              :description="point.description"
-            />
-          </ul>
+          <ListsCaseStudyList :items="teamwork" />
         </template>
       </CaseStudySection>
 
@@ -241,15 +218,7 @@ usePageSeo({
 
       <CaseStudySection id="takeaways" heading="What we learned">
         <template #visual>
-          <ul class="grid gap-24 md:grid-cols-3 md:gap-32">
-            <ListsCaseStudyItem
-              v-for="takeaway in takeaways"
-              :key="takeaway.title"
-              v-reveal="80"
-              :title="takeaway.title"
-              :description="takeaway.description"
-            />
-          </ul>
+          <ListsCaseStudyList :items="takeaways" />
         </template>
       </CaseStudySection>
     </CaseStudyBody>

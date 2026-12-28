@@ -11,18 +11,14 @@ import {
 
 definePageMeta({ scrollProgress: true });
 
-usePageSeo({
-  title: "Travu",
-  description: "Travel planning and booking, all in one place.",
-  image: "travu",
-});
+const project = useProjectPage("travu");
 </script>
 
 <template>
   <main>
     <CaseStudyIntro
-      title="Travu"
-      summary="Travel planning and booking, all in one place."
+      :title="project.title"
+      :summary="project.description"
       :columns="5"
     >
       <template #meta>
@@ -79,7 +75,7 @@ usePageSeo({
                 :alt="waitlist.alt"
                 loading="lazy"
                 decoding="async"
-                class="aspect-16/10 w-full object-cover transition-transform duration-300 ease-out motion-safe:pointer-fine:group-hover:scale-103"
+                class="aspect-16/10 w-full hover-zoom object-cover"
               />
             </CaseStudyScreenButton>
             <!-- These screenshots are taller than the usual phone shape -->

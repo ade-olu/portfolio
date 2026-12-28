@@ -71,9 +71,6 @@ const items = computed<LightboxItem[]>(() =>
   })),
 );
 
-const zoom =
-  "transition-transform duration-300 ease-out motion-safe:pointer-fine:group-hover:scale-103";
-
 function screensOf(piece: GalleryPiece) {
   return piece.screens ?? [{ src: piece.src, alt: piece.alt }];
 }
@@ -112,8 +109,7 @@ function open(piece: GalleryPiece, event: MouseEvent) {
           alt=""
           loading="lazy"
           decoding="async"
-          class="size-full object-cover"
-          :class="zoom"
+          class="size-full hover-zoom object-cover"
         />
         <span
           v-else-if="piece.panel.fit === 'phone'"
@@ -129,8 +125,7 @@ function open(piece: GalleryPiece, event: MouseEvent) {
           >
             <UiPhone
               :src="screen.src"
-              class="size-full rounded-[calc(100cqw*16/240)]"
-              :class="zoom"
+              class="size-full hover-zoom rounded-[calc(100cqw*16/240)]"
             />
           </span>
         </span>
@@ -147,13 +142,12 @@ function open(piece: GalleryPiece, event: MouseEvent) {
             alt=""
             loading="lazy"
             decoding="async"
-            class="w-full shadow-screen"
-            :class="[
-              zoom,
+            class="w-full hover-zoom shadow-screen"
+            :class="
               piece.panel.fit === 'whole'
                 ? 'rounded-screen'
-                : 'min-h-0 grow rounded-t-screen object-cover object-top',
-            ]"
+                : 'min-h-0 grow rounded-t-screen object-cover object-top'
+            "
           />
         </span>
       </button>

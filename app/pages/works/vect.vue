@@ -3,19 +3,14 @@ import { build, cover, designs, links } from "~/data/vect";
 
 definePageMeta({ scrollProgress: true });
 
-usePageSeo({
-  title: "Vect",
-  description:
-    "Sketching and drawing in the browser, with pencils, brushes and shapes.",
-  image: "vect",
-});
+const project = useProjectPage("vect");
 </script>
 
 <template>
   <main>
     <CaseStudyIntro
-      title="Vect"
-      summary="Sketching and drawing in the browser, with pencils, brushes and shapes."
+      :title="project.title"
+      :summary="project.description"
       :columns="5"
     >
       <template #meta>
@@ -110,6 +105,6 @@ usePageSeo({
       />
     </CaseStudyBody>
 
-    <CaseStudyUpNext slug="liveperson" />
+    <CaseStudyUpNext slug="liveperson-risk-assessment" />
   </main>
 </template>

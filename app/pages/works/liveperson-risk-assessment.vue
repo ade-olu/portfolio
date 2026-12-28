@@ -12,19 +12,14 @@ import {
 
 definePageMeta({ scrollProgress: true });
 
-usePageSeo({
-  title: "LivePerson risk assessment",
-  description:
-    "What a cyberattack could cost LivePerson, and which fixes would save the most.",
-  image: "liveperson-risk-assessment",
-});
+const project = useProjectPage("liveperson-risk-assessment");
 </script>
 
 <template>
   <main>
     <CaseStudyIntro
-      title="LivePerson risk assessment"
-      summary="What a cyberattack could cost LivePerson, and which fixes would save the most."
+      :title="project.title"
+      :summary="project.description"
       :columns="5"
     >
       <template #meta>
@@ -92,15 +87,7 @@ usePageSeo({
           then ran 10,000 trials, with and without each fix.
         </p>
         <template #visual>
-          <div class="grid gap-24 md:grid-cols-2 md:gap-32">
-            <CardsCaseStudyCard
-              v-for="point in approach"
-              :key="point.title"
-              v-reveal="80"
-              :title="point.title"
-              :description="point.description"
-            />
-          </div>
+          <CardsCaseStudyCards :cards="approach" />
         </template>
       </CaseStudySection>
 
@@ -163,15 +150,7 @@ usePageSeo({
 
       <CaseStudySection id="takeaways" heading="What I learned">
         <template #visual>
-          <ul class="grid gap-24 md:grid-cols-2 md:gap-32">
-            <ListsCaseStudyItem
-              v-for="takeaway in takeaways"
-              :key="takeaway.title"
-              v-reveal="80"
-              :title="takeaway.title"
-              :description="takeaway.description"
-            />
-          </ul>
+          <ListsCaseStudyList :items="takeaways" :columns="2" />
         </template>
       </CaseStudySection>
     </CaseStudyBody>

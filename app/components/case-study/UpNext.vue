@@ -1,15 +1,12 @@
 <script setup lang="ts">
-import { projects, upNextOnly } from "~/data/projects";
+import { findProject } from "~/data/projects";
 
-const { slug } = defineProps<{ slug: string }>();
-const project = computed(() =>
-  [...projects, ...upNextOnly].find((p) => p.slug === slug),
-);
+const { slug } = defineProps<{ slug: ProjectSlug }>();
+const project = computed(() => findProject(slug));
 </script>
 
 <template>
   <section
-    v-if="project"
     aria-label="Up next"
     class="page-container flex flex-col gap-24 pb-80 md:gap-48 md:pb-120"
   >

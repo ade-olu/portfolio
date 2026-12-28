@@ -79,7 +79,7 @@ export const upNextOnly: Project[] = [
     },
   },
   {
-    slug: "liveperson",
+    slug: "liveperson-risk-assessment",
     title: "LivePerson risk assessment",
     year: "2026",
     description:
@@ -91,6 +91,10 @@ export const upNextOnly: Project[] = [
     screen: { kind: "document", src: "/images/liveperson/report-cover.webp" },
   },
 ];
+
+export function findProject(slug: ProjectSlug) {
+  return [...projects, ...upNextOnly].find((project) => project.slug === slug)!;
+}
 
 // More projects & explorations
 export const projectRows: ProjectRowItem[] = [
