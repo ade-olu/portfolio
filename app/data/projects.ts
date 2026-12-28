@@ -112,20 +112,6 @@ export const projectRows: ProjectRowItem[] = [
     },
   },
   {
-    title: "Weatherly",
-    category: "Design / Development",
-    filters: ["design", "development"],
-    year: "2023",
-    to: "https://weatherly-website-app.vercel.app",
-    external: true,
-    label: "View live site",
-    thumb: {
-      kind: "image",
-      desktop: "/images/thumbs/weatherly-desktop.png",
-      mobile: "/images/thumbs/weatherly-mobile.png",
-    },
-  },
-  {
     title: "Travu",
     category: "Design / Development",
     filters: ["design", "development"],
