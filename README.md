@@ -26,7 +26,8 @@ galleries and a footer you can play football in.
   a song.
 - **Footer ball:** Kick or throw it into the goal. Kicks and goals are counted
   across every visitor.
-- **Live footer:** The song I'm playing, or the Barça match when one is on.
+- **Live footer:** The song I'm playing, from ListenBrainz, or the Barça match
+  when one is on, from ESPN.
 - **404 page:** Take a penalty, and the target you hit opens its page.
 - **Light and dark:** Follows your system until you pick one.
 - **Accessible:** Works with a keyboard and screen readers, and respects reduced
@@ -42,15 +43,6 @@ galleries and a footer you can play football in.
 - **Upstash Redis:** Kick and goal counts, and the last song played
 - **Vercel:** Hosting
 
-## Live Data
-
-| Source                                                          | Used for                                 |
-| --------------------------------------------------------------- | ---------------------------------------- |
-| [Pano Scrobbler](https://github.com/kawaiiDango/pano-scrobbler) | The song playing now, sent from my phone |
-| [ListenBrainz](https://listenbrainz.org)                        | The song when Pano has nothing           |
-| [Deezer](https://www.deezer.com) and iTunes                     | Album covers and 30-second previews      |
-| ESPN                                                            | Barça match scores                       |
-
 ## Getting Started
 
 Needs Node.js 24.
@@ -65,13 +57,7 @@ npm run lint       # lint (npm run lint:fix to fix)
 npm run format     # format with Prettier
 ```
 
-The site runs without any keys. These turn on the live parts of the footer:
-
-| Variable                                  | Turns on                        |
-| ----------------------------------------- | ------------------------------- |
-| `NUXT_LISTENBRAINZ_USER`                  | The music line                  |
-| `NUXT_PANO_TOKEN`                         | Songs sent by Pano Scrobbler    |
-| `KV_REST_API_URL` and `KV_REST_API_TOKEN` | Saved kick counts and last song |
+The site runs without any API keys.
 
 ## Project Structure
 
