@@ -82,8 +82,11 @@ export default defineNuxtConfig({
     },
   },
 
-  // Redirect old project pages that were removed
+  // Redirect old addresses: the first resume and removed project pages
   routeRules: {
+    "/resume.pdf": {
+      redirect: { to: "/Oluwatobiloba_Adegbaju_Resume.pdf", statusCode: 301 },
+    },
     "/works/getfood": { redirect: { to: "/", statusCode: 301 } },
     "/works/portfolio": { redirect: { to: "/", statusCode: 301 } },
     "/works/findfont": { redirect: { to: "/", statusCode: 301 } },

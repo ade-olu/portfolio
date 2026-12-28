@@ -1,8 +1,7 @@
 // Links shared by the navbar, menu sheet and footer
 export const email = "adegbajuoezekiel@gmail.com";
 
-export const resumeUrl =
-  "https://drive.google.com/file/d/1W4y28vcXLLpnVJYc_LSzz26_Q0LZRS0h/view?usp=drive_link";
+export const resumeUrl = "/Oluwatobiloba_Adegbaju_Resume.pdf";
 
 export const socialLinks = [
   {
