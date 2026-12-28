@@ -4,8 +4,9 @@ import type { Thumbnail } from "~/components/case-study/Thumbnails.vue";
 const images = "/images/talkease";
 
 export const links = {
+  // The ending keeps iPhones in the browser instead of the Figma app
   prototype:
-    "https://www.figma.com/proto/CygYWPXu7RDKHe3WY1J9Q9/TalkEase-Project?node-id=2072-1138&starting-point-node-id=2072%3A1138&scaling=scale-down&content-scaling=fixed&show-proto-sidebar=1&page-id=0%3A1",
+    "https://www.figma.com/proto/CygYWPXu7RDKHe3WY1J9Q9/TalkEase-Project?node-id=2072-1138&starting-point-node-id=2072%3A1138&scaling=scale-down&content-scaling=fixed&show-proto-sidebar=1&page-id=0%3A1#no_universal_links",
 };
 
 export const contents: ContentsSection[] = [

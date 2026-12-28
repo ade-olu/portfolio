@@ -7,7 +7,7 @@ const images = "/images/work-design";
 export const links = {
   client: "https://workdesign.beehiiv.com/",
   prototype:
-    "https://www.figma.com/proto/Q7dsWkR0m4LJwho7hN4RZ3/Work-Design-Magazine-x-UMD-UX-Research-and-Web-Design?node-id=115-23&starting-point-node-id=115%3A23",
+    "https://www.figma.com/proto/Q7dsWkR0m4LJwho7hN4RZ3/Work-Design-Magazine-x-UMD-UX-Research-and-Web-Design?node-id=115-23&starting-point-node-id=115%3A23#no_universal_links",
 };
 
 // Teammates link to their LinkedIn profiles
