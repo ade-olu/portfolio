@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { email } from "~/data/links";
 import type { IconName } from "~/components/ui/Icon.vue";
 
 import { projectRows, projects } from "~/data/projects";
@@ -125,50 +126,81 @@ const colorGroups: { title: string; tokens: string[] }[] = [
   },
 ];
 
+const [emailName, emailDomain] = email.split("@");
+// Real copy from the site, same as Foundations in Figma
 const textStyles: { name: string; class: string; sample: string }[] = [
-  { name: "display/104", class: "text-display-104", sample: "hello@tobi" },
-  { name: "display/80", class: "text-display-80", sample: "A designer" },
-  { name: "display/72", class: "text-display-72", sample: "A designer" },
-  { name: "display/64", class: "text-display-64", sample: "fluent in code." },
-  { name: "display/56", class: "text-display-56", sample: "FootySeasons" },
-  { name: "display/50", class: "text-display-50", sample: "hello@tobi" },
-  { name: "display/48", class: "text-display-48", sample: "A designer" },
-  { name: "display/44", class: "text-display-44", sample: "A designer" },
-  { name: "display/40", class: "text-display-40", sample: "Work Design" },
+  { name: "display/94", class: "text-display-94", sample: emailName! },
+  {
+    name: "display/80",
+    class: "text-display-80",
+    sample: "I design and\nbuild products.",
+  },
+  {
+    name: "display/72",
+    class: "text-display-72",
+    sample: "I design and\nbuild products.",
+  },
+  {
+    name: "display/64",
+    class: "text-display-64",
+    sample: "I design and\nbuild products.",
+  },
+  { name: "display/56", class: "text-display-56", sample: "TalkEase" },
+  {
+    name: "display/49",
+    class: "text-display-49",
+    sample: `${emailName}\n@${emailDomain}`,
+  },
+  {
+    name: "display/48",
+    class: "text-display-48",
+    sample: "I design and\nbuild products.",
+  },
+  {
+    name: "display/44",
+    class: "text-display-44",
+    sample: "I design and\nbuild products.",
+  },
+  { name: "display/40", class: "text-display-40", sample: "TalkEase" },
   {
     name: "heading/40",
     class: "text-heading-40",
-    sample: "I design and build products.",
+    sample: "I came to design through code.",
   },
-  { name: "heading/32", class: "text-heading-32", sample: "Archive" },
+  {
+    name: "heading/32",
+    class: "text-heading-32",
+    sample: "I came to design through code.",
+  },
   { name: "heading/28", class: "text-heading-28", sample: "Selected work" },
   { name: "heading/24", class: "text-heading-24", sample: "Selected work" },
-  {
-    name: "heading/20",
-    class: "text-heading-20",
-    sample: "Face-to-face conversation",
-  },
+  { name: "heading/20", class: "text-heading-20", sample: "FootySeasons" },
   {
     name: "body/18-paragraph",
     class: "text-body-18",
-    sample: "Product designer and web developer based in Maryland, USA.",
+    sample:
+      "I’m Tobi. I design websites and apps, build them in code and work with the data behind them.",
   },
   {
     name: "body/16-paragraph",
     class: "text-body-16",
-    sample: "Language barriers can make everyday conversations difficult.",
+    sample: "Football stats for Europe’s top 5 leagues, season by season.",
   },
   {
     name: "body/16-semibold",
     class: "text-body-16-semibold",
-    sample: "LinkedIn",
+    sample: "View my work",
   },
   {
     name: "label/14-semibold",
     class: "text-label-14-semibold",
-    sample: "Resume",
+    sample: "Take a shot",
   },
-  { name: "label/14-medium", class: "text-label-14-medium", sample: "2 of 5" },
+  {
+    name: "label/14-medium",
+    class: "text-label-14-medium",
+    sample: "0 goals from 0 kicks. Barça would be proud.",
+  },
   {
     name: "label/12-medium",
     class: "text-label-12-medium",
@@ -182,10 +214,10 @@ const textStyles: { name: string; class: string; sample: string }[] = [
   {
     name: "label/12-caps",
     class: "text-label-12-caps",
-    sample: "Product design",
+    sample: "Available for work · Maryland, USA",
   },
-  { name: "handwriting/32", class: "text-handwriting-32", sample: "that's me" },
-  { name: "handwriting/20", class: "text-handwriting-20", sample: "that's me" },
+  { name: "handwriting/32", class: "text-handwriting-32", sample: "that’s me" },
+  { name: "handwriting/20", class: "text-handwriting-20", sample: "that’s me" },
 ];
 
 const spacing = [
@@ -258,7 +290,10 @@ const tooltipColors = [
           <span class="text-label-12-caps text-tertiary md:w-160 md:shrink-0">
             {{ style.name }}
           </span>
-          <span class="min-w-0 wrap-anywhere" :class="style.class">
+          <span
+            class="min-w-0 wrap-anywhere whitespace-pre-line"
+            :class="style.class"
+          >
             {{ style.sample }}
           </span>
         </li>
