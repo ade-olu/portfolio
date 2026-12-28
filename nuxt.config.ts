@@ -50,7 +50,7 @@ export default defineNuxtConfig({
     upstashUrl: "{{KV_REST_API_URL}}",
     upstashToken: "{{KV_REST_API_TOKEN}}",
     // The address in link previews and the sitemap
-    public: { siteUrl: "https://v3.adeolu.dev" },
+    public: { siteUrl: "https://tobiadegbaju.com" },
   },
 
   // Fills in the {{…}} values above when the server starts
