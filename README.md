@@ -1,8 +1,8 @@
 # Portfolio
 
-The personal site of Oluwatobiloba Adegbaju, a product designer and web
-developer based in Maryland, USA. It holds projects, case studies, design
-galleries and a footer you can play football in.
+My personal site, which I designed in Figma and built with Nuxt. It has my
+projects, case studies and design galleries, and a ball you can kick around in
+the footer.
 
 **Live:** [tobiadegbaju.com](https://tobiadegbaju.com)
 
@@ -17,35 +17,32 @@ galleries and a footer you can play football in.
   />
 </picture>
 
-## Features
+## What's in it
 
-- **Projects and case studies:** FootySeasons, Work Design, TalkEase, Vect and
-  more, with screenshots that open in a lightbox you can zoom and pan.
-- **Galleries:** UI explorations, illustrations and 3D work.
-- **Sticker collage:** Stickers lift on hover, and the vinyl plays a preview of
-  a song.
-- **Footer ball:** Kick or throw it into the goal. Kicks and goals are counted
-  across every visitor.
-- **Live footer:** The song I'm playing, from ListenBrainz, or the Barça match
-  when one is on, from ESPN.
-- **404 page:** Take a penalty, and the target you hit opens its page.
-- **Light and dark:** Follows your system until you pick one.
-- **Accessible:** Works with a keyboard and screen readers, and respects reduced
-  motion.
+- Case studies and projects, like FootySeasons, Work Design, TalkEase and Vect
+- Galleries of my UI explorations, illustrations and 3D work
+- A collage of stickers about me, with a vinyl that plays a song from one of my
+  favorite albums
+- A ball in the footer that you can kick or throw into the goal. It counts the
+  kicks and goals from everyone who visits
+- The song I'm listening to, or the score when Barça is playing
+- A 404 page where you take a penalty to choose where to go next
+- Light and dark mode, keyboard support and less motion for people who ask for
+  it
 
-## Tech Stack
+## How I built it
 
-- **Nuxt 4 + Vue 3:** Pages, server rendering and API routes
-- **TypeScript:** Strict, in the app and on the server
-- **Tailwind CSS 4:** Styling, with tokens named after the Figma variables
-- **Matter.js:** Physics for the footer ball
-- **Web Audio:** Sound effects made in code, with no audio files
-- **Upstash Redis:** Kick and goal counts, and the last song played
-- **Vercel:** Hosting
+I used Nuxt 4, Vue 3, TypeScript and Tailwind CSS 4, with the same color, type
+and spacing names as my Figma file. Matter.js handles the physics of the footer
+ball, and the sound effects are made in code with Web Audio, so there are no
+audio files.
 
-## Getting Started
+The song comes from ListenBrainz and the match from ESPN. Upstash Redis keeps
+the kick and goal counts, and the site is hosted on Vercel.
 
-Needs Node.js 24.
+## Running it
+
+You'll need Node.js 24, but no API keys.
 
 ```bash
 npm install        # install dependencies
@@ -57,9 +54,7 @@ npm run lint       # lint (npm run lint:fix to fix)
 npm run format     # format with Prettier
 ```
 
-The site runs without any API keys.
-
-## Project Structure
+## Folders
 
 ```
 app/        Nuxt app: pages, components, composables, layouts, assets, data
