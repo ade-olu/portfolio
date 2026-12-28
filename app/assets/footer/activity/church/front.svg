@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 480 480" fill="none">
+  <defs>
+    <linearGradient id="p1" gradientUnits="userSpaceOnUse" x1="0" y1="368" x2="0" y2="452">
+      <stop offset="0" stop-color="#2B3049"/>
+      <stop offset="1" stop-color="#171B2C"/>
+    </linearGradient>
+    <linearGradient id="p2" gradientUnits="userSpaceOnUse" x1="0" y1="368" x2="0" y2="452">
+      <stop offset="0" stop-color="#2B3049"/>
+      <stop offset="1" stop-color="#171B2C"/>
+    </linearGradient>
+    <linearGradient id="p3" gradientUnits="userSpaceOnUse" x1="0" y1="78" x2="0" y2="284">
+      <stop offset="0" stop-color="#A8703F"/>
+      <stop offset="1" stop-color="#7A4A28"/>
+    </linearGradient>
+  </defs>
+  <g id="glare">
+    <path d="M 40,306.4 L 96,290.7 V 300 L 40,400 Z" fill="#FFFFFF" fill-opacity="0.16"/>
+    <path d="M 232,252.6 L 288,237 V 262 L 232,362 Z" fill="#FFFFFF" fill-opacity="0.16"/>
+  </g>
+  <g id="door">
+    <rect x="96" y="360" width="136" height="92" rx="0" fill="#F4F3EE"/>
+    <rect x="104" y="368" width="58" height="84" rx="0" fill="url(#p1)"/>
+    <rect x="166" y="368" width="58" height="84" rx="0" fill="url(#p2)"/>
+    <rect x="152" y="398" width="5" height="28" rx="2" fill="#CED1D8"/>
+    <rect x="171" y="398" width="5" height="28" rx="2" fill="#CED1D8"/>
+  </g>
+  <g id="cross">
+    <path d="M 372,78 H 400 V 128 H 438 V 156 H 400 V 284 H 372 V 156 H 334 V 128 H 372 Z" fill="url(#p3)"/>
+  </g>
+</svg>

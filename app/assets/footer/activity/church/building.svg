@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 480 480" fill="none">
+  <defs>
+    <linearGradient id="p1" gradientUnits="userSpaceOnUse" x1="0" y1="220" x2="0" y2="452">
+      <stop offset="0" stop-color="#343A55"/>
+      <stop offset="1" stop-color="#1F2438"/>
+    </linearGradient>
+    <linearGradient id="p2" gradientUnits="userSpaceOnUse" x1="0" y1="220" x2="0" y2="452">
+      <stop offset="0" stop-color="#343A55"/>
+      <stop offset="1" stop-color="#1F2438"/>
+    </linearGradient>
+    <linearGradient id="p3" gradientUnits="userSpaceOnUse" x1="0" y1="220" x2="0" y2="452">
+      <stop offset="0" stop-color="#343A55"/>
+      <stop offset="1" stop-color="#1F2438"/>
+    </linearGradient>
+    <linearGradient id="p4" gradientUnits="userSpaceOnUse" x1="0" y1="220" x2="0" y2="452">
+      <stop offset="0" stop-color="#343A55"/>
+      <stop offset="1" stop-color="#1F2438"/>
+    </linearGradient>
+    <linearGradient id="p5" gradientUnits="userSpaceOnUse" x1="0" y1="160" x2="0" y2="290">
+      <stop offset="0" stop-color="#C58E5E"/>
+      <stop offset="0.5" stop-color="#A8703F"/>
+      <stop offset="1" stop-color="#87552D"/>
+    </linearGradient>
+    <linearGradient id="p6" gradientUnits="userSpaceOnUse" x1="312" y1="0" x2="460" y2="0">
+      <stop offset="0" stop-color="#FFFFFC"/>
+      <stop offset="1" stop-color="#ECEBE6"/>
+    </linearGradient>
+    <linearGradient id="p7" gradientUnits="userSpaceOnUse" x1="0" y1="452" x2="0" y2="470">
+      <stop offset="0" stop-color="#F6F7F9"/>
+      <stop offset="0.3" stop-color="#CED1D8"/>
+      <stop offset="1" stop-color="#747A89"/>
+    </linearGradient>
+  </defs>
+  <g id="hall">
+    <path d="M 20,452 V 270 L 312,188.2 V 452 Z" fill="#DDDDDC"/>
+  </g>
+  <g id="glass-dark">
+    <path d="M 40,452 V 306.4 L 96,290.7 V 452 Z" fill="url(#p1)"/>
+    <path d="M 104,452 V 288.5 L 160,272.8 V 452 Z" fill="url(#p2)"/>
+    <path d="M 168,452 V 270.6 L 224,254.9 V 452 Z" fill="url(#p3)"/>
+    <path d="M 232,452 V 252.6 L 288,237 V 452 Z" fill="url(#p4)"/>
+  </g>
+  <g id="roof">
+    <path d="M 0,255.6 L 318,166.6 V 200.6 L 0,289.6 Z" fill="url(#p5)"/>
+    <path d="M 0,255.6 L 318,166.6 V 173.6 L 0,262.6 Z" fill="#FFFFFF" fill-opacity="0.22"/>
+  </g>
+  <g id="cross-wall">
+    <path d="M 312,452 V 26 A 6,6 0 0 1 318,20 H 454 A 6,6 0 0 1 460,26 V 452 Z" fill="url(#p6)"/>
+    <path d="M 312,34 V 26 A 6,6 0 0 1 318,20 H 454 A 6,6 0 0 1 460,26 V 34 Z" fill="#FFFFFF" fill-opacity="0.3"/>
+  </g>
+  <g id="base">
+    <rect x="0" y="452" width="480" height="18" rx="5" fill="url(#p7)"/>
+  </g>
+</svg>

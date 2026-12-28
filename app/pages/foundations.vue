@@ -19,6 +19,7 @@ definePageMeta({ scrollProgress: true });
 const idleActivities: IdleActivity[] = [
   "working",
   "asleep",
+  "church",
   "movie",
   "anime",
   "gaming",

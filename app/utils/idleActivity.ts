@@ -4,6 +4,7 @@ const marylandParts = new Intl.DateTimeFormat("en-US", {
   timeZone: "America/New_York",
   weekday: "short",
   hour: "numeric",
+  minute: "numeric",
   hourCycle: "h23",
   year: "numeric",
   month: "numeric",
@@ -21,8 +22,12 @@ export function isMusicOn({ state, playedAt = 0 }: Listening, now: Date) {
   return state === "playing" || now.getTime() - playedAt < musicCountsForMs;
 }
 
-// The footer's "Probably" line for this hour in Maryland.
-// With music on, only things that go with it: no sleeping, movies or anime.
+// Sunday service, in minutes after midnight: 10:30 AM to 12:30 PM
+const churchStart = 10 * 60 + 30;
+const churchEnd = 12 * 60 + 30;
+
+// The footer's "Probably" line for this time in Maryland.
+// With music on, only things that go with it: no sleeping, church, movies or anime.
 export function idleActivity(now: Date, musicOn: boolean): IdleActivity {
   const parts = Object.fromEntries(
     marylandParts.formatToParts(now).map(({ type, value }) => [type, value]),
@@ -35,6 +40,11 @@ export function idleActivity(now: Date, musicOn: boolean): IdleActivity {
   const night = hour >= 1 && hour < 8;
 
   if (night && !musicOn) return "asleep";
+
+  const minutes = hour * 60 + Number(parts.minute);
+  const service = minutes >= churchStart && minutes < churchEnd;
+  if (parts.weekday === "Sun" && service && !musicOn) return "church";
+
   const workTime = night || (!weekend && hour >= 9 && hour < 17);
   if (workTime && !isHoliday(today)) return "working";
   if (musicOn) return "gaming";

@@ -17,6 +17,7 @@ const {
 const idleText: Record<IdleActivity, string> = {
   working: "Working",
   asleep: "Sleeping",
+  church: "At church",
   movie: "Watching a movie",
   anime: "Watching anime",
   gaming: "Gaming",

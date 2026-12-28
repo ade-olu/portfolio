@@ -19,6 +19,7 @@ const paused = useOffscreenPause(icon);
     <UiActivityIconMatch v-if="state === 'match'" :score="score" />
     <UiActivityIconWorking v-else-if="state === 'working'" />
     <UiActivityIconAsleep v-else-if="state === 'asleep'" />
+    <UiActivityIconChurch v-else-if="state === 'church'" />
     <UiActivityIconMovie v-else-if="state === 'movie'" />
     <UiActivityIconAnime v-else-if="state === 'anime'" />
     <UiActivityIconGaming v-else />

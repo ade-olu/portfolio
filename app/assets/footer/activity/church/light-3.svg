@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 480 480" fill="none">
+  <defs>
+    <linearGradient id="p1" gradientUnits="userSpaceOnUse" x1="0" y1="220" x2="0" y2="452">
+      <stop offset="0" stop-color="#FFEBCB"/>
+      <stop offset="0.5" stop-color="#FFCB8E"/>
+      <stop offset="1" stop-color="#FF9F62"/>
+    </linearGradient>
+  </defs>
+  <g id="light-3">
+    <path d="M 168,452 V 270.6 L 224,254.9 V 452 Z" fill="url(#p1)"/>
+  </g>
+</svg>

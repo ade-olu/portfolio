@@ -28,11 +28,10 @@ const activity = computed(() => {
   const line = match.value;
   if (!line || !listening.value || !now.value)
     return { state: "loading" as const };
-  if (line.state === "idle")
-    return {
-      state: "idle" as const,
-      idle: idleActivity(now.value, isMusicOn(listening.value, now.value)),
-    };
+  const idle = idleActivity(now.value, isMusicOn(listening.value, now.value));
+  // Church comes before a match
+  if (line.state === "idle" || idle === "church")
+    return { state: "idle" as const, idle };
   const [home, away] = line.score;
   return {
     state: "match" as const,
