@@ -126,10 +126,10 @@ const colorGroups: { title: string; tokens: string[] }[] = [
   },
 ];
 
-const [emailName, emailDomain] = email.split("@");
+const [emailStart, emailEnd] = email.split(/(?=adegbaju)/);
 // Real copy from the site, same as Foundations in Figma
 const textStyles: { name: string; class: string; sample: string }[] = [
-  { name: "display/94", class: "text-display-94", sample: emailName! },
+  { name: "display/113", class: "text-display-113", sample: emailStart! },
   {
     name: "display/80",
     class: "text-display-80",
@@ -145,12 +145,12 @@ const textStyles: { name: string; class: string; sample: string }[] = [
     class: "text-display-64",
     sample: "I design and\nbuild products.",
   },
-  { name: "display/56", class: "text-display-56", sample: "TalkEase" },
   {
-    name: "display/49",
-    class: "text-display-49",
-    sample: `${emailName}\n@${emailDomain}`,
+    name: "display/61",
+    class: "text-display-61",
+    sample: `${emailStart}\n${emailEnd}`,
   },
+  { name: "display/56", class: "text-display-56", sample: "TalkEase" },
   {
     name: "display/48",
     class: "text-display-48",

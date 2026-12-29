@@ -70,11 +70,11 @@
 }
 
 /* Figma text styles, one class each (display/80 -> text-display-80) */
-@utility text-display-94 {
+@utility text-display-113 {
   font-family: var(--font-family-heading);
   font-weight: 650;
-  font-size: 5.875rem;
-  line-height: 5.875rem;
+  font-size: 7.0625rem;
+  line-height: 7.0625rem;
   letter-spacing: -0.02em;
 }
 @utility text-display-80 {
@@ -98,18 +98,18 @@
   line-height: 4.5rem;
   letter-spacing: -0.02em;
 }
+@utility text-display-61 {
+  font-family: var(--font-family-heading);
+  font-weight: 650;
+  font-size: 3.8125rem;
+  line-height: 4rem;
+  letter-spacing: -0.02em;
+}
 @utility text-display-56 {
   font-family: var(--font-family-heading);
   font-weight: 650;
   font-size: 3.5rem;
   line-height: 4rem;
-  letter-spacing: -0.02em;
-}
-@utility text-display-49 {
-  font-family: var(--font-family-heading);
-  font-weight: 650;
-  font-size: 3.0625rem;
-  line-height: 3.3125rem;
   letter-spacing: -0.02em;
 }
 @utility text-display-48 {
