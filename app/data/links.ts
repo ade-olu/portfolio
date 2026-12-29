@@ -1,5 +1,5 @@
 // Links shared by the navbar, menu sheet and footer
-export const email = "adegbajuoezekiel@gmail.com";
+export const email = "hello@tobiadegbaju.com";
 
 export const resumeUrl = "/Oluwatobiloba_Adegbaju_Resume.pdf";
 

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { email } from "~/data/links";
 
-const [name, domain] = email.split("@");
+// Phones break the address between first and last name
+const [start, end] = email.split(/(?=adegbaju)/);
 const { copied, copy } = useCopy();
 
 const label = useCursorLabel(() => ({
@@ -21,8 +22,8 @@ const label = useCursorLabel(() => ({
       @pointermove="label.move"
       @pointerleave="label.hide"
     >
-      <span class="block md:inline">{{ name }}</span>
-      <span class="block md:inline">@{{ domain }}</span>
+      <span class="block md:inline">{{ start }}</span>
+      <span class="block md:inline">{{ end }}</span>
     </a>
     <UiPillButton @click="copy(email)">
       {{ copied ? "Copied" : "Copy email" }}
@@ -34,15 +35,15 @@ const label = useCursorLabel(() => ({
 </template>
 
 <style scoped>
-/* Fits the column: two lines on phones, one line from md up */
+/* Fills the column: two lines on phones, one line from md up */
 .email {
-  font-size: min(3.125rem, 12.45cqi);
-  line-height: 1.08;
+  font-size: min(4rem, 15.65cqi);
+  line-height: 1.04;
 }
 
 @media (min-width: 46.5rem) {
   .email {
-    font-size: 7.33cqi;
+    font-size: 8.8cqi;
     line-height: 1;
   }
 }
