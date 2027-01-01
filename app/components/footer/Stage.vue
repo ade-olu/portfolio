@@ -8,7 +8,8 @@ const stage = useTemplateRef("stage");
 const ball = useTemplateRef("ball");
 const pattern = useTemplateRef("pattern");
 const { counts, addKick, addGoal } = useKicks(stage);
-const { play } = useSound();
+const { play, prepareCheer } = useSound();
+let cheer: ReturnType<typeof prepareCheer>;
 const {
   action,
   canReset,
@@ -26,6 +27,7 @@ const {
 } = useBallGame(
   { stage, ball, pattern },
   {
+    onLoad: () => (cheer = prepareCheer(loadGoalCrowd, goalCrowdLevel)),
     onKick(strength) {
       addKick();
       play("kick", strength);
@@ -33,7 +35,7 @@ const {
     onGoal(strength) {
       addGoal();
       play("net", 0.5 + strength / 2);
-      play("goal");
+      void cheer?.();
     },
     onFrameHit: (strength) => play("post", strength),
     onBounce: (strength) => play("bounce", strength),

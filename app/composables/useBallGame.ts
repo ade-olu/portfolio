@@ -11,6 +11,8 @@ const dragFromPx = 5;
 
 // Each gets how hard the ball was hit, from 0 to 1
 interface BallEvents {
+  // The footer is close, so the sounds can load too
+  onLoad: () => void;
   onKick: (strength: number) => void;
   onGoal: (strength: number) => void;
   onFrameHit: (strength: number) => void;
@@ -20,7 +22,7 @@ interface BallEvents {
 // Runs the footer ball: loads the physics near the footer, then moves the ball after each kick
 export function useBallGame(
   elements: { stage: Target; ball: Target; pattern: Target },
-  { onKick, onGoal, onFrameHit, onBounce }: BallEvents,
+  { onLoad, onKick, onGoal, onFrameHit, onBounce }: BallEvents,
 ) {
   const { stage, ball, pattern } = elements;
   // What a click or drag does right now
@@ -298,6 +300,7 @@ export function useBallGame(
   }
 
   async function load() {
+    onLoad();
     ({ createBallWorld: createWorld } = await import("~/utils/ballWorld"));
     if (!stage.value) return;
     let width = 0;

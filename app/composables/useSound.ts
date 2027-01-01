@@ -77,12 +77,13 @@ export function useSound() {
   }
 
   // Gets a crowd cheer ready; the function it returns plays it, under the same rules as play
-  function prepareCheer() {
+  function prepareCheer(
+    load: (audio: AudioContext) => Promise<AudioBuffer>,
+    level = 1,
+  ) {
     const audio = ctx;
     if (!audio) return;
-    const ready = import("~/utils/cheer")
-      .then(({ makeCheer }) => makeCheer(audio.sampleRate))
-      .catch(() => undefined);
+    const ready = load(audio).catch(() => undefined);
     return async () => {
       const asked = performance.now();
       const buffer = await ready;
@@ -90,16 +91,22 @@ export function useSound() {
       if (performance.now() - asked > 300) return;
       if (!buffer || !enabled.value || audio.state !== "running") return;
       if (document.hidden || preview.playing.value) return;
+      stopCheer?.();
       const cheer = audio.createBufferSource();
       const volume = audio.createGain();
       cheer.buffer = buffer;
+      volume.gain.value = level;
       cheer.connect(volume).connect(audio.destination);
       cheer.start();
-      stopCheer = () => {
+      const stop = () => {
         volume.gain.setTargetAtTime(0, audio.currentTime, 0.04);
         cheer.stop(audio.currentTime + 0.3);
       };
-      cheer.onended = () => (stopCheer = undefined);
+      stopCheer = stop;
+      // A newer cheer may have taken over
+      cheer.onended = () => {
+        if (stopCheer === stop) stopCheer = undefined;
+      };
     };
   }
 

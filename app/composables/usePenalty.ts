@@ -106,7 +106,14 @@ export function usePenalty(
   // Made once the page has settled, so it's ready for the first shot
   onMounted(() => {
     if (goalSound !== "cheer" || prefersReducedMotion()) return;
-    cheerTimer = setTimeout(() => (cheer = prepareCheer()), 500);
+    cheerTimer = setTimeout(
+      () =>
+        (cheer = prepareCheer(async ({ sampleRate }) => {
+          const { makeCheer } = await import("~/utils/cheer");
+          return makeCheer(sampleRate);
+        })),
+      500,
+    );
   });
 
   onBeforeUnmount(() => {
