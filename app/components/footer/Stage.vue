@@ -36,6 +36,7 @@ const {
       play("goal");
     },
     onFrameHit: (strength) => play("post", strength),
+    onBounce: (strength) => play("bounce", strength),
   },
 );
 

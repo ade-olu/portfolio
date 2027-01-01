@@ -281,6 +281,29 @@ export const recipes: Record<SoundName, Recipe> = {
       },
     ],
   },
+  // The kick without its slap, softer on every landing
+  bounce: {
+    drift: 0.05,
+    layers: [
+      {
+        tone: "sine",
+        hz: 135,
+        toHz: 78,
+        glide: 0.05,
+        attack: 0.002,
+        decay: 0.08,
+        peak: 0.12,
+      },
+      {
+        noise: "bandpass",
+        hz: 420,
+        q: 0.8,
+        attack: 0.002,
+        decay: 0.045,
+        peak: 0.15,
+      },
+    ],
+  },
   // Muffled like rope, brighter noise sounds like a chain
   net: {
     drift: 0.06,

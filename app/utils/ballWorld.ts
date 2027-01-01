@@ -11,6 +11,10 @@ const bounce = 0.6;
 const bounceInNet = 0.2;
 // Softer touches on the goal frame don't count as a hit
 const softestHit = 1;
+// Nor do the last tiny bounces before the ball rolls
+const softestBounce = 1.2;
+// How fast the ball lands after the highest kick
+const hardestBounce = Math.sqrt(2 * gravity * highestKick);
 // The net gives this much before it stops the ball, then springs back
 const netGive = 9;
 const netSpring = 0.05;
@@ -133,17 +137,26 @@ export function createBallWorld(stage: BallStage) {
   // How hard the ball hit the goal frame in the latest step, 0 when it didn't
   let frameHit = 0;
   let framesSinceFrameHit = Infinity;
+  // The same for the floor, walls and ceiling
+  let bounceHit = 0;
+  let framesSinceBounce = Infinity;
   Events.on(engine, "collisionStart", ({ pairs }) => {
     for (const { bodyA, bodyB, collision } of pairs) {
       const other = bodyA === ball ? bodyB : bodyA;
       // After a goal the back is a net, not a tube
-      if (other.label !== "frame" || (scored && other === back)) continue;
+      if (scored && other === back) continue;
       const { x, y } = collision.normal;
       const velocity = Body.getVelocity(ball);
       const speed = Math.abs(velocity.x * x + velocity.y * y);
-      if (speed < softestHit || framesSinceFrameHit < 8) continue;
-      frameHit = clamp(speed / power, 0, 1);
-      framesSinceFrameHit = 0;
+      if (other.label === "frame") {
+        if (speed < softestHit || framesSinceFrameHit < 8) continue;
+        frameHit = clamp(speed / power, 0, 1);
+        framesSinceFrameHit = 0;
+      } else {
+        if (speed < softestBounce || framesSinceBounce < 4) continue;
+        bounceHit = clamp(speed / hardestBounce, 0, 1);
+        framesSinceBounce = 0;
+      }
     }
   });
 
@@ -312,6 +325,8 @@ export function createBallWorld(stage: BallStage) {
   function step() {
     frameHit = 0;
     framesSinceFrameHit++;
+    bounceHit = 0;
+    framesSinceBounce++;
     if (held) followHand(held);
     else {
       for (let i = 0; i < 3; i++) Engine.update(engine, frameMs / 3);
@@ -354,6 +369,7 @@ export function createBallWorld(stage: BallStage) {
     // How fast the ball is moving compared to a full-power kick, from 0 to 1
     strength: () => clamp(ball.speed / power, 0, 1),
     frameHit: () => frameHit,
+    bounceHit: () => bounceHit,
     netHitAt: () => net.at,
     isOffSpot: () => !scored && Math.abs(ball.position.x - stage.kickOffX) > 1,
     isStill: () => !held && ball.isSleeping && squash === 0 && net.push === 0,

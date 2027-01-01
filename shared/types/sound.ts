@@ -8,6 +8,6 @@ export type HoverSound =
   | "sparkle"
   | "needle";
 
-export type BallSound = "kick" | "net" | "goal" | "post";
+export type BallSound = "kick" | "bounce" | "net" | "goal" | "post";
 
 export type SoundName = HoverSound | BallSound | "toggle";

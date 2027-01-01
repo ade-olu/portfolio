@@ -14,12 +14,13 @@ interface BallEvents {
   onKick: (strength: number) => void;
   onGoal: (strength: number) => void;
   onFrameHit: (strength: number) => void;
+  onBounce: (strength: number) => void;
 }
 
 // Runs the footer ball: loads the physics near the footer, then moves the ball after each kick
 export function useBallGame(
   elements: { stage: Target; ball: Target; pattern: Target },
-  { onKick, onGoal, onFrameHit }: BallEvents,
+  { onKick, onGoal, onFrameHit, onBounce }: BallEvents,
 ) {
   const { stage, ball, pattern } = elements;
   // What a click or drag does right now
@@ -105,6 +106,7 @@ export function useBallGame(
     lastPose = world.pose();
     if (world.step()) celebrate();
     if (world.frameHit()) onFrameHit(world.frameHit());
+    if (world.bounceHit()) onBounce(world.bounceHit());
   }
 
   function play(time: number) {
