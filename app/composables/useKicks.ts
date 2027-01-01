@@ -1,13 +1,18 @@
 import type { Ref } from "vue";
-import type { KickCounts } from "#shared/types/kicks";
+import type { KickBatch, KickCounts } from "#shared/types/kicks";
 
 const sendEveryMs = 3000;
+// Groups this visit's kicks in my play log; never saved on the device
+const playId = crypto.getRandomValues(new Uint32Array(4)).join("-");
 
 // Shared kick and goal counts; kicks show at once and are sent in batches
 export function useKicks(target: Readonly<Ref<HTMLElement | null>>) {
   const counts = reactive<KickCounts>({ kicks: 0, goals: 0 });
   const unsent: KickCounts = { kicks: 0, goals: 0 };
   let sendTimer: ReturnType<typeof setTimeout> | undefined;
+  // From the first address opened, like ?from=linkedin
+  const { query } = useRoute();
+  const from = useState("link-tag", () => linkTag(query.from));
 
   // The numbers never go down, even when the store is behind or unreachable
   function catchUp(totals: KickCounts) {
@@ -21,10 +26,10 @@ export function useKicks(target: Readonly<Ref<HTMLElement | null>>) {
   });
   watch(totals, (latest) => latest && catchUp(latest));
 
-  function takeUnsent() {
+  function takeUnsent(): KickBatch | undefined {
     clearTimeout(sendTimer);
     sendTimer = undefined;
-    const batch = { ...unsent };
+    const batch = { ...unsent, play: playId, from: from.value };
     unsent.kicks = 0;
     unsent.goals = 0;
     return batch.kicks + batch.goals > 0 ? batch : undefined;

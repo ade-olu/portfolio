@@ -28,7 +28,7 @@ if kicks > 0 then
   if dayKicks == 0 then redis.call("EXPIRE", KEYS[4], 86400) end
 end
 if goals > 0 then redis.call("HINCRBY", KEYS[4], "goals", goals) end
-return { redis.call("INCRBY", KEYS[1], kicks), redis.call("INCRBY", KEYS[2], goals) }
+return { kicks, goals, redis.call("INCRBY", KEYS[1], kicks), redis.call("INCRBY", KEYS[2], goals) }
 `;
 
 // Tells visitors apart without storing their IP
@@ -37,12 +37,15 @@ async function visitorId(ip: string) {
   return (await sha256(`${upstashToken}:${ip}`)).slice(0, 32);
 }
 
+// What was added after the limits, and the new totals
 export async function addKicks(
-  added: KickCounts,
+  sent: KickCounts,
   ip: string,
-): Promise<KickCounts> {
+): Promise<{ added: KickCounts; totals: KickCounts }> {
   const visitor = await visitorId(ip);
-  const [kicks, goals] = await runCommand<[number, number]>([
+  const [kicks, goals, allKicks, allGoals] = await runCommand<
+    [number, number, number, number]
+  >([
     "EVAL",
     addScript,
     4,
@@ -50,10 +53,13 @@ export async function addKicks(
     "goals",
     `kicks-minute:${visitor}`,
     `kicks-day:${visitor}`,
-    added.kicks,
-    added.goals,
+    sent.kicks,
+    sent.goals,
     kicksPerMinute,
     kicksPerDay,
   ]);
-  return { kicks, goals };
+  return {
+    added: { kicks, goals },
+    totals: { kicks: allKicks, goals: allGoals },
+  };
 }
