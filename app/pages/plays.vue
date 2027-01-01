@@ -50,7 +50,7 @@ const bars = computed(() => {
   const days = Array.from({ length: recentDays }, (_, i) => {
     const daysAgo = recentDays - 1 - i;
     return {
-      date: dayLabel(daysAgo, now.value, { day: "numeric" }),
+      date: dayLabel(daysAgo, now.value, { month: "short", day: "numeric" }),
       plays: fromLink.value.filter((play) => play.daysAgo === daysAgo).length,
     };
   });
@@ -92,28 +92,39 @@ const days = computed(() =>
             Times are in {{ zoneName(now) }}.
           </p>
         </div>
-        <ol
-          class="grid grid-cols-[repeat(14,minmax(0,1fr))] gap-4 text-center text-label-12-medium text-tertiary md:gap-8"
-          :aria-label="`Plays per day, last ${recentDays} days`"
-        >
-          <li v-for="day in bars" :key="day.date" class="flex flex-col gap-4">
-            <span
-              class="flex h-120 flex-col justify-end gap-4 border-b border-default"
-            >
-              <span
-                v-if="day.plays"
-                class="text-label-12-semibold text-primary"
-              >
-                {{ day.plays }}
+        <div class="flex flex-col gap-4 text-label-12-medium text-tertiary">
+          <ol
+            class="grid grid-cols-[repeat(14,minmax(0,1fr))] gap-4 text-center md:gap-8"
+            :aria-label="`Plays per day, last ${recentDays} days`"
+          >
+            <li v-for="day in bars" :key="day.date" class="relative">
+              <span class="sr-only">
+                {{ day.date }}: {{ count(day.plays, "play") }}
               </span>
+              <!-- Hover a bar to see its date -->
               <span
-                class="shrink-0 rounded-t-4 bg-accent"
-                :style="{ height: day.height }"
-              />
-            </span>
-            {{ day.date }}
-          </li>
-        </ol>
+                class="flex h-120 flex-col justify-end gap-4 border-b border-default"
+                :title="day.date"
+                aria-hidden="true"
+              >
+                <span
+                  v-if="day.plays"
+                  class="text-label-12-semibold text-primary"
+                >
+                  {{ day.plays }}
+                </span>
+                <span
+                  class="shrink-0 rounded-t-4 bg-accent"
+                  :style="{ height: day.height }"
+                />
+              </span>
+            </li>
+          </ol>
+          <p class="flex justify-between" aria-hidden="true">
+            <span>{{ bars[0]?.date }}</span>
+            <span>Today</span>
+          </p>
+        </div>
       </div>
 
       <UiChipGroup
