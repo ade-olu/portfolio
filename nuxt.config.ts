@@ -47,6 +47,8 @@ export default defineNuxtConfig({
     listenbrainzUser: "",
     // Lets Pano Scrobbler send songs to /api/pano; set with NUXT_PANO_TOKEN
     panoToken: "",
+    // Opens the play log at /plays; set with NUXT_PLAYS_PASSWORD
+    playsPassword: "",
     // The Upstash integration on Vercel sets these two
     upstashUrl: "{{KV_REST_API_URL}}",
     upstashToken: "{{KV_REST_API_TOKEN}}",
