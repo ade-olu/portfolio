@@ -281,7 +281,7 @@ export const recipes: Record<SoundName, Recipe> = {
       },
     ],
   },
-  // Air rushing past: swells up, then falls away, brighter on fast throws
+  // A faint rush of air, quieter than the bounce
   throw: {
     drift: 0.06,
     layers: [
@@ -293,7 +293,7 @@ export const recipes: Record<SoundName, Recipe> = {
         q: 0.9,
         attack: 0.05,
         decay: 0.09,
-        peak: 0.3,
+        peak: 0.1,
       },
       {
         noise: "bandpass",
@@ -304,19 +304,7 @@ export const recipes: Record<SoundName, Recipe> = {
         offset: 0.05,
         attack: 0.04,
         decay: 0.2,
-        peak: 0.3,
-      },
-      {
-        noise: "bandpass",
-        hz: 2600,
-        toHz: 1400,
-        glide: 0.14,
-        q: 1,
-        offset: 0.02,
-        attack: 0.05,
-        decay: 0.12,
-        peak: 0.12,
-        hitsOver: 0.4,
+        peak: 0.1,
       },
     ],
   },
