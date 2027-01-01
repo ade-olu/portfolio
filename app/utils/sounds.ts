@@ -281,6 +281,45 @@ export const recipes: Record<SoundName, Recipe> = {
       },
     ],
   },
+  // Air rushing past: swells up, then falls away, brighter on fast throws
+  throw: {
+    drift: 0.06,
+    layers: [
+      {
+        noise: "bandpass",
+        hz: 420,
+        toHz: 1300,
+        glide: 0.09,
+        q: 0.9,
+        attack: 0.05,
+        decay: 0.09,
+        peak: 0.3,
+      },
+      {
+        noise: "bandpass",
+        hz: 1300,
+        toHz: 450,
+        glide: 0.2,
+        q: 0.9,
+        offset: 0.05,
+        attack: 0.04,
+        decay: 0.2,
+        peak: 0.3,
+      },
+      {
+        noise: "bandpass",
+        hz: 2600,
+        toHz: 1400,
+        glide: 0.14,
+        q: 1,
+        offset: 0.02,
+        attack: 0.05,
+        decay: 0.12,
+        peak: 0.12,
+        hitsOver: 0.4,
+      },
+    ],
+  },
   // The kick without its slap, softer on every landing
   bounce: {
     drift: 0.05,

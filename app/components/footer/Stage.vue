@@ -10,6 +10,8 @@ const pattern = useTemplateRef("pattern");
 const { counts, addKick, addGoal } = useKicks(stage);
 const { play, prepareCheer } = useSound();
 let cheer: ReturnType<typeof prepareCheer>;
+// Slower than this is a drop, so no whoosh
+const softestThrow = 0.15;
 const {
   action,
   canReset,
@@ -31,6 +33,10 @@ const {
     onKick(strength) {
       addKick();
       play("kick", strength);
+    },
+    onThrow(strength) {
+      addKick();
+      if (strength > softestThrow) play("throw", strength);
     },
     onGoal(strength) {
       addGoal();

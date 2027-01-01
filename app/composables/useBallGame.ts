@@ -14,6 +14,7 @@ interface BallEvents {
   // The footer is close, so the sounds can load too
   onLoad: () => void;
   onKick: (strength: number) => void;
+  onThrow: (strength: number) => void;
   onGoal: (strength: number) => void;
   onFrameHit: (strength: number) => void;
   onBounce: (strength: number) => void;
@@ -22,7 +23,7 @@ interface BallEvents {
 // Runs the footer ball: loads the physics near the footer, then moves the ball after each kick
 export function useBallGame(
   elements: { stage: Target; ball: Target; pattern: Target },
-  { onLoad, onKick, onGoal, onFrameHit, onBounce }: BallEvents,
+  { onLoad, onKick, onThrow, onGoal, onFrameHit, onBounce }: BallEvents,
 ) {
   const { stage, ball, pattern } = elements;
   // What a click or drag does right now
@@ -246,7 +247,7 @@ export function useBallGame(
     isDragging = false;
     // The browser still sends a click after this
     justThrew = true;
-    if (world?.release()) countKick();
+    if (world?.release()) countKick(onThrow);
     updateAction();
   }
 
@@ -255,9 +256,10 @@ export function useBallGame(
     updateAction();
   }
 
-  function countKick() {
+  // A throw counts as a kick too, it only sounds different
+  function countKick(onHit = onKick) {
     tally.kicks++;
-    onKick(world?.strength() ?? 0);
+    onHit(world?.strength() ?? 0);
   }
 
   function kickFrom(point: Point) {
